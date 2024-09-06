@@ -1,0 +1,28 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import CardInfo from '../../../components/UNVERIFIED/CardInfo.astro'
+
+const cards = [
+  {},
+  { disabled: true },
+  { checked: true },
+  { disabled: true, checked: true },
+  { error: true },
+  { disabled: true, error: true },
+] as const
+---
+
+<Wrapper headline="CardInfo">
+  <Table>
+    <tr class="flex gap-4">
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <CardInfo {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

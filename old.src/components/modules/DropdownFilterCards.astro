@@ -1,0 +1,74 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import Button from '../Button.astro'
+import Dropdown from '../Dropdown.astro'
+import CheckboxField from './CheckboxField.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const defaultData = [
+  'Active',
+  'Expired',
+  'Blocked',
+  'Closed',
+  'Removed',
+]
+
+const { data = defaultData, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+}
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <!--  -->
+  <Button
+    slot="trigger"
+    size="md"
+    icon="filter"
+    variant="secondary"
+    iconDirection="left"
+  >
+    Filter
+  </Button>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-64 rounded bg-white shadow-dropdown"
+  >
+    <div class="p-4">
+      <div class="mb-2.5 text-sm font-medium text-gray-500">Status</div>
+      <div class="grid gap-3">
+        {
+          data.map((item, index) => (
+            <CheckboxField
+              id={`filter-status-${index}`}
+              title={item}
+            />
+          ))
+        }
+      </div>
+    </div>
+    <div class="grid grid-flow-col gap-4 border-t border-gray-200 p-4">
+      <Button
+        size="md"
+        variant="secondary"
+      >
+        Reset all
+      </Button>
+      <Button size="md"> Apply </Button>
+    </div>
+  </div>
+  <!--  -->
+</Dropdown>

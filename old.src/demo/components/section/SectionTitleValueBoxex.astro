@@ -1,0 +1,20 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import TitleValueBoxex from '../../../components/TitleValueBoxex.astro'
+
+const items = [
+  { title: 'title-1', description: 'description-1' },
+  { title: 'title-2', description: 'description-2' },
+] as const
+---
+
+<Wrapper headline="TitleValueBoxex">
+  <Table>
+    <tr>
+      <td class="td">
+        <TitleValueBoxex {items} />
+      </td>
+    </tr>
+  </Table>
+</Wrapper>

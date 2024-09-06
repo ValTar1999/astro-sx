@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { type TVarians, classes as enumClasses } from '../../enums/UNVERIFIED/ProgressBar'
+import Icon from '../Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  variant: TVarians
+  step1: boolean
+  step2: boolean
+}
+
+const { variant = 'step1' } = Astro.props
+
+let percent = 0
+let progressBarColor = 'bg-blue-600'
+if (variant === 'step1') {
+  percent = 1
+  progressBarColor = 'text-gray-900'
+} else if (variant === 'step2') {
+  percent = 100
+  progressBarColor = 'text-gray-900'
+} else if (variant === 'step3') {
+  percent = 100
+  progressBarColor = 'text-green-500'
+}
+
+const classConstructor = {
+  variantClass: [
+    'absolute bg-blue-600 h-1.5 rounded-full',
+    enumClasses[variant],
+  ],
+}
+---
+
+<div class="w-full">
+  <div class="flex items-center justify-between">
+    <div class="pr-2 text-sm font-medium text-gray-900">Preparing your file</div>
+    <div class={`${progressBarColor} text-sm font-medium flex items-center gap-1`}>
+      {percent}%
+      {
+        variant === 'step3' && (
+          <Icon
+            icon="check-circle"
+            variant="solid"
+          />
+        )
+      }
+    </div>
+  </div>
+  <div class="relative mt-2.5 h-1.5 w-full rounded-full bg-gray-100">
+    <div class:list={classConstructor.variantClass}></div>
+  </div>
+</div>

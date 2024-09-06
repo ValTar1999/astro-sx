@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+  description?: string
+}
+
+const { title, description, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex flex-col items-center text-center space-y-6 m-auto max-w-md',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <slot name="icon" />
+  <div>
+    {
+      title && (
+        <div
+          class="text-lg font-semibold"
+          set:html={title}
+        />
+      )
+    }
+    {
+      description && (
+        <div
+          class:list={['text-sm text-gray-500', title && 'mt-1']}
+          set:html={description}
+        />
+      )
+    }
+  </div>
+  {
+    Astro.slots.has('default') && (
+      <div>
+        <slot />
+      </div>
+    )
+  }
+</div>

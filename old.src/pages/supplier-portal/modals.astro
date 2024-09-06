@@ -1,0 +1,260 @@
+---
+import Layout from '@layouts/Layout.astro'
+import Modal from '@components/modals/Modal.astro'
+import Button from '@components/Button.astro'
+import Icon from '@components/Icon.astro'
+import BankCard from '@components/BankCard.astro'
+import BankAccountPreview from '@components/BankAccountPreview.astro'
+import BankCardTemplate from '@components/UNVERIFIED/BankCardTemplate.astro'
+---
+
+<Layout title="Supplire Portal">
+  <div class="flex flex-wrap items-start gap-6">
+    <!--  -->
+    <Modal class="w-175">
+      <div class="-mt-10 grid space-y-2 text-start">
+        <div class="size-10">
+          <img
+            src={`${Astro.site.href}/assets/images/abstract-20.svg`}
+            alt=""
+          />
+        </div>
+        <div class="text-lg font-semibold text-gray-900">Welcome to the Supplier Portal!</div>
+        <div class="text-sm text-gray-600">The Supplier Portal provides full visibility of past and in-process payments from <span class="font-semibold">Rad Roofing Ltd</span> with the following benefits:</div>
+      </div>
+      <div class="-mt-4 w-full space-y-3 rounded-xl bg-gray-50 p-3">
+        <div class="flex items-start gap-2 text-start">
+          <div class="text-blue-600">
+            <Icon icon="check-circle" />
+          </div>
+          <div class="text-sm text-gray-900">Access detailed payment activity logs with date, time, attachments, and specific payment methods for enhanced transaction transparency.</div>
+        </div>
+        <div class="flex items-start gap-2 text-start">
+          <div class="text-blue-600">
+            <Icon icon="check-circle" />
+          </div>
+          <div class="text-sm text-gray-900">Streamline your payments: add, update, and choose your preferred payment method for effortless transactions.</div>
+        </div>
+        <div class="flex items-start gap-2 text-start">
+          <div class="text-blue-600">
+            <Icon icon="check-circle" />
+          </div>
+          <div class="text-sm text-gray-900">Add new users and control their access to your Supplier Portal.</div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex w-full justify-end"
+      >
+        <Button
+          variant="primary"
+          size="lg"
+          class=""
+          >Got it!</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <div class="w-200 overflow-hidden rounded-lg">
+      <img
+        class="w-full object-cover"
+        src={`${Astro.site.href}/assets/images/bg-img.svg`}
+        alt=""
+      />
+      <div class="bg-white p-12">
+        <div class="space-y-4">
+          <div class="text-4xl font-extrabold text-gray-800">Upgrade Your AP/AR</div>
+          <div class="text-base text-gray-600">
+            Onboard easily for <span class="font-medium text-gray-800">Accounts Payable and Accounts Receivable</span> functionality to make payments and initiate requests with our tiered pricing.
+          </div>
+          <div class="text-base text-gray-600">Get started by providing additional business information and connecting your bank and data source.</div>
+        </div>
+        <div class="my-12 grid grid-cols-2 gap-9">
+          <div class="flex items-center gap-3">
+            <Icon
+              variant="outline"
+              icon="payables"
+              class="w-7 text-blue-600"
+            />
+            <div class="">
+              <div class="text-base font-semibold text-gray-800">Bills/Payables</div>
+              <div class="text-sm text-gray-600">Manage all your bills and payables efficiently</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon
+              variant="outline"
+              icon="truck"
+              class="w-7 text-blue-600"
+            />
+            <div class="">
+              <div class="text-base font-semibold text-gray-800">Vendors</div>
+              <div class="text-sm text-gray-600">Keep track of vendor details and transactions</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon
+              variant="outline"
+              icon="receivables"
+              class="w-7 text-blue-600"
+            />
+            <div class="">
+              <div class="text-base font-semibold text-gray-800">Invoices/Receivables</div>
+              <div class="text-sm text-gray-600">Manage all your bills and payables efficiently</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon
+              variant="outline"
+              icon="building-storefront"
+              class="w-7 text-blue-600"
+            />
+            <div class="">
+              <div class="text-base font-semibold text-gray-800">Customers</div>
+              <div class="text-sm text-gray-600">Maintain detailed customer records and interactions.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon
+              variant="outline"
+              icon="credit-card"
+              class="w-7 text-blue-600"
+            />
+            <div class="">
+              <div class="text-base font-semibold text-gray-800">Cards Manager</div>
+              <div class="text-sm text-gray-600">Manage all your payment cards in one place.</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <Icon
+              variant="solid"
+              icon="ellipsis-horizontal"
+              class="w-7 text-blue-600"
+            />
+            <div class="">
+              <div class="text-base font-semibold text-gray-800">More</div>
+              <div class="text-sm text-gray-600">Explore additional features and tools.</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <Button
+            size="xl"
+            icon="arrow-right"
+            >Upgrade Now</Button
+          >
+          <Button
+            size="xl"
+            variant="linkPrimary"
+            >Learn more</Button
+          >
+        </div>
+      </div>
+    </div>
+    <!--  -->
+    <!--  -->
+    <Modal class="w-128">
+      <BankCard
+        card="mastercard"
+        secure={true}
+        numberCard="5612"
+        date="12/26"
+        userName="Rad Roofing Ltd"
+        class="-mt-6"
+      />
+      <BankAccountPreview
+        variant="card"
+        size="supplirePortal"
+      />
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal class="w-128">
+      <BankCardTemplate class="-mt-6" />
+      <BankAccountPreview
+        variant="card"
+        size="supplirePortalCheck"
+      />
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Dispute Payment"
+      description="This action can't be undone. Are you sure you want to continue?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="-my-4 h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Go Back</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Dispute</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Mark Payment as Paid"
+      description="You are about to change the status of this payment to Paid. Are you sure you want to continue?"
+    >
+      <Icon
+        slot="icon"
+        icon="information-circle"
+        class="-my-4 h-11 w-11 text-blue-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="xl"
+          class="w-full"
+          >Confirm</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Status successfully changed!"
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="-mb-2 h-11 w-11 text-green-500"
+      />
+
+      <Button
+        size="xl"
+        class="-mt-2 w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>

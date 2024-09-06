@@ -1,0 +1,55 @@
+---
+import LayoutSignIn from '@layouts/LayoutSignIn.astro'
+import Input from '@components/Input.astro'
+import CheckboxField from '@components/modules/CheckboxField.astro'
+import Button from '@components/Button.astro'
+import PoweredbyTranscard from '@components/PoweredbyTranscard.astro'
+---
+
+<LayoutSignIn title="Sign In">
+  <div class="relative flex flex-col">
+    <div class="m-auto w-full max-w-95 p-4">
+      <img
+        class="h-10 w-auto"
+        src={`${Astro.site.href}/assets/images//SMART Hub.svg`}
+        alt=""
+      />
+      <div class="mt-14 text-4xl font-medium text-gray-800">Sign into to your account</div>
+      <div class="pt-6 text-sm font-medium text-gray-500">
+        Don't have an account? <a
+          href=""
+          class="text-blue-600"
+          >Enroll now</a
+        >
+      </div>
+      <form
+        class="grid gap-6 pb-14 pt-9"
+        action=""
+      >
+        <div class="">
+          <label
+            class="pb-1 text-sm font-medium text-gray-700"
+            for=""
+            >Email address</label
+          >
+          <Input
+            class="shadow-sm"
+            value="johnny@hotmail.com"
+          />
+        </div>
+        <CheckboxField description="<b class='text-sm font-medium text-gray-700'>Remember me</b>" />
+        <Button
+          variant="primary"
+          class="w-full"
+          >Continue</Button
+        >
+      </form>
+      <a
+        class="text-sm font-medium text-blue-600"
+        href=""
+        >Get help signing in</a
+      >
+    </div>
+    <PoweredbyTranscard class="mx-auto pb-6" />
+  </div>
+</LayoutSignIn>

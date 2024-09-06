@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Button from './Button.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  noCross?: boolean
+}
+
+const { noCross, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'rounded-md bg-white shadow-modal-style',
+    noCross && 'pt-10',
+    classes,
+  ],
+}
+
+const isSlotFooterNotEmpty = (await Astro.slots.render('footer'))?.trim().length > 0
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    !noCross && (
+      <div class:list={['flex w-full items-center text-lg font-medium', Astro.slots.has('header') && 'border-b border-gray-200']}>
+        {Astro.slots.has('header') && (
+          <div class="flex items-center px-6 py-5">
+            <slot name="header" />
+          </div>
+        )}
+        <Button
+          variant="outline"
+          icon="x"
+          size="xl"
+          variant="linkSecondary"
+          class="my-3 ml-auto mr-4"
+        />
+      </div>
+    )
+  }
+  <div>
+    <slot />
+  </div>
+  {
+    isSlotFooterNotEmpty && (
+      <div class="border-t border-gray-200 px-6 py-5">
+        <slot name="footer" />
+      </div>
+    )
+  }
+</div>

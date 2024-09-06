@@ -1,0 +1,24 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { type TVarians, classes as enumClasses } from '../../enums/UNVERIFIED/AvatarsGroup'
+
+type Props = HTMLAttributes<'div'> & {
+  variant: TVarians
+}
+const { variant = 'xs', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    props,
+    'flex flex-row-reverse items-center justify-end space-x-reverse',
+    enumClasses[variant],
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <slot />
+</div>

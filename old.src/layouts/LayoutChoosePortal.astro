@@ -1,0 +1,111 @@
+---
+import '@assets/styles/tailwind.css'
+import type { HTMLAttributes } from 'astro/types'
+import Button from '@components/Button.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title: string
+}
+
+const { title, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'text-gray-900',
+    classes,
+  ],
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Astro description"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width"
+    />
+    <title>{title}</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <!-- TODO: Set favicon -->
+    <link
+      rel="stylesheet"
+      href="/assets/styles/popper.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/assets/styles/collapse.css"
+    />
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    /> -->
+
+    <slot name="head" />
+  </head>
+  <body
+    class:list={classConstructor.root}
+    {...props}
+  >
+    <div
+      class="flex h-min overflow-hidden bg-white"
+      style="height: 100vh;"
+    >
+      <div class="flex w-0 flex-1 flex-col overflow-hidden">
+        <div class="border-b border-gray-200 p-4">
+          <div class="mx-auto flex max-w-7xl items-center justify-between">
+            <img
+              class="h-10 w-auto"
+              src={`${Astro.site.href}/assets/images/smart-hub-logo-new.svg`}
+              alt=""
+            />
+            <div class="flex items-center gap-2">
+              <Button variant="linkSecondary">Need Help?</Button>
+              <Button variant="secondary">Contact Us</Button>
+            </div>
+          </div>
+        </div>
+
+        <main class:list={['relative flex flex-grow overflow-y-auto focus:outline-none']}>
+          <!-- modeModal ? 'overflow-y-auto' : 'min-h-0' -->
+          <div class="relative flex min-w-0 flex-grow p-6">
+            <slot />
+            <img
+              aria-hidden="true"
+              class="pointer-events-none absolute bottom-0 left-0 max-w-[667px]"
+              src={`${Astro.site.href}/assets/images/Bg-Smart-Hub.svg`}
+              alt="Bg-Smart-Hub"
+            />
+            <img
+              aria-hidden="true"
+              class="pointer-events-none absolute -top-36 right-0 max-w-[667px]"
+              src={`${Astro.site.href}/assets/images/Bg-Smart-Hub.svg`}
+              alt="Bg-Smart-Hub"
+            />
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

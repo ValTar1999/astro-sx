@@ -1,0 +1,68 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton } from '../config/commonStyles'
+import Badge from './Badge.astro'
+
+type Tab = {
+  text: string
+  badge?: string
+  href?: string
+  active?: boolean
+}
+
+type Props = HTMLAttributes<'div'> & {
+  data?: Tab[]
+}
+
+const defaultData: Tab[] = [
+  {
+    text: 'SMART Cards',
+    badge: '6',
+    href: '#',
+    active: true,
+  },
+  {
+    text: 'My Linked Credit Cards',
+    badge: '2',
+    href: '#',
+  },
+  {
+    text: 'Line of Credit Virtual Cards',
+    badge: '3',
+    href: '#',
+  },
+]
+
+const { data = defaultData, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'relative flex w-full text-sm font-medium bg-gray-200 gap-0.5 rounded-lg shadow-sm',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    data.map(({ text, badge, href, active }) => (
+      <a
+        href={href}
+        class:list={['flex h-full w-full items-center justify-center border-b-2 bg-white px-3 py-2.5', active ? 'border-smart-main text-smart-main' : 'border-white text-gray-500', 'first:rounded-l-lg last:rounded-r-lg', 'focus:z-10', focusButton()]}
+      >
+        <div class="mr-2">{text}</div>
+        {badge && (
+          <Badge
+            color={active ? 'blue' : 'gray'}
+            rounded
+          >
+            {badge}
+          </Badge>
+        )}
+      </a>
+    ))
+  }
+</div>

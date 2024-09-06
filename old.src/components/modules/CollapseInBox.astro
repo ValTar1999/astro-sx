@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Collapse from '../Collapse.astro'
+import Icon from '../Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  headline: string
+  opened?: boolean
+  id?: string | number
+}
+
+const { headline, opened, id, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+}
+---
+
+<!-- CollapseInBox -->
+<Collapse
+  class:list={classConstructor.root}
+  {opened}
+  {id}
+  {...props}
+  edgeScroll
+>
+  <div
+    slot="header"
+    class="flex cursor-pointer items-center border-b border-gray-200 py-4"
+  >
+    <h3 class="text-lg font-medium text-gray-900">{headline}</h3>
+    <div class="ml-auto h-5 w-5 text-gray-400">
+      <Icon
+        icon="chevron-down"
+        data-collapse-icon
+      />
+    </div>
+  </div>
+
+  <div class="pt-6">
+    <slot />
+  </div>
+</Collapse>
+<!-- END CollapseInBox -->

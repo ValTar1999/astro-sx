@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { focusButton } from '../config/commonStyles'
+
+type TData = {
+  title: string
+  active?: boolean
+}
+
+type Props = HTMLAttributes<'div'> & {
+  data?: TData
+}
+
+const defaultData: TData = [
+  {
+    title: 'Card Details',
+    active: true,
+  },
+  {
+    title: 'Bill History',
+  },
+  {
+    title: 'Transaction History',
+  },
+]
+
+const { data = defaultData, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'grid grid-flow-col justify-start gap-x-6 border-b border-gray-200',
+    classes,
+  ],
+  item: [
+    'py-2.5 text-sm font-medium border-b-2 -m-1px',
+    focusButton(),
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {data.map((item) => <button class:list={[...classConstructor.item, item.active ? 'border-smart-main text-smart-main' : 'border-transparent text-gray-500']}>{item.title}</button>)}
+</div>

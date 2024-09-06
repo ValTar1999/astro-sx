@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'button'> & {
+  disabled?: boolean
+}
+
+const { disabled = false, ...props } = Astro.props
+
+let isClicked = false
+
+const classConstructor = {
+  root: [
+    props.class,
+    'relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2',
+    isClicked ? 'bg-indigo-600' : 'bg-gray-200',
+    !disabled && (isClicked ? 'hover:bg-indigo-700' : 'hover:bg-gray-300'),
+    disabled ? 'cursor-not-allowed' : '',
+  ],
+  translate: [
+    'translate pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out',
+    isClicked ? 'translate-x-5' : 'translate-x-0',
+    disabled ? 'bg-gray-100 bg-opacity-50' : '',
+  ],
+}
+---
+
+<button
+  class:list={classConstructor.root}
+  {...props}
+  role="switch"
+  aria-checked={isClicked ? 'true' : 'false'}
+  disabled={disabled ? true : undefined}
+>
+  <span
+    aria-hidden="true"
+    class:list={classConstructor.translate}
+  >
+  </span>
+</button>
+
+<script>
+  /* eslint-disable */
+  function toggleSwitch(button) {
+    let isClicked = false
+
+    button.addEventListener('click', () => {
+      isClicked = !isClicked
+      button.setAttribute('aria-checked', isClicked ? 'true' : 'false')
+      button.classList.toggle('bg-indigo-600', isClicked)
+      button.classList.toggle('hover:bg-indigo-700', isClicked)
+      button.classList.toggle('bg-gray-200', !isClicked)
+      button.classList.toggle('hover:bg-gray-300', !isClicked)
+      button.querySelector('.translate').classList.toggle('translate-x-5', isClicked)
+      button.querySelector('.translate').classList.toggle('translate-x-0', !isClicked)
+    })
+  }
+
+  const switchButtons = document.querySelectorAll('button[role="switch"]')
+  switchButtons.forEach(toggleSwitch)
+</script>

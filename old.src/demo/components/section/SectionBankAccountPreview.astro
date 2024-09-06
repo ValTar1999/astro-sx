@@ -1,0 +1,28 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import BankAccountPreview from '../../../components/BankAccountPreview.astro'
+
+const cards = [
+  { variant: 'accountBank' },
+  { variant: 'accountCard' },
+  { variant: 'card' },
+] as const
+---
+
+<Wrapper headline="BankAccountPreview">
+  <Table>
+    <tr>
+      {
+        cards.map((cardProps) => (
+          <td class="td flex">
+            <BankAccountPreview
+              variant={cardProps.variant}
+              {...cardProps}
+            />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

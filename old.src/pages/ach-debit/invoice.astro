@@ -1,0 +1,293 @@
+---
+import Layout from '@layouts/Layout.astro'
+// import WrapModal from '@components/modals/WrapModal.astro'
+// import Modal from '@components/modals/Modal.astro'
+import Icon from '@components/Icon.astro'
+import Badge from '@components/Badge.astro'
+// import BankAccountPreview from '@components/BankAccountPreview.astro'
+// import PaymentStepProgress from '@components/PaymentStepProgress.astro'
+// import CheckboxField from '@components/modules/CheckboxField.astro'
+import TooltipDark from '@components/TooltipDark.astro'
+import Button from '@components/Button.astro'
+import Box from '@components/layout/Box.astro'
+import { link as linkStyle } from '@config/commonStyles'
+// import DropdownCountry from '@components/modules/DropdownCountry.astro'
+// import Collapse from '@components/Collapse.astro'
+// import Dropdown from '@components/Dropdown.astro'
+// import SelectCard from '@components/UNVERIFIED/SelectCard.astro'
+// import Calendar from '@components/UNVERIFIED/Calendar.astro'
+import CollapseInBox from '@components/modules/CollapseInBox.astro'
+import TablePayableSummary from '@components/modules/TablePayableSummary.astro'
+import StaticActivityLog from '@components/static/StaticActivityLog.astro'
+import DropdownBankAccount from '@components/modules/DropdownBankAccount.astro'
+import DropdownSelectBankAccount from '@components/modules/DropdownSelectBankAccount.astro'
+import DropdownInvoiceCustomer from '@components/modules/DropdownInvoiceCustomer.astro'
+import DropdownCalendar from '@components/modules/DropdownCalendar.astro'
+import DropdownMultiSelect from '@components/modules/DropdownMultiSelect.astro'
+import DropdownPaymentAccount from '@components/modules/DropdownPaymentAccount.astro'
+---
+
+<Layout title="Invoice Page">
+  <Box class="mx-auto max-w-5xl">
+    <div
+      slot="header"
+      class="flex w-full items-center"
+    >
+      <Button
+        icon="arrow-left"
+        class="mr-4"
+        variant="linkSecondary"
+      />
+
+      <div class="mr-9 text-lg font-medium text-gray-900">Initiate a Payment</div>
+      <Button
+        class="ml-auto"
+        icon="refresh"
+        variant="gray"
+        size="md"
+        iconDirection="left"
+        title="Refresh status"
+      >
+        Refresh
+      </Button>
+    </div>
+
+    <div class="p-6">
+      <!-- row -->
+      <div class="flex flex-wrap items-center gap-6 pb-6">
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <div class="m-0 whitespace-nowrap text-2xl font-bold text-gray-900">
+            $39,823.41
+            <span class="text-gray-500">USD</span>
+          </div>
+
+          <div class="flex items-center">
+            <Badge
+              icon="flag"
+              iconDirection="left"
+              class="mr-4"
+            >
+              Unprocessed
+            </Badge>
+          </div>
+        </div>
+
+        <div class="ml-auto grid grid-flow-col items-center gap-6">
+          <div class="flex items-center gap-4">
+            <div class="text-sm font-medium">Payment Collection</div>
+            <DropdownInvoiceCustomer>
+              <TooltipDark
+                slot="badge"
+                data-dropdown-placement="bottom"
+              >
+                <Badge
+                  slot="trigger"
+                  data-dropdown-placement="bottom"
+                  rounded
+                >
+                  Not available
+                </Badge>
+                <div class="max-w-72 whitespace-normal p-3 text-left text-sm text-gray-100">
+                  This option is currently not available because ACH Debit is not active. Please go to <a
+                    href="#"
+                    class:list={['font-semibold', linkStyle()]}
+                    >Business Details</a
+                  > or to this <a
+                    href="#"
+                    class:list={['font-semibold', linkStyle()]}
+                    >Customer Profile</a
+                  > to enable it.
+                </div>
+              </TooltipDark>
+            </DropdownInvoiceCustomer>
+          </div>
+          <hr class="flex h-full w-1px bg-gray-300" />
+          <div class="flex items-center gap-2">
+            <Button size="md">Invoice: $39,823.41</Button>
+            <DropdownCalendar notification />
+          </div>
+        </div>
+      </div>
+      <!-- END row -->
+      <!-- row -->
+      <div class="flex gap-9 border-y border-gray-200 py-5">
+        <div>
+          <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Due Date</div>
+          <div class="text-base font-medium text-gray-700">Aug 13, 2023</div>
+        </div>
+        <hr class="flex h-auto w-1px bg-gray-300" />
+        <div>
+          <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">customer</div>
+          <div class="text-base font-medium text-gray-700">Flatley-Kovacek</div>
+        </div>
+        <hr class="flex h-auto w-1px bg-gray-300" />
+        <div>
+          <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Bill reference</div>
+          <div class="flex items-center gap-2 text-base font-medium text-gray-700">
+            LC7-C <Icon
+              class="inline-flex cursor-pointer text-gray-500"
+              icon="clipboard-copy"
+            />
+          </div>
+        </div>
+        <hr class="flex h-auto w-1px bg-gray-300" />
+        <div class="flex-grow">
+          <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Attachments</div>
+          <Badge icon="document-text">file01.xml</Badge>
+        </div>
+      </div>
+      <!-- END row -->
+      <!-- row -->
+
+      <div class="mt-6 flex flex-col gap-6">
+        <!-- ROW example 1 -->
+        <div class="grid-ata">
+          <div class="w-full min-w-0">
+            <div>
+              <div class="mb-1 flex items-center text-base font-medium">Customer Details</div>
+              <div class="mb-3 text-sm text-gray-500">
+                Provide your payor’s email address and/or phone number where the
+                <TooltipDark
+                  class="inline-block"
+                  slot="badge"
+                  data-dropdown-placement="top-start"
+                >
+                  <b
+                    class="font-semibold text-gray-700"
+                    slot="trigger"
+                  >
+                    SMART Collect
+                  </b>
+                  <div class="w-86 whitespace-normal p-4 text-left text-sm text-gray-300">
+                    <img
+                      src={`${Astro.site.href}assets/images/SMARTCollect-text.svg`}
+                      alt="SMART Collect"
+                      class="mb-1"
+                    />
+                    <div>Embedded payment solution that allows your business bill and collect payments from businesses or consumers</div>
+                    <Button
+                      variant="linkPrimary"
+                      size="md"
+                      class="mt-1"
+                    >
+                      Learn more →
+                    </Button>
+                  </div>
+                </TooltipDark>
+                workflow will be sent to.
+              </div>
+              <div>
+                <DropdownBankAccount />
+              </div>
+            </div>
+
+            <div>
+              <DropdownMultiSelect />
+
+              <div class="mt-1 text-sm text-gray-500">
+                Payment workflow: <a
+                  href="#"
+                  class:list={['font-semibold', linkStyle()]}
+                >
+                  Select Workflow →
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-9 flex flex-col items-start gap-6 rounded-md bg-gray-50 p-4">
+              <div>
+                <div class="mb-1 font-medium">Accounts on File</div>
+                <div class="text-sm text-gray-500">Add a new account for payment initiation.</div>
+              </div>
+              <DropdownBankAccount
+                variant="acc"
+                select="acc"
+              />
+              <DropdownPaymentAccount title="Add Customer Account" />
+
+              <TooltipDark
+                slot="badge"
+                data-dropdown-placement="bottom-start"
+              >
+                <Button
+                  slot="trigger"
+                  size="md"
+                  icon="plus"
+                  variant="secondary"
+                  disabled
+                  iconDirection="left"
+                >
+                  Add Customer Account
+                </Button>
+                <div class="max-w-72 whitespace-normal p-3 text-left text-sm text-gray-100">
+                  To add new accounts on file for this customer, please go to <a
+                    href="#"
+                    class:list={['font-semibold', linkStyle()]}
+                    >Business Details</a
+                  > or <a
+                    href="#"
+                    class:list={['font-semibold', linkStyle()]}
+                    >Customer Profile</a
+                  > to enable ACH debit.
+                </div>
+              </TooltipDark>
+            </div>
+          </div>
+
+          <div class="mt-20 flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+            <Icon
+              icon="arrow-right"
+              class="m-auto text-gray-500"
+            />
+          </div>
+
+          <div class="w-full min-w-0">
+            <div>
+              <div class="mb-1 flex items-center text-base font-medium">Receiving Account</div>
+              <div class="mb-3 text-sm text-gray-500">This account serves as the destination for funds charged from the customer for ACH receivables.</div>
+              <div>
+                <DropdownBankAccount />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--  -->
+        <!-- ROW example 2 -->
+        <div class="grid-ata">
+          <div class="w-full min-w-0">
+            <div>
+              <div class="mb-1 flex items-center text-base font-medium">Charge Customer</div>
+              <div class="mb-3 text-sm text-gray-500">Select customer account details you want to make the charge for this invoice. Transaction will be initiated immediately. Ensure you have consent from the customer to charge them on this account.</div>
+              <div>
+                <DropdownSelectBankAccount />
+                <DropdownSelectBankAccount placeholder="Select source account for fund retrieval" />
+                <!-- <DropdownBankAccount placeholder="Select source account for fund retrieval" /> -->
+              </div>
+              <div class="mt-3">
+                <DropdownPaymentAccount
+                  title="Add Customer Account"
+                  link="secondary"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--  -->
+      </div>
+      <!-- END row -->
+
+      <div class="flex flex-col gap-6 pt-9">
+        <CollapseInBox headline="Payable Summary">
+          <TablePayableSummary />
+        </CollapseInBox>
+        <CollapseInBox headline="Activity log">
+          <StaticActivityLog />
+        </CollapseInBox>
+      </div>
+    </div>
+
+    <div slot="footer">
+      <!--  -->
+    </div>
+  </Box>
+</Layout>

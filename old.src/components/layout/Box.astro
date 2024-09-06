@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  helloText?: string
+}
+
+const { class: classes, ...props } = Astro.props
+---
+
+<div
+  class:list={['relative w-full rounded-lg border border-gray-200 bg-white', classes]}
+  {...props}
+>
+  {
+    Astro.slots.has('header') && (
+      <div class="flex border-b border-gray-200 px-6 py-5">
+        <slot name="header" />
+      </div>
+    )
+  }
+
+  <slot />
+
+  {
+    Astro.slots.has('footer') && (
+      <div class="flex border-t border-gray-200 p-6">
+        <slot name="footer" />
+      </div>
+    )
+  }
+</div>

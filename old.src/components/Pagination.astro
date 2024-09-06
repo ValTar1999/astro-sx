@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Button from './Button.astro'
+import type { TIconName } from '../enums/Icon'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-center text-sm leading-5 text-gray-700',
+    classes,
+  ],
+}
+
+const buttonsArrow = [
+  'chevron-double-left',
+  'chevron-left',
+  'chevron-right',
+  'chevron-double-right',
+]
+---
+
+<div
+  class:list={[classConstructor.root]}
+  {...props}
+>
+  <div class="mr-4 flex items-center">
+    Rows per page:
+    <Button
+      variant="secondary"
+      size="md"
+      icon="chevron-down"
+      class="ml-2"
+    >
+      10
+    </Button>
+  </div>
+  <div class="flex items-center">
+    <div class="mr-2">
+      Showing <b class="font-semibold">1 - 10</b> of <b class="font-semibold">97</b> results
+    </div>
+    <div class="grid grid-flow-col gap-2">
+      {
+        buttonsArrow.map((icon: TIconName, index) => (
+          <Button
+            variant="secondary"
+            size="md"
+            icon={icon}
+            disabled={index < 2}
+          />
+        ))
+      }
+    </div>
+  </div>
+</div>

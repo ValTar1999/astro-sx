@@ -1,0 +1,139 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  numberCard: string
+}
+
+const { numberCard = '#5463', class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'shadow-sm rounded-lg border border-gray-300 bg-gray-50 p-4 w-full max-w-80',
+    classes,
+  ],
+  border: [
+    'w-full border-b border-gray-300',
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="text-end text-xs font-medium text-gray-700">{numberCard}</div>
+  <div class="flex w-full items-end gap-2 pt-2 text-gray-300">
+    <span class:list={classConstructor.border}></span>
+    $
+    <span class="h-6 min-w-[73px] rounded border border-gray-300"></span>
+  </div>
+  <div class:list={[classConstructor.border, 'pt-6']}></div>
+  <div class="flex w-full items-end gap-6 pt-6">
+    <span class:list={classConstructor.border}></span>
+    <span class:list={classConstructor.border}></span>
+  </div>
+  <div class="flex items-center gap-2 pt-3.5">
+    <div class="items-cnter flex">
+      <svg
+        class="mr-1"
+        width="9"
+        height="17"
+        viewBox="0 0 9 17"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          y="5.5"
+          width="3"
+          height="6"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+        <rect
+          x="5"
+          y="3.5"
+          width="4"
+          height="4"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+        <rect
+          x="5"
+          y="9.5"
+          width="4"
+          height="4"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+      </svg>
+      <div class="text-xs font-medium text-gray-700">000000000</div>
+    </div>
+    <div class="items-cnter flex">
+      <svg
+        class="mr-2"
+        width="9"
+        height="17"
+        viewBox="0 0 9 17"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          y="5.5"
+          width="3"
+          height="6"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+        <rect
+          x="5"
+          y="3.5"
+          width="4"
+          height="4"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+        <rect
+          x="5"
+          y="9.5"
+          width="4"
+          height="4"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+      </svg>
+      <div class="text-xs font-medium text-gray-700">0000000000000</div>
+      <svg
+        class="ml-1"
+        width="9"
+        height="17"
+        viewBox="0 0 9 17"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          y="3.5"
+          width="4"
+          height="4"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+        <rect
+          y="9.5"
+          width="4"
+          height="4"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+        <rect
+          x="6"
+          y="5.5"
+          width="3"
+          height="6"
+          rx="1"
+          fill="#D1D5DB"
+        ></rect>
+      </svg>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,208 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Badge from '@components/Badge.astro'
+import Icon from '@components/Icon.astro'
+import StaticActivityLog from '@components/static/StaticActivityLog.astro'
+import BankAccountPreview from '@components/BankAccountPreview.astro'
+import Avatar from '@components/Avatar.astro'
+// import StaticTablePaymentMethodDetails from '@components/static/StaticTablePaymentMethodDetails.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+  col: {
+    title: 'w-40 flex-shrink-0 px-4 py-5 text-xs font-medium uppercase tracking-wider text-gray-500',
+    content: 'px-4 py-4 text-sm w-full',
+  },
+  border: [
+    'border-b border-gray-200',
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>Notes</div>
+    <div class={classConstructor.col.content}>
+      <span class="font-medium"> The card payment has been initiated by your client and is awaiting you processing the card. Once processed you can mark the transaction as paid in the portal or if Transcard receives confirmation it was paid then the status will be automatically updated. </span>
+    </div>
+  </div>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>STATUS</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex flex-wrap gap-4">
+        <Badge
+          color="yellow"
+          icon="clock"
+          iconDirection="left"
+          >Pending Your Action</Badge
+        >
+      </div>
+    </div>
+  </div>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>attachments</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex flex-wrap gap-4">
+        <Badge
+          icon="document-text"
+          iconDirection="left"
+          >Adjuster_Report.pdf</Badge
+        >
+        <Badge
+          icon="document-text"
+          iconDirection="left"
+          >Adjuster_Report_02.pdf</Badge
+        >
+      </div>
+    </div>
+  </div>
+  <!--  -->
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>payment Method details</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex items-start gap-9">
+        <!--  -->
+        <div class="flex flex-shrink-0 items-center text-sm font-medium">
+          <div class="mr-2 w-6 flex-shrink-0">
+            <img
+              class="w-full"
+              src={`${Astro.site.href}assets/images/SMART-Disburse.svg`}
+              alt="SMART Disburse"
+            />
+          </div>
+          <span class="text-gray-800"> SMART Disburse </span>
+        </div>
+        <!--  -->
+        <Icon
+          icon="chevron-right"
+          class="flex-shrink-0 text-gray-400"
+        />
+        <!--  -->
+        <div class="flex-grow">
+          <div class="border-b border-gray-200 pb-2 pl-4 text-sm font-medium">
+            <span>Single-Party Payment</span>
+          </div>
+          <!--  -->
+          <table class="mt-2 w-full">
+            <thead>
+              <tr class="whitespace-nowrap border-b border-dashed border-gray-200 text-xs uppercase tracking-wider text-gray-500">
+                <th class="px-4 py-3.5 text-left font-medium">payee Name</th>
+                <th class="px-4 py-3.5 text-left font-medium">payment method</th>
+                <th class="px-4 py-3.5 text-right font-medium">amount</th>
+                <th class="px-4 py-3.5 text-right font-medium">status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="odd:bg-gray-50">
+                <td class="px-4 py-3.5 text-left">
+                  <div class="flex items-center">
+                    <Avatar class="mr-2.5 flex-shrink-0" />
+                    <span class="overflow-hidden text-ellipsis whitespace-nowrap text-sm font-medium">Big Kahuna Burger Ltd</span>
+                    <Badge
+                      color="blue"
+                      rounded
+                      size="sm"
+                      class="ml-2.5"
+                    >
+                      You
+                    </Badge>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 text-left">
+                  <span class="text-sm font-medium">—</span>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <div class="inline-flex items-center text-gray-500">
+                    <div class="font-medium text-gray-900">$5,000.00</div>
+                    <div class="ml-1 text-sm uppercase">USD</div>
+                  </div>
+                </td>
+                <td class="px-4 py-3.5 text-right">
+                  <Badge
+                    icon="clock"
+                    iconDirection="left"
+                  >
+                    Needs Response
+                  </Badge>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- <StaticTablePaymentMethodDetails class="flex-grow" /> -->
+      </div>
+    </div>
+  </div>
+  <!--  -->
+  <!--  -->
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>payment Method details</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex items-start gap-9">
+        <!--  -->
+        <div class="flex flex-shrink-0 items-center text-sm font-medium">
+          <span class="text-gray-800">Card</span>
+        </div>
+        <!--  -->
+        <Icon
+          icon="chevron-right"
+          class="flex-shrink-0 text-gray-400"
+        />
+        <!--  -->
+        <div class="flex-grow">
+          <BankAccountPreview
+            variant="card"
+            size="supplirePortal"
+            class="max-w-120"
+            nobox
+          />
+        </div>
+        <!-- <StaticTablePaymentMethodDetails class="flex-grow" /> -->
+      </div>
+    </div>
+  </div>
+  <!--  -->
+  <!--  -->
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>payment Method details</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex items-start gap-9">
+        <!--  -->
+        <div class="flex flex-shrink-0 items-center text-sm font-medium">
+          <span class="text-gray-800">Check</span>
+        </div>
+        <!--  -->
+        <Icon
+          icon="chevron-right"
+          class="flex-shrink-0 text-gray-400"
+        />
+        <!--  -->
+        <div class="flex-grow">
+          <BankAccountPreview
+            variant="card"
+            size="supplirePortalCheck"
+            class="max-w-120"
+            nobox
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--  -->
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>activity log</div>
+    <div class={classConstructor.col.content}>
+      <StaticActivityLog />
+    </div>
+  </div>
+</div>

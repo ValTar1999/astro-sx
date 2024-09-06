@@ -1,0 +1,328 @@
+---
+import { link as linkStyle } from '@config/commonStyles'
+
+import Layout from '@layouts/Layout.astro'
+import Box from '@components/layout/Box.astro'
+// import Modal from '@components/modals/Modal.astro'
+// import WrapModal from '@components/modals/WrapModal.astro'
+import Button from '@components/Button.astro'
+import Badge from '@components/Badge.astro'
+import Icon from '@components/Icon.astro'
+import StaticButtonConcated from '@components/static/StaticButtonConcated.astro'
+import DropdownNetwork from '@components/modules/DropdownNetwork.astro'
+import TooltipDark from '@components/TooltipDark.astro'
+import DropdownPaymentAccount from '@components/modules/DropdownPaymentAccount.astro'
+// import CheckboxField from '@components/modules/CheckboxField.astro'
+// import Checkbox from '@components/Checkbox.astro'
+// import InfoElement from '@components/UNVERIFIED/InfoElement.astro'
+// import ItemBankAccount from '@components/ItemBankAccount.astro'
+// import Input from '@components/Input.astro'
+
+// import { link as linkStyle } from '@config/commonStyles'
+// import DropdownCountry from '@components/modules/DropdownCountry.astro'
+---
+
+<Layout title="Customer Profile">
+  <Box class="mx-auto flex max-w-5xl flex-col gap-4 p-6">
+    <div class="mb-4 flex items-center gap-6">
+      <div class="text-2xl font-semibold">Big Kahuna Burger Ltd.</div>
+      <Badge
+        icon="briefcase"
+        color="green"
+        iconDirection="left"
+        >Customer Profile</Badge
+      >
+    </div>
+    <div>
+      <div class="mb-2 text-sm font-medium text-gray-700">Contact Information</div>
+      <div class="flex items-center gap-9">
+        <!-- item -->
+        <div class="itemc-center flex gap-1.5 text-gray-500">
+          <Icon
+            icon="user"
+            class="h-4.5 w-4.5 text-gray-400"
+          />
+          Michelle Anderson
+        </div>
+        <!-- item -->
+        <div class="itemc-center flex gap-1.5 text-gray-500">
+          <Icon
+            icon="phone"
+            class="h-4.5 w-4.5 text-gray-400"
+          />
+          + (555) 555-1234
+        </div>
+        <!-- item -->
+        <div class="itemc-center flex gap-1.5 text-gray-500">
+          <Icon
+            icon="mail"
+            class="h-4.5 w-4.5 text-gray-400"
+          />
+          michelle.anderson@mail.eu
+        </div>
+      </div>
+    </div>
+
+    <hr class="border-b-1 w-full border-gray-200" />
+
+    <div class="flex gap-9">
+      <div class="flex-grow">
+        <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Company ID</div>
+        <Badge rounded>#34</Badge>
+      </div>
+      <hr class="flex h-auto w-1px bg-gray-300" />
+      <div class="flex-grow">
+        <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Payment terms</div>
+        <div class="text-base font-medium text-gray-700">180 days credit</div>
+      </div>
+      <hr class="flex h-auto w-1px bg-gray-300" />
+      <div class="flex-grow">
+        <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Network Enrollment</div>
+        <div class="text-base font-medium text-gray-700"><DropdownNetwork /></div>
+      </div>
+      <hr class="flex h-auto w-1px bg-gray-300" />
+      <div class="flex-grow">
+        <div class="mb-1 text-xs font-medium uppercase tracking-wider text-gray-500">Company ID</div>
+        <Badge rounded>Not Available</Badge>
+      </div>
+    </div>
+
+    <hr class="border-b-1 w-full border-gray-200" />
+
+    <div class="pt-5">
+      <div class="flex items-center gap-6">
+        <div class="flex-grow">
+          <div class="mb-1 text-lg font-medium">Payment Accounts</div>
+          <div class="text-sm text-gray-500">Add customer account details for payment requests.</div>
+        </div>
+        <div>
+          <DropdownPaymentAccount />
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- Row -->
+      <div
+        data-collapse
+        class="border-gray-200 first:border-t"
+      >
+        <div
+          class="flex cursor-pointer items-center gap-3 border-b border-gray-200 py-3 pl-2 pr-4 hover:bg-gray-50"
+          data-collapse-toggle
+        >
+          <div>
+            <Icon
+              class="h-4.5 w-4.5 text-gray-400"
+              icon="chevron-right"
+              data-collapse-icon
+            />
+          </div>
+          <div>
+            <Icon
+              icon="library"
+              class="h-6 w-6 text-gray-400"
+            />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <div class="text-base font-medium text-gray-800">External Account</div>
+              <Badge>
+                <div>SMART Collect</div>
+                <div>
+                  <TooltipDark data-dropdown-placement="top">
+                    <Icon
+                      slot="trigger"
+                      icon="information-circle"
+                      class="ml-1 h-3.5 w-3.5 text-gray-400"
+                    />
+                    <div class="max-w-86 whitespace-normal p-3 text-sm text-gray-100">These bank account details have been provided by this customer for future payment requests.</div>
+                  </TooltipDark>
+                </div>
+              </Badge>
+            </div>
+            <div class="text-sm text-gray-500">••••6789</div>
+          </div>
+          <div class="ml-auto">
+            <Badge color="blue">Default</Badge>
+          </div>
+        </div>
+        <!--  -->
+        <div
+          class="h-0 overflow-hidden"
+          data-collapse-content
+        >
+          <div class="flex flex-col gap-2 py-4 pl-18.5 text-sm">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Velit, libero! Repudiandae minima iure voluptate porro nesciunt. Reiciendis ducimus ratione tenetur expedita repellat porro possimus quae. Libero est aspernatur dicta vel.</div>
+        </div>
+      </div>
+      <!--  -->
+      <!-- Row -->
+      <div
+        data-collapse
+        class="border-gray-200 first:border-t"
+      >
+        <div
+          class="flex cursor-pointer items-center gap-3 border-b border-gray-200 py-3 pl-2 pr-4 hover:bg-gray-50"
+          data-collapse-toggle
+        >
+          <div>
+            <Icon
+              class="h-4.5 w-4.5 text-gray-400"
+              icon="chevron-right"
+              data-collapse-icon
+            />
+          </div>
+          <div>
+            <Icon
+              icon="library"
+              class="h-6 w-6 text-gray-400"
+            />
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <div class="text-base font-medium text-gray-800">Main Account</div>
+            </div>
+            <div class="text-sm text-gray-500">••••1234</div>
+          </div>
+          <div class="ml-auto">
+            <StaticButtonConcated
+              data={[
+                { title: 'edit', icon: 'pencil' },
+                { title: 'remove', icon: 'trash' },
+              ]}
+            />
+          </div>
+        </div>
+        <!--  -->
+        <div
+          class="h-0 overflow-hidden"
+          data-collapse-content
+        >
+          <div class="flex flex-col gap-2 py-4 pl-18.5 text-sm">
+            <div class="font-semibold">Accounts Details</div>
+            <hr class="border-b-1 w-full border-gray-200" />
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center">
+                <div class="w-56 font-medium text-gray-500">Name</div>
+                <div class="w-94">Flatley-Kovacek</div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-56 font-medium text-gray-500">Routing Number</div>
+                <div class="w-94">••••0000</div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-56 font-medium text-gray-500">Account Number</div>
+                <div class="w-94">••••6789</div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-56 font-medium text-gray-500">
+                  Address <Icon
+                    icon="information-circle"
+                    class="inline-flex h-3.5 w-3.5 text-gray-400"
+                  />
+                </div>
+                <div class="w-94">3476 Orphan Road, Hayward, Wisconsin, 54843, United States</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+    </div>
+
+    <div class="pt-5">
+      <div>
+        <div class="mb-1 text-lg font-medium">Customer Account Charge Authorization</div>
+        <div class="text-sm text-gray-500">Enable/disable payment charging methods for this customer.</div>
+      </div>
+    </div>
+
+    <hr class="border-b-1 w-full border-gray-200" />
+
+    <!-- EXAMPLE #1 -->
+    <div class="flex items-start gap-9">
+      <!--  -->
+      <div class="flex-grow">
+        <div class="text-sm font-medium text-gray-700">ACH Debit</div>
+      </div>
+      <!--  -->
+      <div class="grid w-3/4 gap-6">
+        <div class="flex flex-shrink-0 items-center gap-9">
+          <div class="w-3/5 flex-shrink-0">
+            <div class="grid justify-items-start gap-1.5">
+              <Button
+                variant="secondary"
+                size="sm"
+                >Enable</Button
+              >
+              <div class="text-sm text-gray-500">Activate ACH Debit to automate invoice presentment using customer account details and streamline payments.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+    </div>
+
+    <!-- EXAMPLE #2 -->
+    <div class="flex items-start gap-9">
+      <!--  -->
+      <div class="flex-grow">
+        <div class="text-sm font-medium text-gray-700">ACH Debit</div>
+      </div>
+      <!--  -->
+      <div class="grid w-3/4 gap-6">
+        <div class="flex flex-shrink-0 items-center gap-9">
+          <div class="w-3/5 flex-shrink-0">
+            <div class="grid justify-items-start gap-1.5">
+              <Badge
+                icon="check-circle"
+                color="green"
+                iconDirection="left"
+              >
+                Enabled
+              </Badge>
+              <div class="text-sm text-gray-500">ACH debits are now enabled for receivables.<br />Go to <a class:list={[linkStyle(), 'font-semibold']}>Business Details</a> to update these preferences.</div>
+            </div>
+          </div>
+          <!-- --- -->
+          <div class="flex flex-grow justify-end">
+            <div class="grid grid-flow-col gap-4">
+              <Button
+                size="md"
+                variant="linkSecondary"
+              >
+                Turn off
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+    </div>
+
+    <!-- EXAMPLE #3 -->
+    <div class="flex items-start gap-9">
+      <!--  -->
+      <div class="flex-grow">
+        <div class="text-sm font-medium text-gray-700">ACH Debit</div>
+      </div>
+      <!--  -->
+      <div class="grid w-3/4 gap-6">
+        <div class="flex flex-shrink-0 items-center gap-9">
+          <div class="w-3/5 flex-shrink-0">
+            <div class="grid justify-items-start gap-1.5">
+              <Badge
+                icon="x-circle"
+                iconDirection="left"
+              >
+                Disabled
+              </Badge>
+              <div class="text-sm text-gray-500">ACH debits are disabled for receivables.<br />Go to <a class:list={[linkStyle(), 'font-semibold']}>Business Details</a> to enable it.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+    </div>
+  </Box>
+</Layout>

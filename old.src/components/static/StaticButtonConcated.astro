@@ -1,0 +1,51 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '@components/Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  data?: {
+    icon?: string
+    title?: string
+  }[]
+}
+
+const {
+  data = [
+    { title: 'process', icon: 'check' },
+    { title: 'cancel', icon: 'x' },
+  ],
+  class: classes,
+  ...props
+} = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex',
+    classes,
+  ],
+  button: 'custom-ring-btn-secondary inline-flex items-center justify-center whitespace-nowrap bg-white p-1 text-center font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:ring-offset-white focus:z-10 first:rounded-l first:ml-0 last:rounded-r -ml-1px',
+  icon: [
+    'flex-shrink-0 text-gray-500 w-4.5 h-4.5',
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    data.map(({ title, icon }) => (
+      <button
+        class:list={[classConstructor.button.common, classConstructor.button]}
+        aria-label={title}
+      >
+        <Icon
+          {icon}
+          variant="solid"
+          class:list={classConstructor.icon}
+        />
+      </button>
+    ))
+  }
+</div>

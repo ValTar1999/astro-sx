@@ -1,0 +1,50 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '../Icon.astro'
+import Button from '../Button.astro'
+import BankCard from '../BankCard.astro'
+import WrapModal from './WrapModal.astro'
+import BankAccountPreview from '../BankAccountPreview.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+}
+
+const { title, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'w-128',
+    classes,
+  ],
+}
+---
+
+<!-- Modal -->
+<WrapModal
+  class:list={classConstructor.root}
+  {...props}
+  noCross
+>
+  <div class="flex flex-col items-center justify-center gap-4 p-4">
+    <Icon
+      icon="check-circle"
+      class="h-11 w-11 text-green-500"
+    />
+    {title && <div class="text-lg font-semibold">{title}</div>}
+    <BankCard
+      secure
+      amount="$7,734.58"
+    />
+    <BankAccountPreview variant="card" />
+  </div>
+
+  <div slot="footer">
+    <Button
+      size="xl"
+      class="w-full"
+      >Details copied and confirmed</Button
+    >
+  </div>
+</WrapModal>
+<!--  -->

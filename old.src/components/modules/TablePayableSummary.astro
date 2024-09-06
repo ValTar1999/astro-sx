@@ -1,0 +1,131 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  data?: [
+    {
+      [key: 'name' | 'quantity' | 'unitPrice' | 'amount']: string | number
+    },
+  ]
+}
+
+const dataDefault = [
+  {
+    name: 'Chair KS8671',
+    quantity: '6',
+    unitPrice: '$332.95',
+    amount: '$1,997.70',
+  },
+  {
+    name: 'Pillow FT1241',
+    quantity: '2',
+    unitPrice: '$50.95',
+    amount: '$101.90',
+  },
+  {
+    name: 'TV Unit OSK112',
+    quantity: '1',
+    unitPrice: '$1,250.50',
+    amount: '$1,250.50',
+  },
+  {
+    name: 'Table VGY716',
+    quantity: '1',
+    unitPrice: '$1,725.25',
+    amount: '$1,725.25',
+  },
+  {
+    name: 'Sofa OG00GY',
+    quantity: '1',
+    unitPrice: '$13,332.95',
+    amount: '$13,332.95',
+  },
+  {
+    name: 'Sofa OG00GY',
+    quantity: '1',
+    unitPrice: '$13,332.95',
+    amount: '$13,332.95',
+  },
+  {
+    name: 'Bed Frame 812HYG87',
+    quantity: '1',
+    unitPrice: '$9,125.95',
+    amount: '$9,125.95',
+  },
+  {
+    name: 'Sliding Door Cupboard 0912GD712',
+    quantity: '1',
+    unitPrice: '$25,250.95',
+    amount: '$25,250.95',
+  },
+  {
+    name: 'Bed Cover 1124FH8',
+    quantity: '3',
+    unitPrice: '$115.95',
+    amount: '$347.80',
+  },
+] as const
+
+const { data = dataDefault, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'overflow-x-auto min-w-min',
+    classes,
+  ],
+  wrap: [
+    'align-middle min-w-full',
+  ],
+  thead: {
+    tr: [
+      'text-gray-500',
+    ],
+    th: [
+      'py-2 px-6 text-xs font-medium tracking-wider uppercase',
+    ],
+  },
+  tbody: {
+    td: [
+      'px-6 py-2 text-sm whitespace-nowrap',
+    ],
+  },
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <table class="w-full">
+    <thead class="border-b border-dashed border-gray-200">
+      <tr class:list={classConstructor.thead.tr}>
+        <th class:list={[...classConstructor.thead.th, 'text-left']}>item ({data.length})</th>
+        <th class:list={[...classConstructor.thead.th, 'text-left']}>quantity</th>
+        <th class:list={[...classConstructor.thead.th, 'text-right']}>unit price</th>
+        <th class:list={[...classConstructor.thead.th, 'text-right']}>amount</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-200">
+      {
+        data.map((row) => (
+          <tr>
+            {Object.keys(row).map((key, index) => {
+              const isMoney = [2, 3].includes(index)
+              const isFirst = index === 0
+
+              return (
+                <td
+                  class:list={[...classConstructor.tbody.td, isMoney ? 'text-right' : 'text-left', isFirst && 'max-w-64 overflow-hidden text-ellipsis']}
+                  title={row[key]}
+                >
+                  {row[key]}
+                  {isMoney && <span class="pl-1 uppercase text-gray-500">USD</span>}
+                </td>
+              )
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

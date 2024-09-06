@@ -1,0 +1,318 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
+
+import { link as linkStyle } from '../../config/commonStyles'
+
+import WrapSelected from '../WrapSelected.astro'
+import Icon from '../Icon.astro'
+import Badge from '../Badge.astro'
+import Button from '../Button.astro'
+import Dropdown from '../Dropdown.astro'
+import ItemBankAccount from '../ItemBankAccount.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  variant?: 'cards' | 'mop' | 'acc'
+  select?: 'card' | 'disburse' | 'smartcard' | 'acc'
+  placeholder?: string
+  // data?: any // change if not static
+}
+
+const { placeholder, class: classes, variant = 'cards', select = 'card', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex w-full',
+  ],
+  button: [
+    'w-full',
+    enumClasses.common,
+    enumClasses.colors.secondary,
+    enumSizes.buttonSize.default.lg,
+    enumSizes.rounded.lg,
+  ],
+}
+
+const selectDefault = {
+  card: {
+    title: 'Corporate Card LTD',
+    subtitle: '•••• 3204',
+    description: '12/2026',
+    icon: 'mastercard',
+  },
+  disburse: {
+    title: 'SMART Disburse',
+    icon: 'SMART-Disburse',
+  },
+  acc: {
+    title: 'Secondary Bank Account',
+    subtitle: '••••1010',
+  },
+}
+
+const defaultData = {
+  cards: [
+    {
+      card: 'mastercard',
+      detail: 'Corporate Card LTD •••• 3204',
+      description: 'Expires 12/2026',
+      balanceTitle: 'Available balance',
+      balance: '$23,050.00',
+      checked: true,
+    },
+    {
+      card: 'mastercard',
+      detail: 'Online Purchases •••• 0011',
+      description: 'Expires 12/2026',
+      balanceTitle: 'Available balance',
+      balance: '$1,340.00',
+    },
+    {
+      card: 'mastercard',
+      detail: 'Universal #5 •••• 1021',
+      description: 'Expires 12/2026',
+      balanceTitle: 'Available balance',
+      balance: '$1,340.00',
+    },
+  ],
+  acc: [
+    {
+      group: 'Bank Account',
+    },
+    {
+      detail: 'Secondary Bank Account',
+      description: 'Bank AG ••••1010',
+      balanceTitle: 'Balance',
+      balance: '$111,921.02',
+      checked: true,
+    },
+    {
+      detail: 'ICCP prepaid',
+      description: 'American Express ••••1911',
+      balanceTitle: 'Balance',
+      balance: '$56,921.02',
+    },
+    {
+      group: 'Virtual Card',
+    },
+    {
+      card: 'mastercard',
+      detail: 'Corporate Card LTD •••• 3204',
+      description: 'Expires 12/2026',
+      balanceTitle: 'Balance',
+      balance: '$23,050.00',
+    },
+    {
+      card: 'mastercard',
+      detail: 'Online Purchases •••• 0011',
+      description: 'Expires 12/2026',
+      balanceTitle: 'Balance',
+      balance: '$1,340.00',
+    },
+  ],
+  mop: [
+    {
+      title: 'SMART Card',
+      link: 'How this works',
+      subtitle: 'By choosing this option you can get cashback of up to <span class="font-medium text-green-500">1%</span> ($201.00 USD)',
+      recommended: true,
+    },
+    {
+      title: 'ACH',
+      description: '(1-3 business days)',
+    },
+    {
+      title: 'SMART Disburse',
+      icon: 'SMART-Disburse',
+      link: 'Learn more',
+      select: 'disburse',
+    },
+    {
+      title: 'SMART Exchange',
+      icon: 'SMART-Exchange',
+      link: 'Learn more',
+    },
+    {
+      title: 'Wire',
+      description: '(Same business day)',
+    },
+    {
+      title: 'Check',
+      description: '(Slowest)',
+    },
+    {
+      title: 'RTP',
+      description: '(1 hour)',
+      subtitle: 'Payment method is not available for this bank account. Please select another bank account or contact support for more information.',
+      notAwailable: true,
+    },
+  ],
+}
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-start"
+  data-dropdown-same-width
+>
+  <!--  -->
+  <button
+    slot="trigger"
+    class:list={[classConstructor.button]}
+  >
+    {
+      placeholder ? (
+        <div class="flex-grow text-left font-normal text-gray-400">{placeholder}</div>
+      ) : (
+        <>
+          {(selectDefault[select].icon || select === 'acc') && (
+            <div class="mr-2 w-6 flex-shrink-0 text-gray-500">
+              {['mastercard', 'visa'].includes(selectDefault[select].icon) ? (
+                <img
+                  class="w-full"
+                  src={`${Astro.site.href}assets/images/${selectDefault[select].icon}.svg`}
+                  alt={selectDefault[select].icon}
+                />
+              ) : (
+                <Icon icon="library" />
+              )}
+            </div>
+          )}
+          <div class="flex flex-grow overflow-hidden text-left text-base">
+            <div
+              class="mr-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
+              title={selectDefault[select].title}
+            >
+              {selectDefault[select].title}
+            </div>
+            {selectDefault[select].subtitle}
+            {selectDefault[select].description && <div class="ml-1 text-gray-500">12/2026</div>}
+          </div>
+        </>
+      )
+    }
+    <Icon
+      icon="selector"
+      class="-mr-1 ml-2 text-gray-500"
+    />
+  </button>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-full divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+  >
+    {
+      variant !== 'mop' && (
+        <>
+          {defaultData[variant].map((item) => {
+            const { checked } = item
+
+            return (
+              <>
+                {item.group ? (
+                  <div class="bg-gray-100 px-4 py-2 text-sm font-medium text-gray-500">{item.group}</div>
+                ) : (
+                  <WrapSelected
+                    class="first:rounded-t last:rounded-b"
+                    checked={checked}
+                  >
+                    <ItemBankAccount {...item} />
+                  </WrapSelected>
+                )}
+              </>
+            )
+          })}
+
+          {variant === 'cards' && (
+            <div class="border-t border-gray-200 px-4 py-3">
+              <Button
+                size="lg"
+                icon="plus"
+                iconDirection="left"
+                variant="linkPrimary"
+                class="w-full"
+              >
+                Create new card
+              </Button>
+            </div>
+          )}
+        </>
+      )
+    }
+
+    {
+      variant === 'mop' &&
+        defaultData.mop.map((item) => {
+          const { icon, title, description, subtitle, link, recommended, notAwailable } = item
+
+          return (
+            <WrapSelected
+              class="first:rounded-t last:rounded-b"
+              checked={select === item.select}
+              disabled={notAwailable}
+            >
+              <div class="w-full">
+                <div class="flex items-center">
+                  {icon && (
+                    <div class="mr-3">
+                      <img
+                        class="h-5 w-5"
+                        src={`${Astro.site.href}assets/images/${icon}.svg`}
+                        alt={icon}
+                      />
+                    </div>
+                  )}
+                  <div class={notAwailable && 'text-gray-500'}>{title}</div>
+
+                  {description && <div class:list={['ml-2', notAwailable ? 'text-gray-400' : 'text-gray-500']}>{description}</div>}
+                  {link && (
+                    <a
+                      href="#"
+                      class:list={['mx-2 inline-flex items-center', linkStyle()]}
+                    >
+                      {link}{' '}
+                      <Icon
+                        icon="arrow-right"
+                        class="ml-1 h-4 w-4"
+                      />
+                    </a>
+                  )}
+                  {recommended && (
+                    <Badge
+                      class="ml-auto"
+                      color="blue"
+                      size="sm"
+                      rounded
+                    >
+                      Recommended
+                    </Badge>
+                  )}
+                  {notAwailable && (
+                    <Badge
+                      class="ml-auto bg-gray-200 text-gray-800"
+                      color="custom"
+                      size="sm"
+                      rounded
+                    >
+                      Not available
+                    </Badge>
+                  )}
+                </div>
+                {subtitle && (
+                  <div
+                    class:list={['mt-1 text-sm', notAwailable ? 'text-gray-400' : 'text-gray-500']}
+                    set:html={subtitle}
+                  />
+                )}
+              </div>
+            </WrapSelected>
+          )
+        })
+    }
+  </div>
+  <!--  -->
+</Dropdown>

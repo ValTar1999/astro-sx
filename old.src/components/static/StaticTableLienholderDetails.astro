@@ -1,0 +1,85 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Badge from '@components/Badge.astro'
+import Icon from '@components/Icon.astro'
+import StaticActivityLog from '@components/static/StaticActivityLog.astro'
+import StaticTablePaymentMethodDetails from '@components/static/StaticTablePaymentMethodDetails.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+  col: {
+    title: 'w-40 flex-shrink-0 px-4 py-5 text-xs font-medium uppercase tracking-wider text-gray-500',
+    content: 'px-4 py-4 text-sm w-full',
+  },
+  border: [
+    'border-b border-gray-200',
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>Notes</div>
+    <div class={classConstructor.col.content}>
+      <span class="font-medium">Ligula vehicula consequat morbi a ipsum integer a nibh in quis justo maecenas rhoncus aliquam lacus morbi</span>
+    </div>
+  </div>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>attachments</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex flex-wrap gap-4">
+        <Badge
+          icon="document-text"
+          iconDirection="left"
+          >Adjuster_Report.pdf</Badge
+        >
+        <Badge
+          icon="document-text"
+          iconDirection="left"
+          >Adjuster_Report_02.pdf</Badge
+        >
+      </div>
+    </div>
+  </div>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>activity log</div>
+    <div class={classConstructor.col.content}>
+      <div class="flex items-start gap-9">
+        <!--  -->
+        <div class="flex flex-shrink-0 items-center text-sm font-medium">
+          <div class="mr-2 w-6 flex-shrink-0">
+            <img
+              class="w-full"
+              src={`${Astro.site.href}assets/images/SMART-Disburse.svg`}
+              alt="SMART Disburse"
+            />
+          </div>
+          <span class="text-gray-800"> SMART Disburse </span>
+        </div>
+        <!--  -->
+        <Icon
+          icon="chevron-right"
+          class="flex-shrink-0 text-gray-400"
+        />
+        <!--  -->
+        <StaticTablePaymentMethodDetails class="flex-grow" />
+      </div>
+    </div>
+  </div>
+  <div class:list={['flex items-start', classConstructor.border]}>
+    <div class={classConstructor.col.title}>activity log</div>
+    <div class={classConstructor.col.content}>
+      <StaticActivityLog />
+    </div>
+  </div>
+</div>

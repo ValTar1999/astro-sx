@@ -1,0 +1,93 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { type TVariants } from '../../enums/Button'
+
+import Button from '@components/Button.astro'
+import Dropdown from '@components/Dropdown.astro'
+import Icon from '@components/Icon.astro'
+import { focusItem } from '@/config/commonStyles'
+
+type Props = HTMLAttributes<'div'> & {
+  variant?: TVariants
+}
+
+const { class: classes, variant = 'secondary', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  button: [],
+  item: [
+    'flex items-start py-3 px-4 first:rounded-t last:rounded-b',
+    focusItem(),
+  ],
+}
+
+const data = [
+  {
+    title: 'SMART Disburse Direct Template',
+    description: 'File template for initiating SMART Disburse transactions.',
+  },
+  {
+    title: 'SMART Collect Direct Template',
+    description: 'File template for initiating SMART Collect transactions.',
+  },
+  {
+    title: 'Bill Template',
+    description: 'File template for presenting bills.',
+  },
+  {
+    title: 'Invoice Template',
+    description: 'File template for presenting invoices.',
+  },
+]
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-start"
+>
+  <!--  -->
+  <div slot="trigger">
+    <Button
+      {variant}
+      size="md"
+      icon="chevron-down"
+      class:list={classConstructor.button}
+    >
+      Download CSV Template
+    </Button>
+  </div>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-full divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+  >
+    <div class="grid w-90 text-left">
+      {
+        data.map(({ title, description }) => (
+          <a
+            class:list={classConstructor.item}
+            href="#"
+            download
+          >
+            <Icon
+              icon="document-download"
+              class="mr-2 text-blue-500"
+            />
+            <div class="grid w-full">
+              <div class="text-base font-medium text-blue-600">{title}</div>
+              <div class="text-sm text-gray-500">{description}</div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <!--  -->
+</Dropdown>

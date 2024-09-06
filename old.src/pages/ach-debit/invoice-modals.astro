@@ -1,0 +1,1054 @@
+---
+import Layout from '@layouts/Layout.astro'
+import WrapModal from '@components/modals/WrapModal.astro'
+import Modal from '@components/modals/Modal.astro'
+import Icon from '@components/Icon.astro'
+import BankAccountPreview from '@components/BankAccountPreview.astro'
+import PaymentStepProgress from '@components/PaymentStepProgress.astro'
+import CheckboxField from '@components/modules/CheckboxField.astro'
+import Button from '@components/Button.astro'
+import { link as linkStyle } from '@config/commonStyles'
+import Input from '@components/Input.astro'
+import DropdownCountry from '@components/modules/DropdownCountry.astro'
+import Collapse from '@components/Collapse.astro'
+import Dropdown from '@components/Dropdown.astro'
+import SelectCard from '@components/UNVERIFIED/SelectCard.astro'
+import Calendar from '@components/UNVERIFIED/Calendar.astro'
+
+const daysConfig1 = {
+  startDate: '2023-07-27',
+  endDate: '2023-09-06',
+  month: 8, // Current month (August)
+  today: '2023-08-04', // Today
+  due: '2023-08-13', // Due date
+}
+
+const daysConfig2 = {
+  startDate: '2023-07-27',
+  endDate: '2023-09-06',
+  month: 8, // Current month (August)
+  today: '2023-08-04', // Today
+  selected: '2023-08-12', // Selected date
+  due: '2023-08-13', // Due date
+}
+---
+
+<Layout title="Invoice Page">
+  <div class="flex flex-wrap items-start gap-6">
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Schedule for Later</div>
+      <Calendar {...daysConfig1} />
+      <div class="grid gap-6 px-6 py-4">
+        <div class="flex items-start gap-3 rounded-lg bg-gray-50 p-4">
+          <div class="text-gray-500">
+            <Icon icon="information-circle" />
+          </div>
+          <div class="grid gap-1 text-sm">
+            <div class="font-medium text-gray-900">Schedule Timing</div>
+            <div class="text-gray-500">Please note that all scheduled payments will be submitted on selected date starting from 9 AM (ET).</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid pb-6">
+        <div class="mx-6 border-t pb-2 pt-4 text-lg font-medium">Recommended</div>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Tomorrow morning</div>
+          <div class="text-gray-500">Aug 05, 09:00 PM (ET)</div>
+        </a>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Monday morning</div>
+          <div class="text-gray-500">Aug 10, 09:00 PM (ET)</div>
+        </a>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Due date</div>
+          <div class="text-gray-500">Aug 13, 09:00 PM (ET)</div>
+        </a>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Cancel</Button
+        >
+        <Button
+          disabled
+          variant="primary"
+          size="lg"
+          >Select</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Schedule for Later</div>
+      <Calendar {...daysConfig1} />
+      <div class="grid gap-6 px-6 py-4">
+        <div class="flex items-start gap-3 rounded-lg bg-gray-50 p-4">
+          <div class="text-gray-500">
+            <Icon icon="information-circle" />
+          </div>
+          <div class="grid gap-1 text-sm">
+            <div class="font-medium text-gray-900">Schedule Timing</div>
+            <div class="text-gray-500">Please note that all scheduled payments will be submitted on selected date starting from 9 AM (ET).</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid pb-6">
+        <div class="mx-6 border-t pb-2 pt-4 text-lg font-medium">Recommended</div>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Tomorrow morning</div>
+          <div class="text-gray-500">Aug 05, 09:00 PM (ET)</div>
+        </a>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Monday morning</div>
+          <div class="text-gray-500">Aug 10, 09:00 PM (ET)</div>
+        </a>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Due date</div>
+          <div class="text-gray-500">Aug 13, 09:00 PM (ET)</div>
+        </a>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Select</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Schedule for Later</div>
+      <Calendar {...daysConfig2} />
+      <div class="grid gap-6 px-6 py-4">
+        <div class="flex items-start gap-3 rounded-lg bg-gray-50 p-4">
+          <div class="text-gray-500">
+            <Icon icon="information-circle" />
+          </div>
+          <div class="grid gap-1 text-sm">
+            <div class="font-medium text-gray-900">Schedule Timing</div>
+            <div class="text-gray-500">Please note that all scheduled payments will be submitted on selected date starting from 9 AM (ET).</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid pb-6">
+        <div class="mx-6 border-t pb-2 pt-4 text-lg font-medium">Recommended</div>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Tomorrow morning</div>
+          <div class="text-gray-500">Aug 05, 09:00 PM (ET)</div>
+        </a>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Monday morning</div>
+          <div class="text-gray-500">Aug 10, 09:00 PM (ET)</div>
+        </a>
+        <a
+          href=""
+          class="flex items-center justify-between px-6 py-2 text-sm transition duration-300 hover:bg-gray-100"
+        >
+          <div class="font-medium text-gray-900">Due date</div>
+          <div class="text-gray-500">Aug 13, 09:00 PM (ET)</div>
+        </a>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Select</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Select Payment Workflow</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="grid gap-2">
+          <SelectCard
+            badge="Default"
+            selected
+          />
+          <SelectCard
+            title="Auto Insurance Claimants"
+            description="Used for claims for all auto insurance contracts."
+          />
+          <SelectCard
+            title="Premium Collection"
+            description="Used for collecting customer insurance premiums."
+          />
+        </div>
+        <div class="">
+          Manage your default ”Pay Another Way” payment methods preferences in <a
+            href="#"
+            class:list={[`font-medium text-blue-600`, `${linkStyle()}`]}
+            >Payment Workflows➜</a
+          >
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Save</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Invoice Now</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="flex items-center justify-center">
+          <div class="text-2xl font-bold text-gray-900">$39,823.41</div>
+        </div>
+        <div>
+          <BankAccountPreview
+            variant="card"
+            size="cardInvoice"
+          />
+          <!-- separator -->
+          <div
+            class="my-1.5 flex items-center"
+            aria-hidden="true"
+          >
+            <div class="flex flex-grow border-b border-gray-100"></div>
+            <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-down"
+                class="m-auto text-gray-500"
+              />
+            </div>
+            <div class="flex flex-grow border-b border-gray-100"></div>
+          </div>
+          <!--  -->
+          <BankAccountPreview variant="invoice" />
+        </div>
+
+        <CheckboxField
+          title="Make default payment method"
+          subtitle={`Checking this means next time you make a payment request it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">customer profile.</a>`}
+        />
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Invoice</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Payment Request Submitted!"
+      description="Your payment request is in progress. Check back later for status updates. If there are additional actions for you to take, you'll be notified."
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+
+      <PaymentStepProgress title="Request Initiation" />
+      <Button
+        size="xl"
+        class="-mt-2 w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Add Bank Account Details
+      </div>
+      <form class="grid gap-4 px-6 py-4">
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="name"
+            >Account Name</label
+          >
+          <Input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Account Name"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="number"
+            >Routing Number</label
+          >
+          <Input
+            type="number"
+            id="number"
+            name="number"
+            placeholder="000-0000-000"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="accountNumber"
+            >Account Number</label
+          >
+          <Input
+            type="number"
+            id="accountNumber"
+            name="accountNumber"
+            placeholder="0000-0000-0000"
+          />
+        </div>
+      </form>
+
+      <div>
+        <Collapse class="mx-6 mb-6 rounded-md bg-gray-50">
+          <div
+            slot="header"
+            class="flex cursor-pointer items-center p-4"
+          >
+            <Icon
+              icon="chevron-down"
+              class="mr-1.5 text-blue-500"
+              data-collapse-icon
+            />
+            <h3 class="text-base font-semibold text-blue-600">More Info</h3>
+            <Dropdown
+              data-dropdown-placement="top"
+              class="ml-1"
+            >
+              <!--  -->
+            </Dropdown>
+            <div class="ml-auto text-sm font-medium text-gray-400">Optional</div>
+          </div>
+          <div class="mx-4 grid gap-1">
+            <DropdownCountry disabled />
+          </div>
+
+          <form class="grid gap-4 p-4">
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="address1"
+                >Address Line 1</label
+              >
+              <Input
+                type="text"
+                id="address1"
+                name="address1"
+                placeholder="Address Line 1"
+              />
+            </div>
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="address2"
+                >Address Line 2</label
+              >
+              <Input
+                type="text"
+                id="address2"
+                name="address2"
+                placeholder="Address Line 2"
+              />
+            </div>
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="city"
+                >City</label
+              >
+              <Input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="City"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="grid gap-1">
+                <label
+                  class="text-sm font-medium text-gray-700"
+                  for="zip"
+                  >ZIP Code</label
+                >
+                <Input
+                  type="text"
+                  id="zip"
+                  name="zip"
+                  placeholder="ZIP Code"
+                />
+              </div>
+              <div class="grid gap-1">
+                <label
+                  class="text-sm font-medium text-gray-700"
+                  for="state"
+                  >State</label
+                >
+                <Input
+                  type="text"
+                  id="state"
+                  name="state"
+                  placeholder="State"
+                />
+              </div>
+            </div>
+          </form>
+        </Collapse>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="xl"
+          class="w-full"
+          >Add</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Add Bank Account Details
+      </div>
+      <form class="grid gap-4 px-6 py-4">
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="number"
+            >Card Number</label
+          >
+          <Input
+            type="number"
+            id="number"
+            name="number"
+            placeholder="0000 0000 0000 0000"
+            icon="credit-card"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="expiry"
+              >Expiry</label
+            >
+            <Input
+              type="number"
+              id="expiry"
+              name="expiry"
+              placeholder="MM / YY"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="CVC"
+              >CVC</label
+            >
+            <Input
+              type="number"
+              id="CVC"
+              name="CVC"
+              placeholder="CVC"
+            />
+          </div>
+        </div>
+      </form>
+
+      <div>
+        <Collapse class="mx-6 mb-6 rounded-md bg-gray-50">
+          <div
+            slot="header"
+            class="flex cursor-pointer items-center p-4"
+          >
+            <Icon
+              icon="chevron-down"
+              class="mr-1.5 text-blue-500"
+              data-collapse-icon
+            />
+            <h3 class="text-base font-semibold text-blue-600">More Info</h3>
+            <Dropdown
+              data-dropdown-placement="top"
+              class="ml-1"
+            >
+              <!--  -->
+            </Dropdown>
+            <div class="ml-auto text-sm font-medium text-gray-400">Optional</div>
+          </div>
+          <form class="mx-4 mb-9">
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="nameCard"
+                >Name on Card</label
+              >
+              <Input
+                type="text"
+                id="nameCard"
+                name="nameCard"
+                placeholder="Full Name"
+              />
+            </div>
+          </form>
+          <div class="mx-4 grid gap-1">
+            <DropdownCountry disabled />
+          </div>
+
+          <form class="grid gap-4 p-4">
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="address1"
+                >Address Line 1</label
+              >
+              <Input
+                type="text"
+                id="address1"
+                name="address1"
+                placeholder="Address Line 1"
+              />
+            </div>
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="address2"
+                >Address Line 2</label
+              >
+              <Input
+                type="text"
+                id="address2"
+                name="address2"
+                placeholder="Address Line 2"
+              />
+            </div>
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="city"
+                >City</label
+              >
+              <Input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="City"
+              />
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="grid gap-1">
+                <label
+                  class="text-sm font-medium text-gray-700"
+                  for="zip"
+                  >ZIP Code</label
+                >
+                <Input
+                  type="text"
+                  id="zip"
+                  name="zip"
+                  placeholder="ZIP Code"
+                />
+              </div>
+              <div class="grid gap-1">
+                <label
+                  class="text-sm font-medium text-gray-700"
+                  for="state"
+                  >State</label
+                >
+                <Input
+                  type="text"
+                  id="state"
+                  name="state"
+                  placeholder="State"
+                />
+              </div>
+            </div>
+          </form>
+        </Collapse>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="xl"
+          class="w-full"
+          >Add</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Invoice Now</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="flex items-center justify-center">
+          <div class="text-2xl font-bold text-gray-900">$39,823.41</div>
+        </div>
+        <div>
+          <BankAccountPreview
+            variant="card"
+            size="cardInvoice2"
+          />
+          <!-- separator -->
+          <div
+            class="my-1.5 flex items-center"
+            aria-hidden="true"
+          >
+            <div class="flex flex-grow border-b border-gray-100"></div>
+            <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-down"
+                class="m-auto text-gray-500"
+              />
+            </div>
+            <div class="flex flex-grow border-b border-gray-100"></div>
+          </div>
+          <!--  -->
+          <BankAccountPreview variant="invoice" />
+        </div>
+
+        <CheckboxField
+          title="Make default payment method"
+          subtitle={`Checking this means next time you make a payment request it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">customer profile.</a>`}
+        />
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Invoice</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Charge</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="flex items-center justify-center">
+          <div class="text-2xl font-bold text-gray-900">$39,823.41</div>
+        </div>
+        <div>
+          <BankAccountPreview
+            variant="card"
+            size="cardCharge1"
+          />
+          <!-- separator -->
+          <div
+            class="my-1.5 flex items-center"
+            aria-hidden="true"
+          >
+            <div class="flex flex-grow border-b border-gray-100"></div>
+            <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-down"
+                class="m-auto text-gray-500"
+              />
+            </div>
+            <div class="flex flex-grow border-b border-gray-100"></div>
+          </div>
+          <!--  -->
+          <BankAccountPreview
+            variant="card"
+            size="cardCharge2"
+          />
+        </div>
+
+        <CheckboxField
+          title="Make default payment method"
+          subtitle={`Checking this means next time you make a payment request it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">customer profile.</a>`}
+        />
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Charge</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Payment Submitted!"
+      description="Your payment is in progress. Check back later for status updates. If there are additional actions for you to take, you'll be notified."
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+
+      <PaymentStepProgress title="Request Initiation" />
+      <Button
+        size="xl"
+        class="-mt-2 w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Charge</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="flex items-center justify-center">
+          <div class="text-2xl font-bold text-gray-900">$39,823.41</div>
+        </div>
+        <div>
+          <BankAccountPreview variant="charge1" />
+          <!-- separator -->
+          <div
+            class="my-1.5 flex items-center"
+            aria-hidden="true"
+          >
+            <div class="flex flex-grow border-b border-gray-100"></div>
+            <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-down"
+                class="m-auto text-gray-500"
+              />
+            </div>
+            <div class="flex flex-grow border-b border-gray-100"></div>
+          </div>
+          <!--  -->
+          <BankAccountPreview variant="invoice" />
+        </div>
+
+        <CheckboxField
+          title="Make default payment method"
+          subtitle={`Checking this means next time you make a payment request it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">customer profile.</a>`}
+        />
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Charge</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Schedule for Later</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="flex flex-col items-center">
+          <div class="text-2xl font-bold text-gray-900">$39,823.41</div>
+          <div class="flex items-center pt-1.5">
+            <div class="mr-1.5 text-gray-400">
+              <Icon
+                variant="solid"
+                icon="calendar"
+              />
+            </div>
+            <div class="text-sm font-medium text-gray-900">Schedule for 05/08/2023</div>
+          </div>
+        </div>
+        <div>
+          <BankAccountPreview
+            variant="card"
+            size="cardInvoice2"
+          />
+          <!-- separator -->
+          <div
+            class="my-1.5 flex items-center"
+            aria-hidden="true"
+          >
+            <div class="flex flex-grow border-b border-gray-100"></div>
+            <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-down"
+                class="m-auto text-gray-500"
+              />
+            </div>
+            <div class="flex flex-grow border-b border-gray-100"></div>
+          </div>
+          <!--  -->
+          <BankAccountPreview variant="invoice" />
+        </div>
+
+        <CheckboxField
+          title="Make default payment method"
+          subtitle={`Checking this means next time you make a payment request it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">customer profile.</a>`}
+        />
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Schedule</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Payment Request Scheduled!"
+      description="Your payment request has been scheduled for 01/23/22. If there are additional actions for you to take, you'll be notified."
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+
+      <PaymentStepProgress title="Request Initiation" />
+      <Button
+        size="xl"
+        class="-mt-2 w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Are you sure you want to remove this card?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Remove</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!-- -->
+    <WrapModal class="w-128">
+      <div slot="header">Collect on Due Date</div>
+
+      <div class="grid gap-6 p-6">
+        <div class="flex flex-col items-center">
+          <div class="text-2xl font-bold text-gray-900">$39,823.41</div>
+          <div class="flex items-center pt-1.5">
+            <div class="mr-1.5 text-gray-400">
+              <Icon
+                variant="solid"
+                icon="calendar"
+              />
+            </div>
+            <div class="text-sm font-medium text-gray-900">Due Date: 13/08/2023</div>
+          </div>
+        </div>
+        <div>
+          <BankAccountPreview
+            variant="card"
+            size="cardInvoice2"
+          />
+          <!-- separator -->
+          <div
+            class="my-1.5 flex items-center"
+            aria-hidden="true"
+          >
+            <div class="flex flex-grow border-b border-gray-100"></div>
+            <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-down"
+                class="m-auto text-gray-500"
+              />
+            </div>
+            <div class="flex flex-grow border-b border-gray-100"></div>
+          </div>
+          <!--  -->
+          <BankAccountPreview variant="invoice" />
+        </div>
+
+        <CheckboxField
+          title="Make default payment method"
+          subtitle={`Checking this means next time you make a payment request it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">customer profile.</a>`}
+        />
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          size="lg"
+          variant="secondary"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="lg"
+          >Collect on Due Date</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Are you sure you want to remove Schedule Date?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Remove</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>

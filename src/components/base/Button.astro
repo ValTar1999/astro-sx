@@ -1,0 +1,38 @@
+---
+import type { HTMLTag, HTMLAttributes, Polymorphic } from 'astro/types'
+
+type Props<Tag extends HTMLTag> = (Polymorphic<{ as: Tag }> | HTMLAttributes<'button'>) & {
+  variant?: string
+}
+
+const { as: Tag = 'button', variant = 'primary', class: classes, ...props } = Astro.props
+
+const CLASSES = {
+  common:
+    'inline-flex items-center justify-center rounded text-base min-h-11 py-2 px-6 leading-6 font-medium text-center',
+  primary: 'bg-button-blue text-white shadow-button-blue hover:bg-button-blue-hover',
+  secondary: 'text-gray-700 shadow-button-secondary hover:bg-gray-50',
+  danger: 'bg-red-600 text-white hover:bg-red-700',
+  disabled: 'bg-gray-200 text-gray-400 cursor-not-allowed pointer-events-none',
+}
+
+const classConstructor = {
+  root: [
+    CLASSES.common,
+    props.disabled ? CLASSES.disabled : CLASSES[variant],
+    // props.disabled ? 'outline-none' : global.alias.commonFocus,
+    classes,
+  ],
+}
+---
+
+<!-- Button -->
+<Tag
+  class:list={classConstructor.root}
+  disabled={Tag === 'button' && props.disabled}
+  onclick={props.disabled && 'event.preventDefault()'}
+  {...props}
+>
+  <slot />
+</Tag>
+<!-- END Button -->

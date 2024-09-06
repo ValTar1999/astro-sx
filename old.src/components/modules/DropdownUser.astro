@@ -1,0 +1,96 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton, focusItem } from '../../config/commonStyles'
+import Dropdown from '../Dropdown.astro'
+import Avatar from '../Avatar.astro'
+import Icon from '../Icon.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+  ],
+  button: [
+    'rounded-full',
+    focusButton(),
+  ],
+  menu: {
+    root: [
+      'w-50 rounded bg-white shadow-dropdown divide-y divide-gray-200',
+    ],
+    header: [
+      'px-4 py-4',
+    ],
+    userName: [
+      'overflow-hidden m-0 text-base font-semibold text-ellipsis text-gray-900',
+    ],
+    userRole: [
+      'text-sm font-normal text-gray-500',
+    ],
+    item: [
+      'relative inline-flex items-center w-full px-4 py-3 text-sm font-normal text-gray-900 focus:z-10 hover:bg-gray-50 last:rounded-b',
+      focusItem(),
+    ],
+    icon: [
+      'mr-3 text-gray-500',
+    ],
+  },
+}
+
+const items = [
+  {
+    icon: 'user',
+    title: 'Profile',
+  },
+  {
+    icon: 'logout',
+    title: 'Sign out',
+  },
+]
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <button
+    slot="trigger"
+    class:list={[classConstructor.button]}
+  >
+    <Avatar
+      size="md"
+      imageSrc={`${Astro.site.href}assets/images/avatar-example.jpeg`}
+    />
+  </button>
+
+  <div
+    slot="menu"
+    class:list={[classConstructor.menu.root]}
+  >
+    <div class:list={[classConstructor.menu.header]}>
+      <h4 class:list={[classConstructor.menu.userName]}>Emil Schaefer</h4>
+      <span class:list={[classConstructor.menu.userRole]}>Role</span>
+    </div>
+    <div>
+      {
+        items.map((item) => (
+          <a
+            href={item.href || '#'}
+            class:list={classConstructor.menu.item}
+          >
+            <Icon
+              icon={item.icon}
+              class:list={classConstructor.menu.icon}
+            />
+            <span>{item.title}</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</Dropdown>

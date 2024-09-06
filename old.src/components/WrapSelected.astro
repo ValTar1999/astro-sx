@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusItem } from '../config/commonStyles'
+import Icon from './Icon.astro'
+
+type Props = HTMLAttributes<'button'> & {
+  checked?: boolean
+}
+
+const { checked = false, disabled, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'relative w-full text-left flex items-center py-3 px-4',
+    disabled ? 'bg-gray-100' : 'cursor-pointer hover:bg-gray-50 focus:z-10',
+    checked && 'bg-gray-100',
+    focusItem(),
+    classes,
+  ],
+}
+---
+
+<button
+  class:list={classConstructor.root}
+  {disabled}
+  {...props}
+>
+  <slot />
+  {
+    checked && (
+      <div class="ml-2 flex-shrink-0">
+        <Icon
+          icon="check"
+          class="text-green-500"
+        />
+      </div>
+    )
+  }
+</button>

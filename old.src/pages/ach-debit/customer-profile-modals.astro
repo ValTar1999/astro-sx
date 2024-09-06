@@ -1,0 +1,539 @@
+---
+import Layout from '@layouts/Layout.astro'
+import Modal from '@components/modals/Modal.astro'
+import WrapModal from '@components/modals/WrapModal.astro'
+import Button from '@components/Button.astro'
+import Icon from '@components/Icon.astro'
+import CheckboxField from '@components/modules/CheckboxField.astro'
+import Checkbox from '@components/Checkbox.astro'
+import InfoElement from '@components/UNVERIFIED/InfoElement.astro'
+import ItemBankAccount from '@components/ItemBankAccount.astro'
+import Input from '@components/Input.astro'
+
+import { link as linkStyle } from '@config/commonStyles'
+import DropdownCountry from '@components/modules/DropdownCountry.astro'
+---
+
+<Layout title="Customer Profile">
+  <div class="flex flex-wrap items-start gap-6">
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={1}
+      class="w-175"
+    >
+      <div class="-mt-8 grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-smart-main">
+            <Icon
+              class="h-8 w-8"
+              variant="solid"
+              icon="building-library"
+            />
+          </div>
+          <div class="text-2xl font-medium text-gray-900">Enable ACH Debit for this customer</div>
+          <div class="text-sm text-gray-500">You have chosen to enable ACH Debit for this customer. That means you can present invoices using their account contact details.</div>
+        </div>
+        <div class="border-b border-gray-200"></div>
+        <div class="flex">
+          <div class="pr-20 text-sm font-medium text-gray-700">Opportunities</div>
+          <div class="grid gap-4">
+            <InfoElement />
+            <InfoElement
+              icon="emoji-happy"
+              text="Enhance Customer Convenience"
+              description="Provide a hassle-free payment experience for your customers by allowing them to settle invoices directly from their bank accounts."
+            />
+            <InfoElement
+              icon="lock-closed"
+              text="Boost Security and Reliability"
+              description="Ensure secure transactions and build trust with ACH Debit, a reliable and widely accepted payment method in the digital era."
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          disabled
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Next</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={2}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">ACH Company IDs for Debit Transactions</div>
+          <div class="text-sm text-gray-500">Choose the ACH Company IDs associated with your bank accounts for ACH Debit transactions.</div>
+        </div>
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-center pb-3">
+            <ItemBankAccount
+              button="1270239450"
+              detail="Bank AG ••••1010"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center py-3">
+            <ItemBankAccount
+              button="4270239450"
+              detail="Bank AG ••••4001"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center pt-3">
+            <ItemBankAccount
+              button="2270239450"
+              detail="Bank AG ••••9901"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <Button
+            variant="secondary"
+            size="md"
+            >Back</Button
+          >
+          <Button
+            variant="primary"
+            size="md"
+            >Next</Button
+          >
+        </div>
+        <Button
+          variant="linkSecondary"
+          size="md"
+          >Skip this step</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={3}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">NACHA Compliance Acknowledgment</div>
+          <div class="text-sm text-gray-500">
+            As you embark on enabling ACH Debit for all customers, it is crucial to adhere to NACHA rules. For detailed information on NACHA rules and regulations, visit the <a
+              class:list={['font-bold', linkStyle()]}
+              href=""
+            >
+              NACHA Official Website</a
+            >.
+          </div>
+          <div class="text-sm text-gray-500">You will be required to re-confirm adherence to NACHA rules and obtain agreements from your customers on an annual basis.</div>
+        </div>
+        <div class="grid gap-3 rounded-md bg-gray-50 p-4">
+          <CheckboxField
+            checked
+            text={`I've read and understood that I'm solely responsible to have received consent from my customers according to <a href="#" class="text-blue-600 font-medium ${linkStyle()}">NACHA rules</a>.`}
+          />
+          <CheckboxField
+            checked
+            text="I understand that I must send customers consent terms and obtain agreements from my customers on an annual basis."
+          />
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Confirm</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Disable ACH Debit"
+      description="Disabling ACH debits for this customer will cancel all scheduled transactions. Are you sure you want to continue?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="-my-4 h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Disable</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Add Bank Account Details
+      </div>
+      <form class="grid gap-4 px-6 py-4">
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="name"
+            >Account Name</label
+          >
+          <Input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Account Name"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="number"
+            >Routing Number</label
+          >
+          <Input
+            type="number"
+            id="number"
+            name="number"
+            placeholder="000-0000-000"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="accountNumber"
+            >Account Number</label
+          >
+          <Input
+            type="number"
+            id="accountNumber"
+            name="accountNumber"
+            placeholder="0000-0000-0000"
+          />
+        </div>
+      </form>
+      <div class="mx-6 mb-6 grid gap-4 rounded-lg bg-gray-50 p-4">
+        <div class="grid gap-1">
+          <DropdownCountry disabled />
+        </div>
+        <form class="grid gap-4">
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="address1"
+              >Address Line 1</label
+            >
+            <Input
+              type="text"
+              id="address1"
+              name="address1"
+              placeholder="Lorem Ipsum Legal Business Address"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="address2"
+              >Address Line 2</label
+            >
+            <Input
+              type="text"
+              id="address2"
+              name="address2"
+              placeholder="Lorem Ipsum Legal Business Address 2"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="city"
+              >City</label
+            >
+            <Input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="Lorem City"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="zip"
+                >Zip / Postal Code</label
+              >
+              <Input
+                type="text"
+                id="zip"
+                name="zip"
+                placeholder="LI400600"
+              />
+            </div>
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="stateProvince"
+                >State / Province</label
+              >
+              <Input
+                type="text"
+                id="stateProvince"
+                name="stateProvince"
+                placeholder="Ipsum Province"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          disabled
+          size="xl"
+          class="w-full"
+          >Add</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Add Bank Account Details
+      </div>
+      <form class="grid gap-4 px-6 py-4">
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="name"
+            >Account Name</label
+          >
+          <Input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Account Name"
+            value="Account Name"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="number"
+            >Routing Number</label
+          >
+          <Input
+            type="number"
+            id="number"
+            name="number"
+            placeholder="000-0000-000"
+            value="0000000000"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="accountNumber"
+            >Account Number</label
+          >
+          <Input
+            type="number"
+            id="accountNumber"
+            name="accountNumber"
+            placeholder="0000-0000-0000"
+            value="000000000000"
+          />
+        </div>
+      </form>
+      <div class="mx-6 mb-6 grid gap-4 rounded-lg bg-gray-50 p-4">
+        <div class="grid gap-1">
+          <DropdownCountry disabled />
+        </div>
+        <form class="grid gap-4">
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="address1"
+              >Address Line 1</label
+            >
+            <Input
+              type="text"
+              id="address1"
+              name="address1"
+              placeholder="Lorem Ipsum Legal Business Address"
+              value="Lorem Ipsum Legal Business Address"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="address2"
+              >Address Line 2</label
+            >
+            <Input
+              type="text"
+              id="address2"
+              name="address2"
+              placeholder="Lorem Ipsum Legal Business Address 2"
+              value="Lorem Ipsum Legal Business Address 2"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="city"
+              >City</label
+            >
+            <Input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="Lorem City"
+              value="Lorem City"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="zip"
+                >Zip / Postal Code</label
+              >
+              <Input
+                type="text"
+                id="zip"
+                name="zip"
+                placeholder="LI400600"
+                value="LI400600"
+              />
+            </div>
+            <div class="grid gap-1">
+              <label
+                class="text-sm font-medium text-gray-700"
+                for="stateProvince"
+                >State / Province</label
+              >
+              <Input
+                type="text"
+                id="stateProvince"
+                name="stateProvince"
+                placeholder="Ipsum Province"
+                value="Ipsum Province"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primary"
+          size="xl"
+          class="w-full"
+          >Update</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Delete Bank Account"
+      description="All of the provided details will be deleted. Are you sure you want to delete?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="-my-4 h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Delete</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>

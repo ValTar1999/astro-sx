@@ -1,0 +1,111 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from './Icon.astro'
+import Button from '@components/Button.astro'
+import TooltipDark from '@components/TooltipDark.astro'
+import Badge from '@components/Badge.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  card?: 'visa' | 'mastercard'
+  detail?: string
+  description?: string
+  secondaryDescription?: string
+  balanceTitle?: string
+  balance?: string
+  button?: string
+  badge?: string
+  defaultBadge?: boolean
+}
+
+const { defaultBadge, badge, card = 'none', detail = 'Secondary Bank Account', description = 'Expires 12/2026', secondaryDescription, balanceTitle = 'Balance', balance, button, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-center w-full',
+    classes,
+  ],
+}
+---
+
+<!-- ItemBankAccountt -->
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    card && (
+      <div class="mr-2 w-6 flex-shrink-0 self-start text-gray-500">
+        {['mastercard', 'visa'].includes(card) ? (
+          <img
+            class="w-full"
+            src={`${Astro.site.href}assets/images/${card}.svg`}
+            alt={card}
+          />
+        ) : (
+          <Icon icon="library" />
+        )}
+      </div>
+    )
+  }
+  <div class="flex-grow">
+    <div class="flex items-center">
+      <div class="text-sm font-medium text-gray-700">
+        {detail}
+      </div>
+      {
+        (button || badge || defaultBadge) && (
+          <div class="ml-2 flex items-center gap-1">
+            {button && (
+              <Button
+                variant="gray"
+                size="xs"
+                class="ml-2.5"
+              >
+                {button}
+              </Button>
+            )}
+            {badge && (
+              <Badge
+                variant="gray"
+                size="sm"
+              >
+                {badge}
+              </Badge>
+            )}
+            {defaultBadge && (
+              <TooltipDark
+                slot="badge"
+                data-dropdown-placement="top"
+              >
+                <Badge
+                  slot="trigger"
+                  color="blue"
+                  size="sm"
+                >
+                  Default
+                </Badge>
+                <div class="w-86 whitespace-normal p-4 text-left text-sm text-gray-300">This is the default payment method that the customer has set through SMART Collect.</div>
+              </TooltipDark>
+            )}
+          </div>
+        )
+      }
+      {Astro.slots.has('headline') && <slot name="headline" />}
+    </div>
+    <div class="mt-0.5 flex items-center gap-0.5 text-xs text-gray-500">
+      <div>
+        {description}
+      </div>
+      <b class="font-semibold text-gray-700">{secondaryDescription}</b>
+    </div>
+  </div>
+  {
+    balance && (
+      <div class="flex flex-col items-end pl-6 text-sm">
+        <div class="mb-0.5 text-right text-gray-500">{balanceTitle}</div>
+        <div>{balance}</div>
+      </div>
+    )
+  }
+</div>
+<!-- END ItemBankAccountt -->

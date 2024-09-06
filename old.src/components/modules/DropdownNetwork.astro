@@ -1,0 +1,102 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton } from '../../config/commonStyles'
+import Icon from '../Icon.astro'
+import Badge from '../Badge.astro'
+import Dropdown from '../Dropdown.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  title: [
+    'flex items-center py-1.5 pl-2 pr-2.5 text-xs',
+  ],
+
+  button: [
+    'inline-flex p-1.5 rounded-r',
+    focusButton(),
+  ],
+  item: [
+    'relative flex items-start p-4 cursor-pointer w-full focus:z-10 first:rounded-t last:rounded-b hover:bg-gray-50',
+    focusButton(),
+  ],
+}
+
+const items = [
+  {
+    title: 'Invoice Customer',
+    description: 'Present an invoice requesting payment on a specific date.',
+    selected: true,
+  },
+  {
+    title: 'Charge Customer',
+    description: 'Charge customer immediately.',
+    selected: false,
+    badge: 'Not available',
+  },
+]
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <!--  -->
+  <div
+    slot="trigger"
+    class="flex items-center divide-x divide-gray-300 rounded border border-gray-300 bg-white shadow-sm"
+  >
+    <div class:list={[classConstructor.title]}>
+      <Icon
+        icon="check"
+        class="mr-0.5 text-blue-400"
+      />
+      <div class="font-medium text-blue-800">In Network</div>
+    </div>
+    <button class:list={[classConstructor.button]}>
+      <Icon
+        icon="chevron-down"
+        class="text-gray-500"
+      />
+    </button>
+  </div>
+
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-90 divide-y divide-gray-200 rounded-lg bg-white shadow-dropdown"
+  >
+    {
+      items.map((item) => (
+        <button class:list={[...classConstructor.item, item.selected && 'bg-gray-100']}>
+          <div class="w-full">
+            <div class="flex w-full items-center">
+              <div class="flex items-center">
+                <div class:list={['mr-2', item.selected && 'font-medium']}>{item.title}</div>
+                {item.badge && <Badge rounded>{item.badge}</Badge>}
+              </div>
+              {item.selected && (
+                <Icon
+                  icon="check"
+                  variant="outline"
+                  class="ml-auto text-green-500"
+                />
+              )}
+            </div>
+            <div class="mt-1 text-left text-sm leading-5 text-gray-500">{item.description}</div>
+          </div>
+        </button>
+      ))
+    }
+  </div>
+  <!--  -->
+</Dropdown>

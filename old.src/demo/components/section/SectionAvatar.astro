@@ -1,0 +1,42 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+
+import Avatar from '../../../components/Avatar.astro'
+import { Sizes, type TSizes } from '../../../enums/Avatar'
+
+const loop = [
+  {},
+  {
+    imageSrc: `${Astro.site.href}assets/images/avatar-example.jpeg`,
+  },
+  {
+    firstName: 'Cody',
+    lastName: 'Fisher',
+  },
+] as const
+---
+
+<Wrapper headline="Avatar">
+  <Table>
+    {
+      [false, true].map((notification: boolean) => {
+        return loop.map((atttr) => (
+          <tr>
+            {Sizes.map((size: TSizes) => (
+              <td class="td">
+                <div class="grid place-items-center p-2">
+                  <Avatar
+                    size={size}
+                    {...atttr}
+                    {notification}
+                  />
+                </div>
+              </td>
+            ))}
+          </tr>
+        ))
+      })
+    }
+  </Table>
+</Wrapper>

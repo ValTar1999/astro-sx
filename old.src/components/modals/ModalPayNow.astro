@@ -1,0 +1,81 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { link as linkStyle } from '../../config/commonStyles'
+
+import Icon from '../Icon.astro'
+import Button from '../Button.astro'
+import WrapModal from './WrapModal.astro'
+import BankAccountPreview from '../BankAccountPreview.astro'
+
+import CheckboxField from '../modules/CheckboxField.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'w-128',
+    classes,
+  ],
+}
+---
+
+<!-- Modal -->
+<WrapModal
+  class:list={classConstructor.root}
+  {...props}
+>
+  <Icon
+    slot="header"
+    variant="outline"
+    icon="lightning-bolt"
+    class="mr-2.5 h-6 w-6 text-smart-main"
+  />
+  <div slot="header">Pay Now</div>
+
+  <div class="grid gap-6 p-6">
+    <div class="flex items-center justify-center gap-1 text-xl">
+      <div class="font-bold">$20,100.00</div>
+      <div class="text-gray-500">USD</div>
+    </div>
+
+    <div>
+      <BankAccountPreview />
+      <!-- separator -->
+      <div
+        class="my-1.5 flex items-center"
+        aria-hidden="true"
+      >
+        <div class="flex flex-grow border-b border-gray-100"></div>
+        <div class="flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+          <Icon
+            icon="arrow-down"
+            class="m-auto text-gray-500"
+          />
+        </div>
+        <div class="flex flex-grow border-b border-gray-100"></div>
+      </div>
+      <!--  -->
+      <BankAccountPreview variant="accountCard" />
+    </div>
+
+    <CheckboxField
+      title="Make default payment method"
+      subtitle={`Checking this means next time you make a payment it will be pre-selected. You can change it anytime in <a href="#" class="text-blue-600 font-medium ${linkStyle()}">vendor profile</a>.`}
+    />
+  </div>
+
+  <div
+    slot="footer"
+    class="grid grid-cols-2 items-center gap-6"
+  >
+    <Button
+      size="lg"
+      variant="secondary"
+      >Cancel</Button
+    >
+    <Button size="lg">Pay: $20,100.00</Button>
+  </div>
+</WrapModal>
+<!--  -->

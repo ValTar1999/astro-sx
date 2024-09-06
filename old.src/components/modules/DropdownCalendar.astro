@@ -1,0 +1,97 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { focusItem } from '../../config/commonStyles'
+
+import Dropdown from '../Dropdown.astro'
+import Button from '../Button.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  notification: boolean
+}
+
+const defaultData = [
+  [
+    {
+      title: 'Tomorrow morning',
+      text: 'Aug 05, 09:00 AM (ET)',
+      classes: 'text-gray-900',
+    },
+    {
+      title: 'Monday morning',
+      text: 'Aug 10, 09:00 PM (ET)',
+      classes: 'text-gray-900',
+    },
+    {
+      title: 'Due date',
+      text: 'Aug 13, 09:00 PM (ET)',
+      classes: 'text-gray-900',
+    },
+  ],
+  [
+    {
+      title: 'Choose another date',
+      classes: 'text-smart-main font-medium',
+    },
+    {
+      title: 'Cancel schedule',
+      classes: 'text-red-600 font-medium',
+    },
+  ],
+]
+
+const { notification, data = defaultData, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  item: [
+    'relative inline-flex items-center justify-between w-full px-4 py-2 text-sm focus:z-10 hover:bg-gray-50',
+    focusItem(),
+  ],
+}
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <!--  -->
+  <div
+    slot="trigger"
+    class="relative"
+  >
+    {notification && <div class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-smart-main" />}
+    <Button
+      size="md"
+      icon="calendar-mini"
+      iconVariant="solid"
+      variant="gray"
+    />
+  </div>
+
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-90 divide-y divide-gray-200 rounded bg-white py-1 shadow-dropdown"
+  >
+    {
+      data.map((group) => (
+        <div>
+          {group.map((item) => (
+            <button class:list={[...classConstructor.item, item.classes]}>
+              <div>{item.title}</div>
+              <div class="font-medium text-gray-500">{item.text}</div>
+            </button>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <!--  -->
+</Dropdown>

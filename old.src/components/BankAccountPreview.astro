@@ -1,0 +1,324 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from './Icon.astro'
+import Button from './Button.astro'
+import Tooltip from './Tooltip.astro'
+import Badge from './Badge.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  variant?: 'accountBank' | 'accountCard' | 'card' | 'invoice' | 'cardInvoice2' | 'charge1'
+  size?: 'default' | 'short' | 'claimDetails' | 'cardInvoice' | 'cardInvoice2' | 'cardCharge1' | 'cardCharge2' | 'supplirePortal' | 'supplirePortalCheck'
+  nobox?: boolean
+}
+
+const { class: classes, nobox, size = 'default', variant = 'accountBank', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'rounded-md w-full text-sm',
+    !nobox && 'p-4 bg-gray-50',
+    classes,
+  ],
+}
+
+const defaultData = {
+  accountBank: {
+    title: 'Origination Account',
+    descriptionFirst: 'Bank of America',
+    descriptionSecond: '••••1010',
+  },
+  accountCard: {
+    title: 'Corporate Card LTD',
+    descriptionFirst: '•••• 4708',
+    descriptionSecond: '12/2026',
+  },
+  invoice: {
+    title: 'Receiving Account',
+    descriptionFirst: 'Secondary Bank Account ',
+    descriptionSecond: '••••1010',
+  },
+  charge1: {
+    title: 'Customer Account',
+    descriptionFirst: 'Main Account Details ',
+    descriptionSecond: '••••6789',
+  },
+  card: {
+    default: [
+      {
+        title: 'Card Details',
+        type: 'button-reval',
+      },
+      {
+        title: 'Name on Card',
+        value: 'ABC Corporation',
+      },
+      {
+        title: 'Number',
+        value: '•••• 0011',
+      },
+      {
+        title: 'CVC2',
+        value: '•••',
+      },
+      {
+        title: 'Expires',
+        value: '12/2026',
+      },
+      {
+        title: 'Type',
+        type: 'mc-reloadable',
+      },
+      {
+        title: 'Address',
+        value: '3476 Orphan Road<br>Hayward<br>Wisconsin<br>54843<br>United States',
+        tooltip: {
+          title: 'Some title',
+          description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate.',
+        },
+      },
+    ],
+    short: [
+      {
+        title: 'Card Holder Details',
+        type: 'title',
+      },
+      {
+        title: 'Name on Card',
+        value: 'ABC Corporation',
+      },
+      {
+        title: 'Address',
+        value: '3476 Orphan Road<br>Hayward<br>Wisconsin<br>54843<br>United States',
+      },
+    ],
+    claimDetails: [
+      {
+        title: 'Claim Details',
+        type: 'title',
+      },
+      {
+        title: 'Carrier',
+        value: 'Capital One',
+      },
+      {
+        title: 'Claim Type',
+        value: 'Mortgage',
+      },
+      {
+        title: 'Loss Type',
+        value: 'Mortgage',
+      },
+      {
+        title: 'Address',
+        value: '1626 Fairway Dr. Belmont, California, US',
+      },
+    ],
+    cardInvoice: [
+      {
+        title: 'SMART Collect Details',
+        type: 'title',
+      },
+      {
+        title: 'Contact Addresses',
+        value: 'gary@company.eu',
+      },
+      {
+        title: 'Phone Number',
+        value: '+1 357-22-13546',
+      },
+    ],
+    cardInvoice2: [
+      {
+        title: 'SMART Collect Details',
+        type: 'title',
+      },
+      {
+        title: 'Contact Addresses',
+        value: 'gary@company.eu',
+      },
+      {
+        title: 'Payment Workflow ',
+        value: 'SMART Collect ',
+      },
+    ],
+    cardCharge1: [
+      {
+        title: 'Customer Account',
+        value: 'Mastercard •••• 5612 ',
+      },
+    ],
+    cardCharge2: [
+      {
+        title: 'Merchant Services Account',
+        value: 'Account #1 •••• 3923',
+      },
+    ],
+    supplirePortal: [
+      {
+        title: 'Card Details',
+        type: 'button-reval',
+      },
+      {
+        title: 'Name on Card',
+        value: 'Rad Roofing Ltd',
+      },
+      {
+        title: 'Customer Address',
+        value: '3476 Orphan Road<br>Hayward<br>Wisconsin<br>54843<br>United States',
+      },
+      {
+        title: 'Type',
+        type: 'mc',
+      },
+      {
+        title: 'Card Number',
+        value: '•••• 5612',
+        copy: true,
+      },
+      {
+        title: 'Expires',
+        value: '12/2026 ',
+        copy: true,
+      },
+      {
+        title: 'CVC2',
+        value: '•••',
+        copy: true,
+      },
+    ],
+    supplirePortalCheck: [
+      {
+        title: 'Check Account Details',
+        type: 'title',
+      },
+      {
+        title: 'Check Number',
+        value: '#5463',
+      },
+      {
+        title: 'Name or Company Name',
+        value: '#Rad Roofing Ltd',
+      },
+      {
+        title: 'Customer Address',
+        value: '3476 Orphan Road Hayward<br>Wisconsin 54843, US',
+      },
+      {
+        title: 'Attention to',
+        value: 'Johnny Anderson',
+      },
+      {
+        title: 'Memo',
+        value: 'Bill #TA6-D',
+      },
+    ],
+  },
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    variant === 'card' ? (
+      <div class:list={[!nobox && 'divide-y divide-gray-200']}>
+        {defaultData.card[size].map((item) => (
+          <div class:list={['grid grid-cols-2 items-start gap-6 py-2', nobox && 'first:border-b first:border-gray-200 first:pt-0']}>
+            <div class:list={['flex items-center font-medium', !['button-reval', 'title'].includes(item.type) && 'text-gray-500']}>
+              {item.title}
+              {item.tooltip && (
+                <Tooltip
+                  class="ml-1"
+                  size="xs"
+                  {...item.tooltip}
+                />
+              )}
+            </div>
+            <div class="flex items-center justify-between text-start">
+              {item.type ? (
+                [
+                  item.type === 'button-reval' && (
+                    <Button
+                      icon="eye"
+                      variant="linkPrimary"
+                      iconDirection="left"
+                      size="xs"
+                    >
+                      Reveal Details
+                    </Button>
+                  ),
+
+                  item.type === 'mc-reloadable' && (
+                    <div class="flex items-center">
+                      <div class="mr-2 w-8 flex-shrink-0 text-gray-500">
+                        <img
+                          class="w-full"
+                          src={`${Astro.site.href}/assets/images/mastercard.svg`}
+                          alt="Mastercard"
+                        />
+                      </div>
+
+                      <Badge
+                        size="sm"
+                        rounded
+                      >
+                        Reloadable
+                        <Tooltip
+                          class="-mr-2 ml-1"
+                          size="xs"
+                          title="Some title"
+                          description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate."
+                        />
+                      </Badge>
+                    </div>
+                  ),
+                  item.type === 'mc' && (
+                    <div class="w-6">
+                      <img
+                        class="w-full"
+                        src={`${Astro.site.href}/assets/images/mastercard.svg`}
+                        alt="Mastercard"
+                      />
+                    </div>
+                  ),
+                ]
+              ) : (
+                <>
+                  <span set:html={item.value} />
+                  {item.copy && (
+                    <Button
+                      variant="linkSecondary"
+                      size="xs"
+                      icon="duplicate"
+                    />
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="grid grid-cols-2 gap-6">
+        <div class="flex items-center">
+          <div class="mr-2 w-6 text-gray-500">
+            {variant === 'accountBank' || variant === 'invoice' || variant === 'charge1' ? (
+              <Icon icon="library" />
+            ) : (
+              <img
+                class="w-full"
+                src={`${Astro.site.href}assets/images/mastercard.svg`}
+                alt="Mastercard"
+              />
+            )}
+          </div>
+          <span class="font-medium text-gray-500">{defaultData[variant].title}</span>
+        </div>
+        <div>
+          {defaultData[variant].descriptionFirst} <span class="ml-2">{defaultData[variant].descriptionSecond}</span>
+        </div>
+      </div>
+    )
+  }
+</div>

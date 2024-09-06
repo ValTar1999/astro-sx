@@ -1,0 +1,320 @@
+---
+import Layout from '@layouts/Layout.astro'
+import Box from '@components/layout/Box.astro'
+import Button from '@components/Button.astro'
+import ButtonTab from '@components/ButtonTab.astro'
+import Input from '@components/Input.astro'
+
+import RootTable from '@components/modules/RootTable.astro'
+import DropdownCardMore from '@components/modules/DropdownCardMore.astro'
+import StaticTableSPDetails from '@components/static/StaticTableSPDetails.astro'
+// import StaticTableRecordError from '@components/static/StaticTableRecordError.astro'
+// import StaticTableLienholderDetails from '@components/static/StaticTableLienholderDetails.astro'
+
+// const tableFiles = {
+//   dataTh: [
+//     {
+//       key: 'text-main',
+//       title: 'File name',
+//       filter: true,
+//       sort: true,
+//     },
+//     {
+//       key: 'text-secondary',
+//       title: '# of records',
+//       sort: true,
+//     },
+//     {
+//       key: 'text-secondary',
+//       title: 'upload date',
+//       sort: true,
+//     },
+//     {
+//       key: 'text-secondary',
+//       title: 'imported date',
+//       sort: true,
+//     },
+//     {
+//       key: 'badge',
+//       title: 'status',
+//       filter: true,
+//     },
+//     {
+//       key: 'actions',
+//     },
+//   ],
+//   data: [
+//     [
+//       'Divi-Engine-Payables.csv',
+//       '500/1,000',
+//       'Aug 17, 2023',
+//       '—',
+//       {
+//         title: 'Errors Found',
+//         attrs: {
+//           color: 'red',
+//           icon: 'exclamation',
+//           iconDirection: 'left',
+//         },
+//       },
+//     ],
+//   ],
+// }
+
+const tableProgress = {
+  dataTh: [
+    {
+      key: 'value',
+      title: 'amount',
+      align: 'right',
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'invoice #',
+      sort: true,
+    },
+    {
+      key: 'text-main',
+      title: 'customer',
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'date initiated',
+      sort: true,
+      tooltip: 'The date the payment was initiated by your customer to you.',
+    },
+    {
+      key: 'text-main',
+      title: 'Payment Method',
+      filter: true,
+      tooltip: 'Lorem text',
+    },
+    {
+      key: 'accard',
+      title: 'account or card #',
+      filter: true,
+    },
+    {
+      key: 'badge',
+      title: 'status',
+      filter: true,
+    },
+    {
+      key: 'actions',
+    },
+    // {
+    //   key: 'text-secondary',
+    //   title: 'Due Date',
+    //   sort: true,
+    // },
+    // {
+    //   key: 'badge',
+    //   title: 'status',
+    // },
+    // {
+    //   key: 'actions',
+    // },
+  ],
+  data: [
+    [
+      {
+        value: ' $1,892.00',
+        currency: 'USD',
+      },
+      'KQ5-B',
+      'Rad Roofing Ltd',
+      'Jun 28, 2024',
+      'Card',
+      {
+        type: 'mastercard',
+        title: '5612',
+      },
+      {
+        title: 'Pending Your Action',
+        tooltip: 'Please process the card or check to complete the payment. The payment will be updated to Paid once Transcard receives confirmation.',
+        attrs: {
+          color: 'yellow',
+          icon: 'clock',
+          size: 'lg',
+          iconDirection: 'left',
+        },
+      },
+    ],
+    [
+      {
+        value: '$39,823.41',
+        currency: 'USD',
+      },
+      'TA6-D',
+      'Rad Roofing Ltd',
+      'Jun 28, 2024',
+      'Check',
+      {
+        title: '5463',
+      },
+      {
+        title: 'Pending Your Action',
+        attrs: {
+          color: 'yellow',
+          icon: 'clock',
+          size: 'lg',
+          iconDirection: 'left',
+        },
+      },
+    ],
+    [
+      {
+        value: '$6,663.00',
+        currency: 'USD',
+      },
+      'LC7-C',
+      'Rad Roofing Ltd',
+      'Jun 28, 2024',
+      'SMART Disburse',
+      {},
+      {
+        title: 'Pending Your Action',
+        attrs: {
+          color: 'yellow',
+          icon: 'clock',
+          size: 'lg',
+          iconDirection: 'left',
+        },
+      },
+      {
+        getPaid: true,
+      },
+    ],
+    [
+      {
+        value: '$6,663.00',
+        currency: 'USD',
+      },
+      'LC7-C',
+      'Rad Roofing Ltd',
+      'Jun 28, 2024',
+      'SMART Disburse',
+      {
+        issued: true,
+      },
+      {
+        title: 'Pending Your Action',
+        attrs: {
+          color: 'yellow',
+          icon: 'clock',
+          size: 'lg',
+          iconDirection: 'left',
+        },
+      },
+      {
+        getPaid: true,
+      },
+    ],
+  ],
+}
+---
+
+<Layout title="Home">
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-center"
+    >
+      <div class="grid gap-1 pr-12">
+        <h3 class="text-lg font-medium">Payments</h3>
+      </div>
+      <div class="grid grid-flow-col gap-2 pr-8">
+        <Button
+          icon="refresh"
+          variant="gray"
+          size="sm"
+          iconDirection="left"
+          title="Refresh status"
+        >
+          Refresh
+        </Button>
+        <slot name="buttons" />
+      </div>
+      <div class="ml-auto grid grid-flow-col gap-4 pl-8">
+        <Input
+          placeholder="Search"
+          type="search"
+          class="w-80"
+          icon="search"
+        />
+        <Button
+          variant="secondary"
+          icon="chevron-down"
+        >
+          Filter
+        </Button>
+        <DropdownCardMore
+          vertical
+          data={['CSV (.csv)', 'JSON (.json)', 'Excel (.xlsx)', 'PDF (.pdf)']}
+        >
+          <Button
+            slot="button"
+            variant="secondary"
+            icon="arrow-up-tray"
+          >
+            Export
+          </Button>
+        </DropdownCardMore>
+      </div>
+    </div>
+
+    <div class="px-6 py-4">
+      <!-- tabs variants -->
+      <div class="grid grid-flow-col justify-start gap-9">
+        <ButtonTab
+          variant="blue"
+          count="9"
+        >
+          Pending
+        </ButtonTab>
+        <ButtonTab
+          count="156"
+          active
+        >
+          Paid
+        </ButtonTab>
+        <ButtonTab
+          count="3"
+          variant="red"
+        >
+          Exceptions
+        </ButtonTab>
+      </div>
+      <!-- END tabs-variants -->
+    </div>
+
+    <div class="overflow-x-auto px-6 pb-6">
+      <div class="min-w-min">
+        <RootTable
+          {...tableProgress}
+          noCollapsePadding
+        >
+          <div
+            slot="actions"
+            class="grid grid-flow-col items-center justify-end gap-2"
+          >
+            <Button size="md"> Get paid </Button>
+            <DropdownCardMore
+              vertical
+              data={['Dispute', 'Mark as paid', 'View payment details']}
+            />
+          </div>
+
+          <div class="-mx-4 overflow-x-auto px-4">
+            <div class="min-w-min">
+              <StaticTableSPDetails variant="card" />
+            </div>
+          </div>
+        </RootTable>
+      </div>
+    </div>
+  </Box>
+</Layout>

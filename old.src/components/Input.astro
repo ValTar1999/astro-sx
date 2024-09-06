@@ -1,0 +1,69 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '../components/Icon.astro'
+import type { TIconName, TIconVariant, TIconDirectionLR } from '../enums/Icon'
+
+type Props = HTMLAttributes<'input'> & {
+  rounded?: boolean
+  inputClass?: string
+  error?: boolean
+} & (
+    | {
+        icon: TIconName
+        iconVariant?: TIconVariant
+        iconDirection?: TIconDirectionLR
+      }
+    | {
+        icon?: void
+        iconVariant?: never
+        iconDirection?: never
+      }
+  )
+
+const { type = 'text', rounded = true, inputClass, icon, iconVariant, iconDirection = 'left', class: classes, readonly, disabled, ...attrs } = Astro.props
+
+const classConstructor = {
+  root: [
+    'relative shadow-sm flex',
+    rounded && 'rounded-md',
+    classes,
+  ],
+  iconWrap: ['absolute inset-0 w-full px-3 pointer-events-none flex items-center'],
+  icon: [
+    'text-gray-400',
+    iconDirection === 'right' && 'ml-auto',
+  ],
+  input: [
+    'block w-full h-10 border-gray-300 text-base font-normal text-gray-800 placeholder-gray-400 overflow-hidden',
+    icon && iconDirection === 'left' && 'pl-10',
+    icon && iconDirection === 'right' && 'pr-10',
+    rounded && 'rounded-md',
+    disabled ? 'text-gray-500' : 'text-gray-800',
+    (readonly || disabled) && 'bg-gray-50',
+    inputClass,
+  ],
+}
+---
+
+<!-- Input -->
+<div class:list={classConstructor.root}>
+  {
+    icon && (
+      <div class:list={classConstructor.iconWrap}>
+        <Icon
+          icon={icon}
+          variant={iconVariant}
+          class:list={classConstructor.icon}
+        />
+      </div>
+    )
+  }
+  <input
+    {type}
+    {disabled}
+    {readonly}
+    class:list={classConstructor.input}
+    {...attrs}
+  />
+</div>
+<!-- END Input -->

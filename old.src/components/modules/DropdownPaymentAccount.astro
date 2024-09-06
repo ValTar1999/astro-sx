@@ -1,0 +1,84 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { focusItem } from '../../config/commonStyles'
+
+import Dropdown from '../Dropdown.astro'
+import Button from '../Button.astro'
+import Icon from '../Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  buttonTitle?: string
+  link?: boolean
+}
+
+const defaultData = [
+  [
+    {
+      icon: 'library',
+      text: 'Add bank account',
+    },
+    {
+      icon: 'credit-card',
+      text: 'Add card details',
+    },
+  ],
+]
+
+const { buttonTitle = 'Add Payment Account', data = defaultData, class: classes, link, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  item: [
+    'relative inline-flex items-center w-full px-4 py-3 text-sm focus:z-10 hover:bg-gray-50',
+    focusItem(),
+  ],
+}
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-start"
+>
+  <!--  -->
+  <div
+    slot="trigger"
+    class="relative"
+  >
+    <Button
+      size="md"
+      icon="plus"
+      variant={link ? 'linkPrimary' : 'secondary'}
+      iconDirection="left"
+      >{buttonTitle}</Button
+    >
+  </div>
+
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-64 divide-y divide-gray-200 rounded bg-white py-1 shadow-dropdown"
+  >
+    {
+      data.map((group) => (
+        <div>
+          {group.map((item) => (
+            <button class:list={[...classConstructor.item, item.classes]}>
+              <div class="mr-3 text-gray-500">
+                <Icon icon={item.icon} />
+              </div>
+              <div class="text-gray-900">{item.text}</div>
+            </button>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+  <!--  -->
+</Dropdown>

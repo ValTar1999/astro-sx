@@ -1,0 +1,418 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+//import type { TColors, TSizes } from '../enums/Badge'
+import { focusButton } from '../../config/commonStyles'
+
+import Button from '@components/Button.astro'
+import Badge from '@components/Badge.astro'
+import Icon from '@components/Icon.astro'
+import Checkbox from '@components/Checkbox.astro'
+import TooltipDark from '@components/TooltipDark.astro'
+
+type TKey = 'text-main' | 'text-secondary' | 'card' | 'value' | 'data-warning' | 'badge' | 'payment-type' | 'actions' | 'accard'
+
+type TTh = {
+  title: string
+  key: TKey
+  sort?: boolean
+  filter?: boolean
+  align?: 'left' | 'right' | 'center'
+}
+
+// type TDataMap = {
+//   key: TKey
+//   title?: string
+//   align?: 'left' | 'right' | 'center'
+//   value?: string
+// }
+
+type Props = HTMLAttributes<'table'> & {
+  dataTh?: TTh[]
+  data?: unknown
+  noCollapsePadding?: boolean
+}
+
+const unicId = `randomId-${Math.floor(Math.random() * 10000)}`
+
+const defaultTh: TTh[] = [
+  {
+    key: 'text-main',
+    title: 'CARD NUMBER',
+    sort: true,
+  },
+  {
+    key: 'text-main',
+    title: 'CARD Name',
+    sort: true,
+    filter: true,
+  },
+  {
+    key: 'text-secondary',
+    title: 'Expires',
+  },
+  {
+    key: 'card',
+    title: 'Payment Network',
+    sort: true,
+  },
+  {
+    key: 'text-secondary',
+    title: 'Created',
+    sort: true,
+  },
+  {
+    key: 'badge',
+    title: 'Status',
+    align: 'right',
+    sort: true,
+  },
+]
+
+const defaultData = [
+  [
+    '•••• 0005',
+    'Corporate Card Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas harum nobis officiis qui in, natus quasi rem veritatis eveniet tempora ipsum assumenda perferendis aspernatur! Exercitationem repudiandae eveniet vitae ipsam voluptas?',
+    '02/2028',
+    'mastercard',
+    '01/2024',
+    {
+      title: 'Active',
+      attrs: {
+        color: 'green',
+      },
+    },
+  ],
+  [
+    '•••• 3204',
+    'Corporate Card LTD',
+    '05/2026',
+    'mastercard',
+    '04/2023',
+    {
+      title: 'Closed',
+      attrs: {
+        color: 'gray',
+      },
+    },
+  ],
+  [
+    '•••• 4781',
+    'Insurance',
+    '01/2026',
+    'mastercard',
+    '12/2023',
+    {
+      title: 'Blocked',
+      attrs: {
+        color: 'yellow',
+      },
+    },
+  ],
+]
+
+const { dataTh = defaultTh, data = defaultData, noCollapsePadding, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'w-full',
+    classes,
+  ],
+  th: [
+    'p-4',
+  ],
+  thText: [
+    'flex items-center text-gray-500 text-xs uppercase tracking-wider font-medium whitespace-nowrap',
+  ],
+  td: [
+    'p-4',
+  ],
+}
+
+const flexAlignMap = {
+  left: 'start',
+  center: 'center',
+  right: 'end',
+}
+
+const isSlotDefaultNotEmpty = (await Astro.slots.render('default'))?.trim().length > 0
+---
+
+<table
+  class:list={classConstructor.root}
+  {...props}
+>
+  <thead>
+    <tr class="border-b border-dashed border-gray-200 text-left">
+      {
+        isSlotDefaultNotEmpty && (
+          <th class="relative">
+            <span class="sr-only">Collapse Icon</span>
+          </th>
+        )
+      }
+      {
+        dataTh.map((th) => (
+          <th class:list={[classConstructor.th, th.key === 'checkbox' && 'w-12']}>
+            <div class:list={['flex items-center', th.align && `text-${th.align} justify-${flexAlignMap[th.align]}`]}>
+              {th.key === 'checkbox' && <Checkbox id={`all-${unicId}`} />}
+              {th.sort ? (
+                <button class:list={['flex items-center rounded-sm', th.align ? `text-${th.align}` : 'text-left', focusButton()]}>
+                  <div
+                    class:list={classConstructor.thText}
+                    set:html={th.title}
+                  />
+                  {th.tooltip && (
+                    <TooltipDark data-dropdown-placement="top">
+                      <div
+                        slot="trigger"
+                        class="ml-1 flex h-5 w-5 items-center"
+                      >
+                        <Icon
+                          icon="information-circle"
+                          class="m-auto h-3.5 w-3.5 text-gray-400 hover:text-gray-500"
+                        />
+                      </div>
+                      <div
+                        class="max-w-86 whitespace-normal p-3 text-sm text-gray-100"
+                        set:html={th.tooltip}
+                      />
+                    </TooltipDark>
+                  )}
+                  <Icon
+                    class="ml-1 text-gray-400"
+                    icon="selector"
+                  />
+                </button>
+              ) : (
+                <div class:list={classConstructor.thText}>
+                  <Fragment set:html={th.title} />
+                  {th.tooltip && (
+                    <TooltipDark data-dropdown-placement="top">
+                      <div
+                        slot="trigger"
+                        class="ml-1 flex h-5 w-5 items-center"
+                      >
+                        <Icon
+                          icon="information-circle"
+                          class="m-auto h-3.5 w-3.5 text-gray-400 hover:text-gray-500"
+                        />
+                      </div>
+                      <div
+                        class="max-w-86 whitespace-normal p-3 text-sm font-normal normal-case text-gray-100"
+                        set:html={th.tooltip}
+                      />
+                    </TooltipDark>
+                  )}
+                </div>
+              )}
+              {th.filter && (
+                <Button
+                  class="ml-1"
+                  icon="filter"
+                  size="xs"
+                  variant="linkSecondary"
+                />
+              )}
+            </div>
+          </th>
+        ))
+      }
+    </tr>
+  </thead>
+
+  <tbody class="text-sm">
+    {
+      data.map((item) => (
+        <>
+          <tr class:list={['border-t border-gray-200 first:border-0', isSlotDefaultNotEmpty && 'js-collapseOpen cursor-pointer hover:bg-gray-50']}>
+            {isSlotDefaultNotEmpty && (
+              <td>
+                <Icon
+                  icon="chevron-right"
+                  class:list={['text-gray-500', 'js-collapseIcon']}
+                />
+              </td>
+            )}
+            {dataTh.map(({ key }, tdIndex) => {
+              const el = item[tdIndex]
+
+              return (
+                <td class:list={[...classConstructor.td, dataTh[tdIndex].align && `text-${dataTh[tdIndex].align}`]}>
+                  {key === 'checkbox' && <Checkbox id={`${el}-${tdIndex}`} />}
+
+                  {key === 'text-main' && (
+                    <div class="max-w-96 overflow-hidden text-ellipsis whitespace-nowrap font-medium">
+                      {el.split(',').length > 1 && (
+                        <Badge
+                          size="sm"
+                          class="mr-1"
+                          rounded
+                        >
+                          {el.split(',').length}
+                        </Badge>
+                      )}
+                      {el}
+                    </div>
+                  )}
+
+                  {key === 'text-secondary' &&
+                    (typeof el === 'string' ? (
+                      <div class="whitespace-nowrap text-gray-500">{el}</div>
+                    ) : (
+                      () => {
+                        const { classes: classIcon } = el.icon
+
+                        return (
+                          <div class="inline-flex items-center whitespace-nowrap text-gray-500">
+                            <div class={el.classes}>{el.title}</div>
+                            {el.icon && (
+                              <Icon
+                                class:list={['ml-1', classIcon]}
+                                {...el.icon}
+                              />
+                            )}
+                          </div>
+                        )
+                      }
+                    ))}
+
+                  {key === 'badge' &&
+                    (el.tooltip ? (
+                      <TooltipDark data-dropdown-placement="top">
+                        <Badge
+                          {...el.attrs}
+                          slot="trigger"
+                        >
+                          {el.title}
+                        </Badge>
+                        <div class="max-w-86 whitespace-normal p-3 text-sm font-normal normal-case text-gray-100">{el.tooltip}</div>
+                      </TooltipDark>
+                    ) : (
+                      <Badge {...el.attrs}>{el.title}</Badge>
+                    ))}
+
+                  {key === 'card' && (
+                    <div class="flex items-center">
+                      <img
+                        src={`${Astro.site.href}assets/images/${el.toLowerCase()}.svg`}
+                        class="mr-1.5 w-6"
+                        alt={el.toLowerCase()}
+                      />
+                      {el.charAt(0).toUpperCase() + el.slice(1)}
+                    </div>
+                  )}
+
+                  {key === 'value' && (
+                    <div class="inline-flex items-center text-gray-500">
+                      {el.icon &&
+                        (() => {
+                          const { classes: classIcon } = el.icon
+
+                          return (
+                            <Icon
+                              class:list={['mr-1', classIcon]}
+                              {...el.icon}
+                            />
+                          )
+                        })}
+                      <div class="font-medium text-gray-900">{el.value}</div>
+                      <div class="ml-1 text-sm uppercase">{el.currency}</div>
+                    </div>
+                  )}
+
+                  {key === 'payment-type' && (
+                    <TooltipDark>
+                      <div
+                        slot="trigger"
+                        class="inline-flex items-center"
+                      >
+                        {el.icon && (
+                          <div class="h-4.5 mr-1 w-4.5">
+                            <img
+                              src={`${Astro.site.href}assets/images/${el.icon}.svg`}
+                              class="m-auto max-h-full w-full"
+                              alt={el.icon.toLowerCase()}
+                            />
+                          </div>
+                        )}
+                        <div class="whitespace-nowrap text-sm font-medium">{el.title || el}</div>
+                      </div>
+
+                      <div class="flex min-w-min items-center p-2.5 text-sm font-medium">
+                        <div class="itemc-center flex">
+                          {el.icon && (
+                            <div class="mr-1 h-5 w-5">
+                              <img
+                                src={`${Astro.site.href}assets/images/${el.icon}-white.svg`}
+                                class="m-auto max-h-full w-full"
+                                alt={el.icon.toLowerCase()}
+                              />
+                            </div>
+                          )}
+                          <div>{el.title || el}</div>
+                        </div>
+
+                        <Icon
+                          icon="chevron-right"
+                          class="h-4.5 mx-1 w-4.5 text-gray-400"
+                        />
+
+                        <div class="itemc-center flex">
+                          <div>ACH</div>
+                        </div>
+                      </div>
+                    </TooltipDark>
+                  )}
+
+                  {key === 'accard' && (
+                    <TooltipDark data-dropdown-placement="top">
+                      <div
+                        class="flex items-center"
+                        slot="trigger"
+                      >
+                        {(el.title || el.issued) &&
+                          (['mastercard', 'visa'].includes(el.type) ? (
+                            <div class="mr-1.5 flex h-6 w-6 items-center">
+                              <img
+                                class="w-full"
+                                src={`${Astro.site.href}assets/images/${el.type}.svg`}
+                                alt={el.type}
+                              />
+                            </div>
+                          ) : (
+                            <Icon
+                              icon="receipt"
+                              variant="solid"
+                              class="mr-1.5 h-6 w-6 text-gray-500"
+                            />
+                          ))}
+                        <div class:list={['text-sm font-medium', el.issued && 'text-gray-500']}>{el.issued ? 'Customer issued' : el.title}</div>
+                      </div>
+                      {(['mastercard', 'visa'].includes(el.type) || el.issued) && <div class="max-w-86 whitespace-normal p-3 text-sm font-normal normal-case text-gray-100">{['mastercard', 'visa'].includes(el.type) ? 'This card has been initiated by your Customer.' : 'Call your customer for details.'}</div>}
+                    </TooltipDark>
+                  )}
+
+                  {key === 'actions' && <slot name="actions" />}
+                </td>
+              )
+            })}
+          </tr>
+          {isSlotDefaultNotEmpty && (
+            <tr>
+              <td
+                colspan="100%"
+                class="p-0"
+              >
+                <div class="js-collapseTableContainer flex h-0 w-full overflow-y-clip">
+                  <div class:list={['mb-2 w-full rounded-b-lg border-t border-gray-200 shadow', !noCollapsePadding && 'p-4']}>
+                    <slot />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          )}
+        </>
+      ))
+    }
+  </tbody>
+</table>

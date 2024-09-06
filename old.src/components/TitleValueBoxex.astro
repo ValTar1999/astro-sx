@@ -1,0 +1,33 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  items: [{ [key: 'title' | 'description']: string }]
+}
+
+const { items = [], class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-center gap',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    items.map((item, index) => (
+      <>
+        <div class="">
+          <div class="text-xs font-medium uppercase tracking-wider text-gray-500">{item.title}</div>
+          <div class="mt-1 text-base font-medium text-gray-700">{item.description}</div>
+        </div>
+        {index !== items.length - 1 && <hr class="mx-6 h-auto w-1px self-stretch border-none bg-gray-200" />}
+      </>
+    ))
+  }
+</div>

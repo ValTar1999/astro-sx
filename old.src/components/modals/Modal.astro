@@ -1,0 +1,49 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import WrapModal from './WrapModal.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+  description?: string
+}
+
+const { title, description, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+}
+---
+
+<WrapModal
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="flex flex-col items-center gap-8 px-6 pb-6 text-center">
+    <slot name="icon" />
+
+    <div class="flex flex-col gap-2">
+      {title && <div class="text-lg font-semibold text-gray-900">{title}</div>}
+      {
+        description && (
+          <div
+            class="text-sm text-gray-500"
+            set:html={description}
+          />
+        )
+      }
+    </div>
+
+    <slot />
+  </div>
+  {
+    Astro.slots.has('footer') && (
+      <slot
+        slot="footer"
+        name="footer"
+      />
+    )
+  }
+</WrapModal>

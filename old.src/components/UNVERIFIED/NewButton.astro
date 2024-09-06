@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '../../components/Icon.astro'
+import { focusButton } from '../../config/commonStyles'
+
+type Tab = HTMLAttributes<'div'> & {
+  disabled?: boolean
+  icon?: string
+  text?: string
+}
+
+const defaultData: Tab[] = [
+  {
+    icon: 'pencil',
+    disabled: true,
+  },
+  {
+    icon: 'pencil',
+    text: 'aaa',
+  },
+  {
+    icon: 'pencil',
+  },
+]
+
+const { data = defaultData, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-center border border-gray-300 bg-white shadow-sm rounded-md divide-x divide-gray-300',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    data.map(({ text, icon, disabled }) => (
+      <button class:list={['flex items-center p-1', text ? 'gap-1' : '', 'first:rounded-l-lg last:rounded-r-lg', disabled ? 'text-gray-500' : '', focusButton()]}>
+        <Icon icon={icon} />
+        {text && text}
+      </button>
+    ))
+  }
+</div>

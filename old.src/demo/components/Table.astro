@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+---
+
+<table
+  class:list={['max-w-full', classes]}
+  {...props}
+>
+  {
+    Astro.slots.has('thead') && (
+      <thead>
+        <slot name="thead" />
+      </thead>
+    )
+  }
+  <tbody>
+    <slot />
+  </tbody>
+</table>

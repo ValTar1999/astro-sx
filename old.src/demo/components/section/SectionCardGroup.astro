@@ -1,0 +1,24 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import CardGroup from '../../../components/UNVERIFIED/CardGroup.astro'
+
+const cards = [
+  {},
+  { selected: true },
+] as const
+---
+
+<Wrapper headline="CardGroup">
+  <Table>
+    <tr class="grid gap-4">
+      {
+        cards.map((cardProps) => (
+          <td class="td flex">
+            <CardGroup {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

@@ -1,0 +1,75 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import { CommonSizes } from '../../../enums/Sizes'
+import { Variants as buttonVariants } from '../../../enums/Button'
+import { IconDirectionLR } from '../../../enums/Icon'
+import Button from '../../../components/Button.astro'
+
+const preview = {
+  states: [
+    false,
+    'disabled',
+    // 'spin'
+  ],
+  iconDirection: [
+    undefined,
+    ...IconDirectionLR,
+    null,
+  ],
+} as const
+---
+
+<Wrapper headline="Button">
+  <Table>
+    <tr slot="thead">
+      <th>
+        <span class="text-gray-700">variant</span>
+      </th>
+      {
+        CommonSizes.map((itemThSize) => (
+          <th>
+            <div class="text-gray-700">{itemThSize}</div>
+          </th>
+        ))
+      }
+    </tr>
+
+    {
+      buttonVariants.map((itemVariant) =>
+        preview.states.map((itemTableStates) => (
+          <tr>
+            <td class="td">
+              <span class="text-gray-900">{itemVariant}</span>
+              {itemTableStates && (
+                <span class="text-gray-400">
+                  <br />
+                  disabled
+                </span>
+              )}
+            </td>
+            {CommonSizes.map((itemSize) => (
+              <td class="td p-2">
+                <div class="grid place-items-center gap-2">
+                  {preview.iconDirection.map((itemDirection) => (
+                    <Button
+                      variant={itemVariant}
+                      size={itemSize}
+                      disabled={itemTableStates}
+                      icon={itemDirection !== null && 'placeholder'}
+                      {...(itemDirection && {
+                        iconDirection: itemDirection,
+                      })}
+                    >
+                      {itemDirection !== undefined && 'Button text'}
+                    </Button>
+                  ))}
+                </div>
+              </td>
+            ))}
+          </tr>
+        )),
+      )
+    }
+  </Table>
+</Wrapper>

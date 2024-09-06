@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { type TSizes, classes as enumClasses } from '../../enums/UNVERIFIED/Loader'
+
+type Props = HTMLAttributes<'div'> & {
+  active?: boolean
+  size?: TSizes
+}
+
+const { active, size = 'xl', class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'animate-spin',
+    enumClasses[size],
+  ],
+}
+---
+
+<svg
+  class:list={classConstructor.root}
+  {...props}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 45 44"
+  fill="none"
+>
+  <path
+    class:list={[active ? 'text-gray-200' : 'text-gray-50 opacity-30']}
+    fill="currentColor"
+    d="M44.5 22C44.5 34.1503 34.6503 44 22.5 44C10.3497 44 0.5 34.1503 0.5 22C0.5 9.84974 10.3497 0 22.5 0C34.6503 0 44.5 9.84974 44.5 22ZM3.71203 22C3.71203 32.3763 12.1237 40.788 22.5 40.788C32.8763 40.788 41.288 32.3763 41.288 22C41.288 11.6237 32.8763 3.21203 22.5 3.21203C12.1237 3.21203 3.71203 11.6237 3.71203 22Z"
+  >
+  </path>
+  <path
+    class:list={['opacity-100', active ? 'text-blue-500' : 'text-white']}
+    fill="currentColor"
+    d="M42.894 22C43.781 22 44.5061 21.28 44.4414 20.3954C44.2703 18.0556 43.7258 15.7548 42.8253 13.581C41.7197 10.9118 40.0992 8.48654 38.0564 6.44365C36.0135 4.40076 33.5882 2.78025 30.919 1.67465C28.7452 0.774238 26.4444 0.229702 24.1046 0.0585935C23.22 -0.00609913 22.5 0.719038 22.5 1.60602C22.5 2.49299 23.2203 3.2049 24.1041 3.28063C26.0217 3.44495 27.9059 3.90323 29.6898 4.64218C31.9693 5.58636 34.0405 6.97027 35.7851 8.7149C37.5297 10.4595 38.9136 12.5307 39.8578 14.8102C40.5968 16.5941 41.055 18.4783 41.2194 20.3959C41.2951 21.2797 42.007 22 42.894 22Z"
+  >
+  </path>
+</svg>

@@ -1,0 +1,46 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Collapse from '../Collapse.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  headline?: string
+}
+
+const { headline, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'text-sm rounded-lg text-gray-500 bg-gray-50',
+    classes,
+  ],
+}
+---
+
+<!-- RadioCollapse -->
+<Collapse
+  class:list={classConstructor.root}
+  type="radio"
+  {...props}
+>
+  <div
+    slot="header"
+    class="flex cursor-pointer items-center p-3"
+  >
+    <div
+      class="h-4 w-4 rounded-full bg-white ring-1 ring-inset ring-gray-300"
+      data-radio-figure
+    >
+    </div>
+    {headline && <div class="ml-2.5 text-sm font-medium text-gray-900">{headline}</div>}
+    {Astro.slots.has('header') && <slot name="header" />}
+  </div>
+
+  {
+    Astro.slots.has('default') && (
+      <div class="px-3 pb-3 pt-1">
+        <slot />
+      </div>
+    )
+  }
+</Collapse>
+<!-- END RadioCollapse -->

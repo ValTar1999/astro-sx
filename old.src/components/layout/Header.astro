@@ -1,0 +1,61 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import DropdownBusinessChange from '../modules/DropdownBusinessChange.astro'
+import Breadcrumbs from '../Breadcrumbs.astro'
+import DropdownUser from '../modules/DropdownUser.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  helloText?: string
+  figmaLink?: string
+}
+
+const { helloText, figmaLink, ...props } = Astro.props
+---
+
+<div
+  class="relative z-10 flex flex-shrink-0 flex-col border-b border-gray-200 bg-white px-6"
+  {...props}
+>
+  <div class="flex items-center pb-4 pt-6">
+    <h2 class="m-0 flex-grow text-2xl font-semibold text-gray-900">
+      {helloText || 'Hello, Johnny Anderson'}
+    </h2>
+
+    {
+      figmaLink && (
+        <a
+          class="mr-4 flex h-10 items-center rounded-md bg-gray-800 px-4 text-base font-medium text-white hover:bg-gray-900"
+          href={figmaLink}
+          target="_blank"
+          title="Check this page in Figma"
+        >
+          Figma Link
+          <div class="ml-2 flex h-5 w-5 items-center justify-center rounded ">
+            <img
+              class="max-h-full max-w-full"
+              src={`${Astro.site.href}assets/images/dev-figma-logo.svg`}
+              alt="Check this page in Figma"
+            />
+          </div>
+        </a>
+      )
+    }
+    <DropdownBusinessChange />
+    <DropdownUser class="ml-6" />
+  </div>
+
+  <div class="border-t border-gray-200 py-4">
+    <Breadcrumbs
+      headline="Current location"
+      list={[
+        {
+          title: 'Manage Cards',
+          href: '#',
+        },
+        {
+          title: 'SMART Cards',
+        },
+      ]}
+    />
+  </div>
+</div>

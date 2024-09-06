@@ -1,0 +1,146 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
+import { focusButton } from '../../config/commonStyles'
+import Icon from '../Icon.astro'
+import Badge from '../Badge.astro'
+import Button from '../Button.astro'
+import Dropdown from '../Dropdown.astro'
+import Input from '../Input.astro'
+import Avatar from '../Avatar.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  button: [
+    'w-60',
+    enumClasses.common,
+    enumClasses.colors.secondary,
+    enumSizes.buttonSize.default.lg,
+    enumSizes.rounded.lg,
+  ],
+}
+
+const businessCount = Array(8).fill('')
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <!--  -->
+  <button
+    slot="trigger"
+    class:list={[classConstructor.button]}
+  >
+    <Icon
+      icon="briefcase"
+      variant="outline"
+      class="mr-2 text-smart-main"
+    />
+    <div class="overflow-hidden text-ellipsis text-gray-800">Big Kahuna Burger Ltd.</div>
+    <Icon
+      icon="selector"
+      class="-mr-1 ml-2 text-gray-500"
+    />
+  </button>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-90 divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+  >
+    <div class="p-3">
+      <div class="rounded bg-gray-50 p-4">
+        <div class="mb-4 flex items-start">
+          <div class="mr-3">
+            <Avatar
+              size="lg"
+              fullName="Big Kahuna Burger Ltd."
+            />
+          </div>
+          <div>
+            <div class="text-base font-semibold text-gray-800">Big Kahuna Burger Ltd.</div>
+            <Badge
+              class="bg-gray-100 text-gray-700"
+              color="custom"
+              >ID : 593596832</Badge
+            >
+          </div>
+        </div>
+
+        <Button
+          variant="secondary"
+          size="md"
+          class="w-full"
+        >
+          Business Details
+        </Button>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="p-4">
+      <Input
+        icon="search"
+        placeholder="Search profile"
+      />
+    </div>
+
+    <!-- Business -->
+    <div class="max-h-64 divide-y divide-gray-200 overflow-y-auto">
+      {
+        businessCount.map(() => (
+          <div class="p-4">
+            <button class:list={['flex w-full items-start rounded text-left', focusButton('focus:ring-blue-600')]}>
+              <Avatar
+                size="md"
+                fullName="Rad Roofing"
+                class="mr-3"
+              />
+              <div class="flex flex-col">
+                <div class="text-sm font-medium text-gray-700">Rad Roofing</div>
+                <Badge
+                  class="bg-gray-100 text-gray-700"
+                  size="sm"
+                  color="custom"
+                >
+                  ID : 593596832
+                </Badge>
+              </div>
+            </button>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="p-4">
+      <Button
+        variant="linkPrimary"
+        icon="plus"
+        iconDirection="left"
+        class="w-full"
+      >
+        Onboard for a Different Business
+      </Button>
+    </div>
+    <div class="p-4">
+      <Button
+        variant="secondary"
+        size="md"
+        class="w-full"
+      >
+        Sign Out
+      </Button>
+    </div>
+  </div>
+  <!--  -->
+</Dropdown>

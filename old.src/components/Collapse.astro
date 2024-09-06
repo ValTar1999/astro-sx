@@ -1,0 +1,59 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  id?: string | number
+  opened?: boolean
+  edgeScroll?: boolean
+}
+
+const unicId = `randomId-${Math.floor(Math.random() * 10000)}`
+
+const { class: classes, id = unicId, opened, edgeScroll = false, type = 'checkbox', name = 'toggle-collapse-content', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'relative',
+    classes,
+  ],
+  header: [],
+  content: [
+    edgeScroll && '-mx-6 px-6',
+    'custom-collapse-content',
+  ],
+}
+---
+
+<div
+  class:list={[classConstructor.root]}
+  {...props}
+  data-collapse
+>
+  <input
+    class="sr-only"
+    {name}
+    {type}
+    {id}
+    checked={opened}
+    data-checkbox-collapse
+  />
+  <label
+    class:list={classConstructor.header}
+    for={id}
+    data-collapse-header
+  >
+    <slot name="header" />
+  </label>
+  {
+    Astro.slots.has('default') && (
+      <div
+        class:list={classConstructor.content}
+        data-collapse-content
+      >
+        <div class="min-h-0">
+          <slot />
+        </div>
+      </div>
+    )
+  }
+</div>

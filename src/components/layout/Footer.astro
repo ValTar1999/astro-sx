@@ -1,0 +1,54 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'footer'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex flex-col items-center justify-center py-6 lg:py-4 gap-4 w-full lg:flex-row',
+    classes,
+  ],
+}
+---
+
+<footer
+  class:list={classConstructor.root}
+  {...props}
+>
+  <a
+    class="flex items-center"
+    href="#"
+  >
+    <img
+      src="/images/powered-by-transcard.svg"
+      alt="Powered by Transcard"
+    />
+  </a>
+
+  <hr class="hidden h-5 w-px border-none bg-gray-300 lg:block" />
+
+  <nav class="flex flex-wrap items-center gap-2.5 text-xs text-gray-500">
+    <a
+      href="#"
+      class="hover:text-gray-600"
+    >
+      Terms of Use
+    </a>
+    <hr class="h-1 w-1 rounded-full border-none bg-current" />
+    <a
+      href="#"
+      class="hover:text-gray-600"
+    >
+      Privacy Policy
+    </a>
+    <hr class="h-1 w-1 rounded-full border-none bg-current" />
+    <a
+      href="#"
+      class="hover:text-gray-600"
+    >
+      E-Sign Consent
+    </a>
+  </nav>
+</footer>

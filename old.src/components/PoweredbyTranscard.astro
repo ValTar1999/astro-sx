@@ -1,0 +1,38 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-center gap-3',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={[classConstructor.root]}
+  {...props}
+>
+  <img
+    class="h-4"
+    src={`${Astro.site.href}/assets/images/Powered by Transcard.svg`}
+    alt=""
+  />
+  <div class="flex items-center gap-2">
+    <a
+      class="text-xs font-medium text-gray-700"
+      href=""
+      >Terms of Use</a
+    >
+    •
+    <a
+      class="text-xs font-medium text-gray-700"
+      href=""
+      >Privacy Policy</a
+    >
+  </div>
+</div>

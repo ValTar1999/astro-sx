@@ -1,0 +1,666 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+import Box from '../components/layout/Box.astro'
+
+import Button from '../components/Button.astro'
+import Badge from '../components/Badge.astro'
+import Icon from '../components/Icon.astro'
+import EmptyBoxInfo from '../components/EmptyBoxInfo.astro'
+import Pagination from '../components/Pagination.astro'
+import BoxTabs from '../components/BoxTabs.astro'
+import Tabs from '../components/Tabs.astro'
+import BankCard from '../components/BankCard.astro'
+import BalancesBlock from '../components/BalancesBlock.astro'
+
+import RootTable from '../components/modules/RootTable.astro'
+import DropdownFilterCards from '../components/modules/DropdownFilterCards.astro'
+import DropdownCardMore from '../components/modules/DropdownCardMore.astro'
+
+import StaticTableCollapseCard from '../components/static/StaticTableCollapseCard.astro'
+
+//import Tooltip from '../components/Tooltip.astro'
+// import { link as linkStyle } from '../config/commonStyles'
+
+const dataCard = [
+  {
+    title: 'Card Details',
+    active: true,
+  },
+  {
+    title: 'Bill History',
+  },
+  {
+    title: 'Transaction History',
+  },
+]
+
+const dataBill = [
+  {
+    title: 'Card Details',
+  },
+  {
+    title: 'Bill History',
+    active: true,
+  },
+  {
+    title: 'Transaction History',
+  },
+]
+
+const dataTransaction = [
+  {
+    title: 'Card Details',
+  },
+  {
+    title: 'Bill History',
+  },
+  {
+    title: 'Transaction History',
+    active: true,
+  },
+]
+
+const tableBill = {
+  dataTh: [
+    {
+      key: 'value',
+      title: 'amount',
+      align: 'right',
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'bill<br>reference',
+      sort: true,
+    },
+    {
+      key: 'text-main',
+      title: 'payee',
+      filter: true,
+      sort: true,
+    },
+    {
+      key: 'payment-type',
+      title: 'payment type',
+      filter: true,
+    },
+    {
+      key: 'text-main',
+      title: 'source',
+      filter: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'Due Date',
+      sort: true,
+    },
+    {
+      key: 'badge',
+      title: 'status',
+      filter: true,
+    },
+  ],
+  data: [
+    [
+      {
+        value: '$1,829.00',
+        currency: 'USD',
+      },
+      'LC7-C',
+      'Hubert Blaine Wolfeschlegelsteinhausenbergerdorff Sr.',
+      'ACH',
+      'Sage (ERP)',
+      'Aug 17, 2023',
+      {
+        title: 'Processing',
+        attrs: {
+          color: 'blue',
+          icon: 'in-progress',
+          iconDirection: 'left',
+        },
+      },
+    ],
+    [
+      {
+        value: '£7,500.00',
+        currency: 'GBP',
+        icon: {
+          icon: 'lock-closed',
+        },
+      },
+      'FX8-C',
+      'Rad Roofing',
+      {
+        title: 'SMART Disburse',
+        icon: 'SMART-Disburse',
+      },
+      'Batch Upload',
+      {
+        title: 'Aug 06, 2023',
+        classes: 'text-yellow-600',
+        icon: {
+          icon: 'exclamation-circle',
+          classes: 'text-yellow-500',
+        },
+      },
+      {
+        title: 'Past Due',
+        attrs: {
+          color: 'red',
+          icon: 'calendar',
+          iconDirection: 'left',
+        },
+      },
+    ],
+  ],
+}
+
+const tableTransaction = {
+  dataTh: [
+    {
+      key: 'text-secondary',
+      title: 'Transaction ID',
+    },
+    {
+      key: 'text-secondary',
+      title: 'Date/Time',
+      sort: true,
+    },
+    {
+      key: 'text-main',
+      title: 'Merchant Name',
+    },
+    {
+      key: 'value',
+      title: 'Amount',
+      align: 'right',
+    },
+    {
+      key: 'badge',
+      title: 'Status',
+    },
+    {
+      key: 'text-secondary',
+      title: 'Description',
+    },
+  ],
+  data: [
+    [
+      '547830544',
+      '03/02/2024',
+      'New Bakery',
+      {
+        value: '$1,010',
+        currency: 'USD',
+      },
+      {
+        title: 'Settled',
+        attrs: {
+          color: 'green',
+        },
+      },
+      'Sell product 1',
+    ],
+    [
+      '547830544',
+      '03/02/2024',
+      'New Bakery',
+      {
+        value: '$1,010',
+        currency: 'USD',
+      },
+      {
+        title: 'Settled',
+        attrs: {
+          color: 'green',
+        },
+      },
+      'Sell product 1',
+    ],
+  ],
+}
+---
+
+<Layout
+  title="Card Manager"
+  figmaLink="https://www.figma.com/file/oUEpKnTkI0RP1q3KDxiH3E/SH---VC-Changes-%5BTCDM-3981%5D?type=design&node-id=30018-35913&mode=dev"
+>
+  <!--  -->
+  <BoxTabs class="max-w-9xl mx-auto" />
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex flex-grow items-center">
+        <Button
+          icon="arrow-left"
+          variant="linkSecondary"
+          class="mr-4"
+        />
+        <div class="text-2xl font-semibold text-gray-900">Corporate Card LTD</div>
+        <Badge
+          color="green"
+          size="sm"
+          class="ml-2"
+          rounded
+        >
+          Active
+        </Badge>
+      </div>
+
+      <div class="grid grid-flow-col items-center gap-3 pl-6">
+        <Button
+          size="md"
+          variant="secondary"
+          >Export</Button
+        >
+        <Button size="md">Add Funds</Button>
+        <DropdownCardMore />
+      </div>
+    </div>
+
+    <div class="p-6">
+      <Tabs data={dataCard} />
+    </div>
+
+    <div class="flex px-6 pb-6">
+      <!--  -->
+      <div class="border-r border-gray-200 pr-6">
+        <div class="rounded-lg ring-1 ring-inset ring-gray-200">
+          <BankCard />
+          <div class="grid gap-3 p-3">
+            <div class="grid gap-2">
+              <!--  -->
+              <div class="flex items-center text-sm">
+                <div class="pr-4 font-medium text-gray-500">Card Number</div>
+                <div class="ml-auto flex items-center gap-1">
+                  <div class="h-3 w-8 rounded-full bg-gray-200"></div>
+                  <div class="h-3 w-8 rounded-full bg-gray-200"></div>
+                  <div class="h-3 w-8 rounded-full bg-gray-200"></div>
+                  <div>3204</div>
+                </div>
+              </div>
+              <!--  -->
+              <!--  -->
+              <div class="flex items-center text-sm">
+                <div class="pr-4 font-medium text-gray-500">Expires</div>
+                <div class="ml-auto flex items-center gap-1">
+                  <div>05/2026</div>
+                </div>
+              </div>
+              <!--  -->
+              <!--  -->
+              <div class="flex items-center text-sm">
+                <div class="pr-4 font-medium text-gray-500">CVC</div>
+                <div class="ml-auto flex items-center gap-1">
+                  <div class="h-3 w-8 rounded-full bg-gray-200"></div>
+                </div>
+              </div>
+              <!--  -->
+            </div>
+
+            <div class="border-t border-gray-200 pt-3">
+              <Button
+                icon="eye"
+                variant="linkPrimary"
+                iconDirection="left"
+                size="xs"
+              >
+                Reveal Details
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+      <!--  -->
+      <div class="flex flex-grow flex-col gap-6 pl-6">
+        <BalancesBlock />
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-start py-2 text-sm">
+            <div class="mr-6 w-44 font-medium text-gray-500">Admin Number</div>
+            <div class="flex items-center">
+              12874972394853
+              <Button
+                icon="clipboard-copy"
+                class="ml-4"
+                size="xs"
+                variant="linkSecondary"
+              />
+            </div>
+          </div>
+          <div class="flex items-start py-2 text-sm">
+            <div class="mr-6 w-44 font-medium text-gray-500">Name on Card</div>
+            <div class="flex items-center">ABC Corporation</div>
+          </div>
+          <div class="flex items-start py-2 text-sm">
+            <div class="mr-6 w-44 font-medium text-gray-500">Card Name</div>
+            <div class="flex items-center">Corporate Card LTD</div>
+          </div>
+          <div class="flex items-start py-2 text-sm">
+            <div class="mr-6 w-44 font-medium text-gray-500">Created</div>
+            <div class="flex items-center">12 Apr 2023, 12:28</div>
+          </div>
+          <div class="flex items-start py-2 text-sm">
+            <div class="mr-6 w-44 font-medium text-gray-500">Payment Network</div>
+            <div class="flex items-center">
+              <div class="mr-2 w-6 text-gray-400">
+                <img
+                  class="w-full"
+                  src={`${Astro.site.href}assets/images/mastercard.svg`}
+                  alt="Mastercard"
+                />
+              </div>
+              <span>Mastercard</span>
+            </div>
+          </div>
+          <div class="flex items-start py-2 text-sm">
+            <div class="mr-6 w-44 font-medium text-gray-500">Address</div>
+            <div class="flex items-center">3476 Orphan Road<br />Hayward<br />Wisconsin<br />54843<br />United States</div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+    </div>
+  </Box>
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex flex-grow items-center">
+        <Button
+          icon="arrow-left"
+          variant="linkSecondary"
+          class="mr-4"
+        />
+        <div class="text-2xl font-semibold text-gray-900">Corporate Card LTD</div>
+        <Badge
+          color="green"
+          size="sm"
+          class="ml-2"
+          rounded
+          >Active</Badge
+        >
+      </div>
+
+      <div class="grid grid-flow-col items-center gap-3 pl-6">
+        <Button
+          size="md"
+          variant="secondary"
+          >Export</Button
+        >
+        <Button size="md">Add Funds</Button>
+        <DropdownCardMore />
+      </div>
+    </div>
+
+    <div class="p-6">
+      <Tabs data={dataBill} />
+
+      <div class="py-28">
+        <EmptyBoxInfo
+          title="No Transaction History"
+          description="You don't have any transactions"
+        >
+          <Icon
+            slot="icon"
+            icon="fx-provider"
+            variant="bicolor"
+            class="h-9 w-9 text-gray-500"
+          />
+        </EmptyBoxInfo>
+      </div>
+    </div>
+  </Box>
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex flex-grow items-center">
+        <Button
+          icon="arrow-left"
+          variant="linkSecondary"
+          class="mr-4"
+        />
+        <div class="text-2xl font-semibold text-gray-900">Corporate Card LTD</div>
+        <Badge
+          color="green"
+          size="sm"
+          class="ml-2"
+          rounded
+          >Active</Badge
+        >
+      </div>
+
+      <div class="grid grid-flow-col items-center gap-3 pl-6">
+        <Button
+          size="md"
+          variant="secondary"
+          >Export</Button
+        >
+        <Button size="md">Add Funds</Button>
+        <DropdownCardMore />
+      </div>
+    </div>
+
+    <div class="px-6 pb-2 pt-6">
+      <Tabs data={dataTransaction} />
+
+      <div class="mt-4 flex items-center rounded bg-gray-50 p-3 text-xs text-gray-700">
+        <Icon
+          icon="information-circle"
+          class="mr-3 text-gray-400"
+        />
+        <div>
+          For dispute request you can contact: <b class="font-semibold">800-890-3128</b> or <b class="font-semibold">dispute-ticket@transcard.com</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto px-6 pb-6">
+      <div class="min-w-min">
+        <RootTable {...tableTransaction}>
+          <StaticTableCollapseCard />
+        </RootTable>
+      </div>
+    </div>
+
+    <div
+      slot="footer"
+      class="ml-auto grid grid-flow-col items-center gap-3"
+    >
+      <Pagination />
+    </div>
+  </Box>
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex flex-grow items-center">
+        <Button
+          icon="arrow-left"
+          variant="linkSecondary"
+          class="mr-4"
+        />
+        <div class="text-2xl font-semibold text-gray-900">Corporate Card LTD</div>
+        <Badge
+          color="green"
+          size="sm"
+          class="ml-2"
+          rounded
+          >Active</Badge
+        >
+      </div>
+
+      <div class="grid grid-flow-col items-center gap-3 pl-6">
+        <Button
+          size="md"
+          variant="secondary"
+          >Export</Button
+        >
+        <Button size="md">Add Funds</Button>
+        <DropdownCardMore />
+      </div>
+    </div>
+
+    <div class="p-6">
+      <Tabs data={dataBill} />
+
+      <div class="py-28">
+        <EmptyBoxInfo
+          title="No Bill History"
+          description="You don't have any bills"
+        >
+          <Icon
+            slot="icon"
+            icon="general-19"
+            variant="bicolor"
+            class="h-9 w-9 text-gray-500"
+          />
+        </EmptyBoxInfo>
+      </div>
+    </div>
+  </Box>
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex flex-grow items-center">
+        <Button
+          icon="arrow-left"
+          variant="linkSecondary"
+          class="mr-4"
+        />
+        <div class="text-2xl font-semibold text-gray-900">Corporate Card LTD</div>
+        <Badge
+          color="green"
+          size="sm"
+          class="ml-2"
+          rounded
+          >Active</Badge
+        >
+      </div>
+
+      <div class="grid grid-flow-col items-center gap-3 pl-6">
+        <Button
+          size="md"
+          variant="secondary"
+          >Export</Button
+        >
+        <Button size="md">Add Funds</Button>
+        <DropdownCardMore />
+      </div>
+    </div>
+
+    <div class="px-6 pb-2 pt-6">
+      <Tabs data={dataBill} />
+    </div>
+
+    <div class="overflow-x-auto px-6 pb-6">
+      <div class="min-w-min">
+        <RootTable {...tableBill}>
+          <StaticTableCollapseCard />
+        </RootTable>
+      </div>
+    </div>
+
+    <div
+      slot="footer"
+      class="ml-auto grid grid-flow-col items-center gap-3"
+    >
+      <Pagination />
+    </div>
+  </Box>
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex-grow">
+        <div class="text-2xl font-semibold text-gray-900">SMART Cards</div>
+      </div>
+    </div>
+
+    <div class="py-28">
+      <EmptyBoxInfo
+        title="Create your First SMART Card"
+        description="Instantly generate and fund virtual cards with cashback for customer payments."
+      >
+        <Icon
+          slot="icon"
+          icon="credit-card"
+          variant="bicolor"
+          class="h-9 w-9 text-gray-500"
+        />
+        <Button
+          icon="plus"
+          iconDirection="left"
+          size="md"
+          >Create</Button
+        >
+      </EmptyBoxInfo>
+    </div>
+  </Box>
+  <!--  -->
+
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <div
+      slot="header"
+      class="flex w-full items-start"
+    >
+      <div class="flex-grow">
+        <div class="text-2xl font-semibold text-gray-900">SMART Cards</div>
+        <div class="mt-2 text-sm text-gray-500">Instantly generate and fund virtual cards with cashback for customer payments.</div>
+      </div>
+
+      <div class="grid grid-flow-col items-center gap-3 pl-6">
+        <DropdownFilterCards />
+        <Button
+          size="md"
+          icon="plus"
+          iconDirection="left"
+          >Create New</Button
+        >
+      </div>
+    </div>
+
+    <div class="overflow-x-auto p-6">
+      <div class="min-w-min">
+        <RootTable />
+      </div>
+    </div>
+
+    <div
+      slot="footer"
+      class="ml-auto grid grid-flow-col items-center gap-3"
+    >
+      <Pagination />
+    </div>
+  </Box>
+  <!--  -->
+</Layout>

@@ -1,0 +1,143 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
+
+// import { link as linkStyle } from '../../config/commonStyles'
+
+import WrapSelected from '@components/WrapSelected.astro'
+import Icon from '@components/Icon.astro'
+import Badge from '@components/Badge.astro'
+import Dropdown from '@components/Dropdown.astro'
+import ItemBankAccount from '@components/ItemBankAccount.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  placeholder?: string
+  select?: 'card' | 'acc'
+}
+
+const { placeholder, class: classes, select = 'card', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex w-full',
+  ],
+  button: [
+    'w-full',
+    enumClasses.common,
+    enumClasses.colors.secondary,
+    enumSizes.buttonSize.default.lg,
+    enumSizes.rounded.lg,
+  ],
+}
+
+const defaultData = [
+  {
+    card: 'mastercard',
+    detail: 'Mastercard •••• 5612',
+    description: 'Expires 04/2026 ',
+    badge: 'SMART Collect',
+    defaultBadge: true,
+    selected: true,
+  },
+  {
+    detail: 'Main Account Details',
+    description: 'Bank AG ••••6789',
+  },
+  {
+    detail: 'Account 3',
+    description: 'Bank AG ••••1010',
+  },
+]
+
+const selectDefault = {
+  card: {
+    icon: 'mastercard',
+    title: 'Mastercard •••• 5612',
+    description: '04/2026 ',
+    defaultBadge: true,
+  },
+  acc: {
+    title: 'Main Account Details',
+    description: 'Bank AG ••••6789',
+  },
+}
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-start"
+  data-dropdown-same-width
+>
+  <!--  -->
+  <button
+    slot="trigger"
+    class:list={[classConstructor.button]}
+  >
+    {
+      placeholder ? (
+        <div class="flex-grow text-left font-normal text-gray-400">{placeholder}</div>
+      ) : (
+        <>
+          {(selectDefault[select].icon || select === 'card') && (
+            <div class="mr-2 w-6 flex-shrink-0 text-gray-500">
+              {['mastercard', 'visa'].includes(selectDefault[select].icon) ? (
+                <img
+                  class="w-full"
+                  src={`${Astro.site.href}assets/images/${selectDefault[select].icon}.svg`}
+                  alt={selectDefault[select].icon}
+                />
+              ) : (
+                <Icon icon="library" />
+              )}
+            </div>
+          )}
+          <div class="flex flex-grow items-center overflow-hidden text-left text-base">
+            <div
+              class="mr-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
+              title={selectDefault[select].title}
+            >
+              {selectDefault[select].title}
+            </div>
+            {selectDefault[select].subtitle}
+            {selectDefault[select].description && <div class="ml-1 text-gray-500">12/2026</div>}
+            {selectDefault[select].defaultBadge && (
+              <Badge
+                size="sm"
+                color="blue"
+                class="ml-2"
+              >
+                Default
+              </Badge>
+            )}
+          </div>
+
+          <Icon
+            icon="selector"
+            class="-mr-1 ml-2 text-gray-500"
+          />
+        </>
+      )
+    }
+    <!--  -->
+  </button>
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-full divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+  >
+    {
+      defaultData.map((item) => (
+        <WrapSelected
+          class="first:rounded-t last:rounded-b"
+          checked={item.selected}
+        >
+          <ItemBankAccount {...item} />
+        </WrapSelected>
+      ))
+    }
+  </div>
+  <!--  -->
+</Dropdown>

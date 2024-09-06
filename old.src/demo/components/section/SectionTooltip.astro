@@ -1,0 +1,26 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import Tooltip from '../../../components/Tooltip.astro'
+import Button from '../../../components/Button.astro'
+
+const cards = [
+  { title: 'Title', description: 'This is a short info description.' },
+  { title: 'Title', description: 'This is a short info description.', size: 'xs' },
+  { title: 'Title', description: 'This is a short info description.', buttonTitle: 'Button' },
+] as const
+---
+
+<Wrapper headline="Tooltip">
+  <Table>
+    <tr>
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <Tooltip {...cardProps}>{cardProps.buttonTitle && <Button>{cardProps.buttonTitle}</Button>}</Tooltip>
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

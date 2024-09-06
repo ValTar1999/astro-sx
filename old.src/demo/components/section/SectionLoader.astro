@@ -1,0 +1,31 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import Loader from '../../../components/UNVERIFIED/Loader.astro'
+
+const items = [
+  { active: false },
+  { active: false, size: 'lg' },
+  { active: false, size: 'md' },
+  { active: true },
+  { active: true, size: 'lg' },
+  { active: true, size: 'md' },
+] as const
+---
+
+<Wrapper headline="Loader">
+  <Table>
+    <tr class="bg-gray-400">
+      {
+        items.map((itemProps) => (
+          <td class="td">
+            <Loader
+              active={itemProps.active}
+              {...itemProps}
+            />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

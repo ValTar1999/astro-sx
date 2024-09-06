@@ -1,0 +1,82 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton } from '../config/commonStyles'
+import Icon from './Icon.astro'
+import type { TIconName, TIconVariant, TIconDirectionLR } from '../enums/Icon'
+
+type List = {
+  title: string
+  href?: string
+} & (
+  | {
+      icon: TIconName
+      iconVariant?: TIconVariant
+      iconDirection?: TIconDirectionLR
+    }
+  | {
+      icon?: undefined
+      iconVariant?: never
+      iconDirection?: never
+    }
+)
+
+type Props = HTMLAttributes<'div'> & {
+  list?: List[]
+  headline?: string
+}
+
+const { list, headline, class: classes } = Astro.props
+---
+
+<nav
+  class:list={['flex items-center', classes]}
+  aria-label="Breadcrumb"
+>
+  {headline && <h2 class="my-0 whitespace-nowrap text-xl font-semibold text-gray-900">{headline}</h2>}
+  {headline && list && <hr class="mx-6 flex h-5 w-1px bg-gray-300" />}
+  {
+    list && (
+      <ol
+        role="list"
+        class="my-0 flex list-none items-center space-x-4 pl-0"
+      >
+        <li class="inline-flex">
+          <div class="inline-flex">
+            <a
+              href="/"
+              class:list={['inline-flex rounded text-gray-400 hover:text-gray-500', focusButton('focus:ring-blue-600')]}
+            >
+              <Icon icon="home" />
+            </a>
+          </div>
+        </li>
+        {list &&
+          list.map((item) => {
+            const Tag = item.href ? 'a' : 'div'
+            return (
+              <li>
+                <div class="flex items-center">
+                  <Icon
+                    icon="chevron-right"
+                    class="text-gray-400"
+                  />
+                  <Tag
+                    href={item.href}
+                    class:list={['ml-4 flex items-center rounded text-sm font-medium text-gray-500', item.href && 'hover:text-gray-700', item.href && focusButton('focus:ring-blue-600')]}
+                  >
+                    {item.icon && (
+                      <Icon
+                        icon="chevron-right"
+                        class="text-gray-400"
+                      />
+                    )}
+                    {item.title}
+                  </Tag>
+                </div>
+              </li>
+            )
+          })}
+      </ol>
+    )
+  }
+</nav>

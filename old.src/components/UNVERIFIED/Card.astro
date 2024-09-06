@@ -1,0 +1,78 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Button from '../Button.astro'
+import Icon from '../Icon.astro'
+import type { TIconName, TIconVariant } from '../../enums/Icon'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+  price?: string
+  bgIcon?: string
+  decrease?: boolean
+} & (
+    | {
+        amount: string
+        icon: TIconName
+        iconAmount?: string
+        iconVariant?: TIconVariant
+      }
+    | {
+        amount?: string
+        icon?: void
+        iconAmount?: string
+        iconVariant?: never
+      }
+  )
+
+const { title = 'Placeholder Title', price = '$00,000', amount = '122', iconAmount = 'arrow-small-up', icon = 'x', iconVariant = 'solid', bgIcon = 'bg-blue-500', decrease, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'border rounded-lg bg-white shadow',
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="flex items-start gap-5 p-6">
+    <div class:list={[`inline-block rounded-md p-3`, `${bgIcon}`]}>
+      {
+        icon && (
+          <Icon
+            icon={icon}
+            variant={iconVariant}
+          />
+        )
+      }
+    </div>
+    <div class="">
+      <div class="text-sm font-medium text-gray-500">{title}</div>
+      <div class="flex items-end gap-1">
+        <div class:list={['text-2xl font-semibold', decrease ? 'text-red-600' : 'text-black']}>
+          {price}
+        </div>
+        <div class="flex items-center">
+          <Icon
+            icon={iconAmount}
+            class:list={['text-sm font-semibold', decrease ? 'rotate-180 text-red-500' : 'text-green-500']}
+          />
+          <div class:list={[decrease ? 'text-red-600' : 'text-green-600']}>
+            {amount}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-gray-200 px-2 py-2">
+    <Button
+      size="lg"
+      variant="linkPrimary"
+      icon="arrow-right"
+    >
+      View All
+    </Button>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+button:focus {
+  outline: none;
+  box-shadow:
+    rgb(255 255 255) 0 0 0 2px,
+    rgb(59 130 246) 0 0 0 4px,
+    var(--tw-shadow);
+}
+
+.bg-welcome-form {
+  background:
+    url('/images/welcome-figures.svg') center/cover no-repeat,
+    linear-gradient(180deg, #02296c -26%, #011a46 100%);
+}

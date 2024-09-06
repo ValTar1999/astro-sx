@@ -1,0 +1,28 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import ProgressBar from '../../../components/UNVERIFIED/ProgressBar.astro'
+
+const cards = [
+  { variant: 'step1' },
+  { variant: 'step2' },
+  { variant: 'step3' },
+] as const
+---
+
+<Wrapper headline="ProgressBar">
+  <Table>
+    <tr class="">
+      {
+        cards.map((cardProps) => (
+          <td class="td flex p-2">
+            <ProgressBar
+              variant={cardProps.variant}
+              {...cardProps}
+            />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

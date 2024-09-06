@@ -1,0 +1,68 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from './Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  data?: Step[]
+}
+
+type Step = {
+  text: string
+  state?: 'done' | 'progress'
+}
+
+const defaultData: Step[] = [
+  {
+    text: 'Request Initiation',
+    state: 'done',
+  },
+  {
+    text: 'In Progress',
+    state: 'progress',
+  },
+  {
+    text: 'Paid',
+  },
+]
+
+const { data = defaultData, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-start gap-8 p-4 bg-gray-50 rounded-lg w-full text-sm font-medium',
+    classes,
+  ],
+  state: {
+    done: {
+      line: 'bg-smart-main',
+      text: 'text-smart-main',
+    },
+    progress: {
+      line: 'bg-smart-main',
+      text: 'text-gray-900',
+    },
+  },
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    data.map(({ text, state }) => (
+      <div class="flex w-full flex-col items-start">
+        <div class:list={['h-1 w-full bg-gray-200', classConstructor.state[state]?.line]} />
+        <div class:list={['mt-4 flex items-center', classConstructor.state[state]?.text]}>
+          {state === 'done' && (
+            <Icon
+              icon="check-circle"
+              class="mr-1"
+            />
+          )}
+          <div>{text}</div>
+        </div>
+      </div>
+    ))
+  }
+</div>

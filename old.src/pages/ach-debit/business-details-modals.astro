@@ -1,0 +1,630 @@
+---
+import Layout from '@layouts/Layout.astro'
+import Modal from '@components/modals/Modal.astro'
+import Button from '@components/Button.astro'
+import Icon from '@components/Icon.astro'
+import CheckboxField from '@components/modules/CheckboxField.astro'
+import Checkbox from '@components/Checkbox.astro'
+import InfoElement from '@components/UNVERIFIED/InfoElement.astro'
+import ItemBankAccount from '@components/ItemBankAccount.astro'
+
+import { link as linkStyle } from '@config/commonStyles'
+---
+
+<Layout title="Business Details">
+  <div class="flex flex-wrap items-start gap-6">
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={1}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-smart-main">
+            <Icon
+              class="h-8 w-8"
+              variant="solid"
+              icon="library"
+            />
+          </div>
+          <div class="text-2xl font-medium text-gray-900">Enable ACH Debit for all customers</div>
+          <div class="text-sm text-gray-500">You have chosen to enable ACH Debit for all of your customers. That means you can present invoices using their account contact details.</div>
+        </div>
+        <div class="border-b border-gray-200"></div>
+        <div class="flex">
+          <div class="pr-20 text-sm font-medium text-gray-700">Opportunities</div>
+          <div class="grid gap-4">
+            <InfoElement />
+            <InfoElement
+              icon="emoji-happy"
+              text="Enhance Customer Convenience"
+              description="Provide a hassle-free payment experience for your customers by allowing them to settle invoices directly from their bank accounts."
+            />
+            <InfoElement
+              icon="lock-closed"
+              text="Boost Security and Reliability"
+              description="Ensure secure transactions and build trust with ACH Debit, a reliable and widely accepted payment method in the digital era."
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          disabled
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Next</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={1}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-smart-main">
+            <Icon
+              class="h-8 w-8"
+              variant="solid"
+              icon="library"
+            />
+          </div>
+          <div class="text-2xl font-medium text-gray-900">Enable ACH Debit for this customer</div>
+          <div class="text-sm text-gray-500">You have chosen to enable ACH Debit for this customer. That means you can present invoices using their account contact details.</div>
+        </div>
+        <div class="border-b border-gray-200"></div>
+        <div class="flex">
+          <div class="pr-20 text-sm font-medium text-gray-700">Opportunities</div>
+          <div class="grid gap-4">
+            <InfoElement />
+            <InfoElement
+              icon="emoji-happy"
+              text="Enhance Customer Convenience"
+              description="Provide a hassle-free payment experience for your customers by allowing them to settle invoices directly from their bank accounts."
+            />
+            <InfoElement
+              icon="lock-closed"
+              text="Boost Security and Reliability"
+              description="Ensure secure transactions and build trust with ACH Debit, a reliable and widely accepted payment method in the digital era."
+            />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          disabled
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Next</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={2}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">ACH Company IDs for Debit Transactions</div>
+          <div class="text-sm text-gray-500">Choose the ACH Company IDs associated with your bank accounts for ACH Debit transactions.</div>
+        </div>
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-center pb-3">
+            <ItemBankAccount
+              button="1270239450"
+              detail="Bank AG ••••1010"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center py-3">
+            <ItemBankAccount
+              button="4270239450"
+              detail="Bank AG ••••4001"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center pt-3">
+            <ItemBankAccount
+              button="2270239450"
+              detail="Bank AG ••••9901"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <Button
+            variant="secondary"
+            size="md"
+            >Back</Button
+          >
+          <Button
+            variant="primary"
+            size="md"
+            >Next</Button
+          >
+        </div>
+        <Button
+          variant="linkSecondary"
+          size="md"
+          >Skip this step</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={2}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">ACH Company IDs for Debit Transactions</div>
+          <div class="text-sm text-gray-500">Choose the ACH Company IDs associated with your bank accounts for ACH Debit transactions.</div>
+        </div>
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-center pb-3">
+            <ItemBankAccount
+              button="1270239450"
+              detail="Bank AG ••••1010"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+          <div class="flex items-center py-3">
+            <ItemBankAccount
+              button="4270239450"
+              detail="Bank AG ••••4001"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+          <div class="flex items-center pt-3">
+            <ItemBankAccount
+              button="2270239450"
+              detail="Bank AG ••••9901"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <Button
+            variant="secondary"
+            size="md"
+            >Back</Button
+          >
+          <Button
+            variant="primary"
+            size="md"
+            >Next</Button
+          >
+        </div>
+        <Button
+          variant="linkSecondary"
+          size="md"
+          >Skip this step</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={2}
+      currentStep={1}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">ACH Company IDs for Debit Transactions</div>
+          <div class="text-sm text-gray-500">Choose the ACH Company IDs associated with your bank accounts for ACH Debit transactions.</div>
+        </div>
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-center pb-3">
+            <ItemBankAccount
+              button="1270239450"
+              detail="Bank AG ••••1010"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center py-3">
+            <ItemBankAccount
+              button="4270239450"
+              detail="Bank AG ••••4001"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+          <div class="flex items-center pt-3">
+            <ItemBankAccount
+              button="2270239450"
+              detail="Bank AG ••••9901"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center justify-between"
+      >
+        <div class="flex items-center gap-4">
+          <Button
+            variant="secondary"
+            size="md"
+            >Go Back</Button
+          >
+          <Button
+            variant="primary"
+            size="md"
+            >Next</Button
+          >
+        </div>
+        <Button
+          variant="linkSecondary"
+          size="md"
+          >Skip this step</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={3}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">NACHA Compliance Acknowledgment</div>
+          <div class="text-sm text-gray-500">
+            As you embark on enabling ACH Debit for all customers, it is crucial to adhere to NACHA rules. For detailed information on NACHA rules and regulations, visit the <a
+              class:list={['font-bold', linkStyle()]}
+              href=""
+            >
+              NACHA Official Website</a
+            >.
+          </div>
+          <div class="text-sm text-gray-500">You will be required to re-confirm adherence to NACHA rules and obtain agreements from your customers on an annual basis.</div>
+        </div>
+        <div class="grid gap-3 rounded-md bg-gray-50 p-4">
+          <CheckboxField
+            checked
+            text={`I've read and understood that I'm solely responsible to have received consent from my customers according to <a href="#" class="text-blue-600 font-medium ${linkStyle()}">NACHA rules</a>.`}
+          />
+          <CheckboxField
+            checked
+            text="I understand that I must send customers consent terms and obtain agreements from my customers on an annual basis."
+          />
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Confirm</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={3}
+      currentStep={3}
+      errorStep={2}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">NACHA Compliance Acknowledgment</div>
+          <div class="text-sm text-gray-500">
+            As you embark on enabling ACH Debit for all customers, it is crucial to adhere to NACHA rules. For detailed information on NACHA rules and regulations, visit the <a
+              class:list={['font-bold', linkStyle()]}
+              href=""
+            >
+              NACHA Official Website</a
+            >.
+          </div>
+          <div class="text-sm text-gray-500">You will be required to re-confirm adherence to NACHA rules and obtain agreements from your customers on an annual basis.</div>
+        </div>
+        <div class="grid gap-3 rounded-md bg-gray-50 p-4">
+          <CheckboxField
+            checked
+            text={`I've read and understood that I'm solely responsible to have received consent from my customers according to <a href="#" class="text-blue-600 font-medium ${linkStyle()}">NACHA rules</a>.`}
+          />
+          <CheckboxField
+            checked
+            text="I understand that I must send customers consent terms and obtain agreements from my customers on an annual basis."
+          />
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Confirm</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      numberStep={2}
+      currentStep={2}
+      class="w-175"
+    >
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">NACHA Compliance Acknowledgment</div>
+          <div class="text-sm text-gray-500">
+            As you embark on enabling ACH Debit for all customers, it is crucial to adhere to NACHA rules. For detailed information on NACHA rules and regulations, visit the <a
+              class:list={['font-bold', linkStyle()]}
+              href=""
+            >
+              NACHA Official Website</a
+            >.
+          </div>
+          <div class="text-sm text-gray-500">You will be required to re-confirm adherence to NACHA rules and obtain agreements from your customers on an annual basis.</div>
+        </div>
+        <div class="grid gap-3 rounded-md bg-gray-50 p-4">
+          <CheckboxField
+            checked
+            text={`I've read and understood that I'm solely responsible to have received consent from my customers according to <a href="#" class="text-blue-600 font-medium ${linkStyle()}">NACHA rules</a>.`}
+          />
+          <CheckboxField
+            checked
+            text="I understand that I must send customers consent terms and obtain agreements from my customers on an annual basis."
+          />
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Confirm</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Disable ACH Debit"
+      description="You are disabling ACH debit for all of your customers. Disable to continue or cancel."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="-my-4 h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Disable</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Disable ACH Debit"
+      description="Disabling ACH debits for this customer will cancel all scheduled transactions. Are you sure you want to continue?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="-my-4 h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Disable</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal class="w-175">
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">ACH Company IDs for Debit Transactions</div>
+          <div class="text-sm text-gray-500">Choose the ACH Company IDs associated with your bank accounts for ACH Debit transactions.</div>
+        </div>
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-center pb-3">
+            <ItemBankAccount
+              button="1270239450"
+              detail="Bank AG ••••1010"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center py-3">
+            <ItemBankAccount
+              button="4270239450"
+              detail="Bank AG ••••4001"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox checked />
+          </div>
+          <div class="flex items-center pt-3">
+            <ItemBankAccount
+              button="2270239450"
+              detail="Bank AG ••••9901"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Go Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Save</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal class="w-175">
+      <div class="grid gap-6 text-left">
+        <div class="flex flex-col gap-2">
+          <div class="text-2xl font-medium text-gray-900">ACH Company IDs for Debit Transactions</div>
+          <div class="text-sm text-gray-500">Choose the ACH Company IDs associated with your bank accounts for ACH Debit transactions.</div>
+        </div>
+        <div class="flex flex-col divide-y divide-gray-200">
+          <div class="flex items-center pb-3">
+            <ItemBankAccount
+              button="1270239450"
+              detail="Bank AG ••••1010"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+          <div class="flex items-center py-3">
+            <ItemBankAccount
+              button="4270239450"
+              detail="Bank AG ••••4001"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+          <div class="flex items-center pt-3">
+            <ItemBankAccount
+              button="2270239450"
+              detail="Bank AG ••••9901"
+              description="ACH originator name: "
+              secondaryDescription="Rad Roofing Ltd."
+            />
+            <Checkbox />
+          </div>
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="flex items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Go Back</Button
+        >
+        <Button
+          variant="primary"
+          size="md"
+          >Save</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>

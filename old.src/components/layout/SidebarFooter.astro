@@ -1,0 +1,45 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+---
+
+<div
+  class:list={['flex flex-wrap items-center justify-center pb-4 pt-6', classes]}
+  {...props}
+>
+  <div class="flex w-full flex-grow items-center justify-center py-4">
+    <div class="flex items-center">
+      <img
+        src={`${Astro.site.href}assets/images/transcard-shield.svg`}
+        title="Powered by Transcard"
+        alt="Transcard Shield"
+      />
+      <div class="is-short-hidden flex items-center">
+        <div class="ml-1 text-xs font-medium leading-4 text-gray-500">Powered by</div>
+        <img
+          src={`${Astro.site.href}assets/images/transcard-text.svg`}
+          class="ml-1"
+          alt="Transcard"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="is-short-hidden flex items-center">
+    <a
+      href="#"
+      class="w-28 cursor-pointer p-2 text-center text-xs font-medium leading-4 text-gray-500 hover:opacity-80"
+    >
+      Terms of Use
+    </a>
+    <hr class="h-5 w-px border-none bg-gray-300" />
+    <a
+      href="#"
+      class="w-28 cursor-pointer p-2 text-center text-xs font-medium leading-4 text-gray-500 hover:opacity-80"
+    >
+      Privacy Policy
+    </a>
+  </div>
+</div>

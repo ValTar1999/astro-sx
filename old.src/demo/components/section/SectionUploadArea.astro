@@ -1,0 +1,24 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import UploadArea from '../../../components/UNVERIFIED/UploadArea.astro'
+
+const cards = [
+  {},
+  { error: true },
+] as const
+---
+
+<Wrapper headline="UploadArea">
+  <Table>
+    <tr class="grid gap-4">
+      {
+        cards.map((cardProps) => (
+          <td class="td flex">
+            <UploadArea {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

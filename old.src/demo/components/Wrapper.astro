@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  headline?: string
+}
+
+const { headline, class: classes, ...props } = Astro.props
+---
+
+<div
+  class:list={['mb-6', classes]}
+  {...props}
+>
+  <div class="overflow-hidden overflow-x-auto rounded-lg border border-gray-200 bg-white">
+    {
+      headline && (
+        <div class="border-b border-gray-200 px-6 py-4">
+          <h3 class="text-xl font-medium text-gray-600">{headline}</h3>
+        </div>
+      )
+    }
+    <div class="w-auto p-6">
+      <slot />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import EmptyBoxInfo from '../../../components/EmptyBoxInfo.astro'
+import Icon from '../../../components/Icon.astro'
+import Button from '../../../components/Button.astro'
+---
+
+<Wrapper headline="Info">
+  <Table>
+    <tr>
+      <td class="td">
+        <EmptyBoxInfo
+          title="Title"
+          description="This is a short info description."
+        >
+          <Icon
+            slot="icon"
+            icon="credit-card"
+            variant="bicolor"
+            class="h-9 w-9 text-gray-500"
+          />
+          <Button>Button</Button>
+        </EmptyBoxInfo>
+      </td>
+    </tr>
+  </Table>
+</Wrapper>

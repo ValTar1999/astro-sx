@@ -1,0 +1,90 @@
+---
+import '@assets/styles/tailwind.css'
+import type { HTMLAttributes } from 'astro/types'
+import Sidebar from '../components/layout/Sidebar.astro'
+import Header from '../components/layout/Header.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title: string
+  figmaLink?: string
+}
+
+const { title, figmaLink, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'text-gray-900',
+    classes,
+  ],
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Astro description"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width"
+    />
+    <title>{title}</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <!-- TODO: Set favicon -->
+    <link
+      rel="stylesheet"
+      href={`${Astro.site.href}assets/styles/popper.css`}
+    />
+    <link
+      rel="stylesheet"
+      href={`${Astro.site.href}assets/styles/collapse.css`}
+    />
+    <!-- <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    /> -->
+
+    <slot name="head" />
+  </head>
+  <body
+    class:list={classConstructor.root}
+    {...props}
+  >
+    <div class="flex h-screen overflow-hidden bg-gray-100">
+      <Sidebar />
+      <div class="flex w-0 flex-1 flex-col overflow-hidden">
+        <Header {figmaLink} />
+        <main class:list={['relative flex-grow overflow-y-auto focus:outline-none']}>
+          <!-- modeModal ? 'overflow-y-auto' : 'min-h-0' -->
+          <div class="flex min-w-0 flex-col gap-6 p-6">
+            <slot />
+          </div>
+        </main>
+      </div>
+    </div>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
+    <script src="https://unpkg.com/@popperjs/core@2"></script>
+    <script src="../assets/scripts/popper.js"></script>
+    <script src="../assets/scripts/table-collapse.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import BankCard from '../../../components/BankCard.astro'
+
+const cards = [
+  { square: true, amount: '$7,734.58' },
+  { card: 'visa', amount: '$7,734.58' },
+  { card: 'amex', secure: true, amount: '$7,734.58' },
+  { generic: true },
+] as const
+---
+
+<Wrapper headline="BankCard">
+  <Table>
+    <tr class="flex gap-2">
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <BankCard {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

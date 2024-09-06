@@ -1,0 +1,80 @@
+---
+import LayoutChoosePortal from '@layouts/LayoutChoosePortal.astro'
+import Input from '@components/Input.astro'
+import Badge from '@components/Badge.astro'
+import Avatar from '@components/Avatar.astro'
+import { focusButton } from '../../config/commonStyles'
+
+import type { HTMLAttributes } from 'astro/types'
+
+type Avatars = {
+  title: string
+  id: string
+}
+
+type Props = HTMLAttributes<'div'> & {
+  data?: Avatars[]
+}
+
+const defaultData = [
+  {
+    title: 'Rad Roofing Ltd',
+    id: 'ID : 593596832',
+  },
+  {
+    title: 'Likang`s Bakery',
+    id: 'ID : 937028371',
+  },
+  {
+    title: 'He`s Organic Foods',
+    id: 'ID : 692730137',
+  },
+]
+
+const { data = defaultData } = Astro.props
+---
+
+<LayoutChoosePortal title="Choose Portal">
+  <div class="z-50 m-auto w-100 overflow-hidden rounded-3xl border border-gray-200 bg-white drop-shadow-lg">
+    <div class="grid justify-items-center p-8 text-center">
+      <img
+        class="size-28"
+        src={`${Astro.site.href}/assets/images/Smart Hub Logo.svg`}
+        alt=""
+      />
+      <div class="text-2xl font-bold text-gray-900">Choose Portal</div>
+      <div class="">You have supplier portal access for multiple customers. Please choose one to proceed:</div>
+    </div>
+    <div class="border border-t border-gray-200 p-4">
+      <Input
+        icon="search"
+        placeholder="Search portal"
+      />
+    </div>
+    <div class="max-h-56 divide-y divide-gray-200 overflow-y-auto">
+      {
+        data.map(({ title, id }) => (
+          <div class="p-4 transition-all duration-300 hover:bg-gray-50">
+            <button class:list={['flex w-full items-start rounded text-left ', focusButton('focus:ring-blue-600')]}>
+              <Avatar
+                size="md"
+                fullName="Rad Roofing"
+                class="mr-3"
+              />
+              <div class="flex flex-col">
+                <div class="text-sm font-medium text-gray-700">{title}</div>
+                <Badge
+                  class="w-fit bg-gray-100 text-gray-700"
+                  size="sm"
+                  color="custom"
+                >
+                  {id}
+                </Badge>
+              </div>
+            </button>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</LayoutChoosePortal>

@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '../Icon.astro'
+import type { TIconName, TIconVariant } from '../../enums/Icon'
+
+type Props = HTMLAttributes<'div'> & {
+  text?: string
+  description?: string
+} & (
+    | {
+        icon: TIconName
+        iconVariant?: TIconVariant
+      }
+    | {
+        icon?: void
+        iconVariant?: never
+      }
+  )
+
+const { text = 'Accelerate Payment Processing', description = 'Get paid faster with ACH Debit, reducing payment delays and improving your cash flow.', icon = 'sparkles', iconVariant, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    props.class,
+    'flex items-start gap-2',
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    icon && (
+      <div class="text-smart-main">
+        <Icon
+          icon={icon}
+          variant={iconVariant}
+        />
+      </div>
+    )
+  }
+  <div class="text-xs">
+    <div class="font-medium text-gray-900">{text}</div>
+    <div class="mt-0.5 text-gray-600">{description}</div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '../../components/Icon.astro'
+import Button from '../../components/Button.astro'
+import Dot from './Dot.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title: string
+  text?: string
+}
+
+const { title, text } = Astro.props
+---
+
+<div class="inline-block">
+  <div class="dot-container relative">
+    <Dot />
+  </div>
+  <div class="alert absolute z-50 -ml-[23px] w-[350px] pt-2">
+    <div class="-mb-[0.2px] fill-current pl-4">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="9"
+        viewBox="0 0 20 9"
+        fill="none"
+      >
+        <path
+          d="M8.66207 1.20414C9.42268 0.519589 10.5773 0.519588 11.3379 1.20414L20 9H0L8.66207 1.20414Z"
+          fill="#111827"
+        >
+        </path>
+      </svg>
+    </div>
+    <div class="relative flex max-w-sm flex-col rounded-lg bg-gray-900 p-4 shadow-md">
+      <div class="flex items-start gap-2">
+        <Icon
+          icon="information-circle"
+          class="text-blue-500"
+        />
+        <div class="">
+          <div class="text-sm font-medium text-gray-50">{title}</div>
+          <div class="mt-1 pr-10 text-sm font-normal text-gray-300">{text}</div>
+          <slot />
+        </div>
+      </div>
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-1.5">
+          <div class="inline-flex h-1.5 w-1.5 rounded-full bg-blue-500"></div>
+          <div class="rounded-full border-2 border-blue-800 border-opacity-50">
+            <div class="h-1.5 w-1.5 rounded-full bg-blue-500"></div>
+          </div>
+          <div class="inline-flex h-1.5 w-1.5 rounded-full bg-gray-700"></div>
+          <div class="inline-flex h-1.5 w-1.5 rounded-full bg-gray-700"></div>
+        </div>
+        <div class="flex gap-4">
+          <button class="text-sm text-gray-500">Skip</button>
+          <button class="flex items-center gap-1 rounded bg-blue-900 bg-opacity-20 px-2 py-[1px] text-sm text-blue-600">
+            Next
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 20 16"
+              fill="none"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M7.20938 14.7698C6.92228 14.4713 6.93159 13.9965 7.23017 13.7094L11.1679 10L7.23017 6.29062C6.93159 6.00353 6.92228 5.52875 7.20938 5.23017C7.49647 4.93159 7.97125 4.92228 8.26983 5.20937L12.7698 9.45937C12.9169 9.60078 13 9.79599 13 10C13 10.204 12.9169 10.3992 12.7698 10.5406L8.26983 14.7906C7.97125 15.0777 7.49647 15.0684 7.20938 14.7698Z"
+                fill="#2563EB"
+              >
+              </path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <Button
+        variant="linkSecondary"
+        size="md"
+        class="absolute right-0 top-0"
+      >
+        <Icon icon="x" />
+      </Button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .alert {
+    display: none;
+  }
+
+  .dot-container:hover + .alert,
+  .alert:hover {
+    display: block;
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Badge from '@components/Badge.astro'
+import { focusButton } from '@config/commonStyles'
+
+type Props = HTMLAttributes<'button'> & {
+  title?: string
+  variant?: 'blue' | 'red'
+  count?: string
+  active?: boolean
+}
+
+const { title, variant = 'blue', class: classes, disabled, count, active, ...props } = Astro.props
+
+const classesMap = {
+  blue: 'text-blue-600 bg-blue-50',
+  red: 'text-red-600 bg-red-50',
+}
+
+const classConstructor = {
+  root: [
+    'inline-flex items-center px-3 py-2 rounded-md',
+    classes,
+    disabled ? 'text-gray-400' : active ? classesMap[variant] : 'text-gray-500',
+    focusButton(),
+  ],
+}
+---
+
+<button
+  class:list={classConstructor.root}
+  {disabled}
+  {...props}
+>
+  {title || (Astro.slots.has('default') && <div class="text-sm font-medium">{title || <slot />}</div>)}
+  {
+    !disabled && count && (
+      <Badge
+        size="sm"
+        color={!active && variant !== 'red' ? 'gray' : variant}
+        class="ml-2"
+        rounded
+      >
+        {count}
+      </Badge>
+    )
+  }
+</button>

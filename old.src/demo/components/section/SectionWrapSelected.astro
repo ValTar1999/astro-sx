@@ -1,0 +1,30 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import WrapSelected from '../../../components/WrapSelected.astro'
+import Icon from '../../../components/Icon.astro'
+
+const cards = [
+  {},
+  { checked: true },
+  { disabled: true },
+] as const
+
+const icon = 'x'
+---
+
+<Wrapper headline="WrapSelected">
+  <Table>
+    <tr>
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <WrapSelected {...cardProps}>
+              <Icon icon={icon} />
+            </WrapSelected>
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

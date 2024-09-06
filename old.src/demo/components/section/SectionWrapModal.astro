@@ -1,0 +1,24 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import WrapModal from '../../../components/modals/WrapModal.astro'
+
+const cards = [
+  { noCross: true },
+  { noCross: false },
+] as const
+---
+
+<Wrapper headline="WrapModal">
+  <Table>
+    <tr>
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <WrapModal {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

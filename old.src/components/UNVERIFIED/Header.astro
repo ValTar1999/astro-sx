@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets'
+import Heartbeat from '../../public/R.png'
+---
+
+<header class="msx-w-7xl mx-auto flex w-full items-center justify-between bg-green-400 px-24 py-12 max-sm:py-10">
+  <a
+    href="/"
+    class="flex items-center gap-x-4"
+  >
+    <Image
+      src={Heartbeat}
+      width={60}
+      height={60}
+      alt="Heartbeat icon"
+      class="aspect-auto rounded-2xl object-cover"
+    />
+    <p class="text-3xl uppercase text-zinc-900">blog</p>
+  </a>
+  <ul class="flex gap-x-8">
+    <li>
+      <a
+        href="/"
+        class="font-bold text-teal-900"
+      >
+        Home
+      </a>
+    </li>
+    <li>
+      <a
+        href="/about"
+        class="font-bold text-teal-900"
+      >
+        About
+      </a>
+    </li>
+    <li>
+      <a
+        href="/blog"
+        class="font-bold text-teal-900"
+      >
+        Blog
+      </a>
+    </li>
+  </ul>
+</header>

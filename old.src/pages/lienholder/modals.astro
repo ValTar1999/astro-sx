@@ -1,0 +1,288 @@
+---
+import Layout from '@layouts/Layout.astro'
+import WrapModal from '@components/modals/WrapModal.astro'
+import Button from '@components/Button.astro'
+import UploadArea from '@components/UNVERIFIED/UploadArea.astro'
+import Modal from '@components/modals/Modal.astro'
+import Loader from '@components/UNVERIFIED/Loader.astro'
+import Icon from '@components/Icon.astro'
+import BankAccountPreview from '@components/BankAccountPreview.astro'
+import Textarea from '@components/UNVERIFIED/Textarea.astro'
+---
+
+<Layout title="Modals">
+  <div class="flex flex-wrap items-start gap-6">
+    <!--  -->
+    <WrapModal class="w-150">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Upload My File
+      </div>
+      <div class="p-6">
+        <UploadArea />
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-150">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Upload My File
+      </div>
+      <div class="p-6">
+        <UploadArea error>
+          <b>Invalid File Format:</b> Please ensure that you are uploading a file in the supported format (.csv).
+        </UploadArea>
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-150">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Upload My File
+      </div>
+      <div class="p-6">
+        <UploadArea error>
+          <b>File Name Validation Error:</b> File with this name exists already, please make sure to change its name or upload another one.
+        </UploadArea>
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-150 pb-5"
+      title="Please Wait"
+      description="Establishing file validation. This may take a few moments."
+      noCross
+    >
+      <Loader
+        slot="icon"
+        active
+        class="-mb-4"
+      />
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Process File"
+      description="You are about to process a partial file. Are you sure you want to continue?"
+    >
+      <Icon
+        slot="icon"
+        variant="bicolor"
+        icon="info-circle"
+        class="-mb-4 h-11 w-11 text-blue-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Go Back</Button
+        >
+        <Button
+          variant="primary"
+          size="xl"
+          class="w-full"
+          >Continue</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Cancel File Processing"
+      description="Are you sure you want to cancel processing the transactions from the file <b>Divi-Engine-Payables.csv</b>?"
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="-mb-4 h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Don't Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Cancel Claim
+      </div>
+      <div class="flex flex-col items-center gap-2.5 px-6 pt-6 text-center">
+        <div class="flex">
+          <div class="pr-1 text-2xl font-bold text-gray-900">$5,000.00</div>
+          <div class="text-2xl text-gray-500">USD</div>
+        </div>
+        <div class="text-sm text-gray-600">By canceling this claim it will not get any further approval. <br />This action cannot be undone.</div>
+      </div>
+
+      <div class="grid gap-6 p-6">
+        <BankAccountPreview
+          variant="card"
+          size="claimDetails"
+        />
+      </div>
+
+      <div class="px-6 pb-6">
+        <label
+          for="cancel-reason"
+          class="mb-1 inline-block text-sm font-medium text-gray-700"
+        >
+          Cancel Reason
+        </label>
+
+        <Textarea
+          id="cancel-reason"
+          rows="3"
+          placeholder="Please describe the reason behind cancelling this claim"
+        />
+      </div>
+
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Go Back</Button
+        >
+        <Button
+          size="lg"
+          variant="primaryDistructive"
+          >Cancel Claim</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Quick Endorse
+      </div>
+      <div class="flex flex-col items-center gap-2.5 px-6 pt-6 text-center">
+        <div class="flex">
+          <div class="pr-1 text-2xl font-bold text-gray-900">$5,000.00</div>
+          <div class="text-2xl text-gray-500">USD</div>
+        </div>
+        <div class="text-sm text-gray-600">By endorsing, you are confirming your approval for the selected item. <br /> This action cannot be undone.</div>
+      </div>
+
+      <div class="grid gap-6 p-6">
+        <BankAccountPreview
+          variant="card"
+          size="claimDetails"
+        />
+      </div>
+
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Cancel</Button
+        >
+        <Button
+          size="lg"
+          variant="primary"
+          icon="check"
+          iconDirection="left"
+          >Quick Endorse</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Decline Endorse
+      </div>
+      <div class="flex flex-col items-center gap-2.5 px-6 pt-6 text-center">
+        <div class="flex">
+          <div class="pr-1 text-2xl font-bold text-gray-900">$5,000.00</div>
+          <div class="text-2xl text-gray-500">USD</div>
+        </div>
+        <div class="text-sm text-gray-600">By declining, you are rejecting approval for the selected item. <br /> This action cannot be undone.</div>
+      </div>
+
+      <div class="grid gap-6 p-6">
+        <BankAccountPreview
+          variant="card"
+          size="claimDetails"
+        />
+      </div>
+
+      <div class="px-6 pb-6">
+        <label
+          for="decline-reason"
+          class="mb-1 inline-block text-sm font-medium text-gray-700"
+        >
+          Decline Reason
+        </label>
+
+        <Textarea
+          id="decline-reason"
+          rows="3"
+          placeholder="Please describe the reason behind declining this claim"
+        />
+      </div>
+
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Go Back</Button
+        >
+        <Button
+          size="lg"
+          variant="primaryDistructive"
+          icon="x"
+          iconDirection="left"
+          >Decline</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+  </div>
+</Layout>

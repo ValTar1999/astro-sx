@@ -1,0 +1,46 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import Badge from '../../../components/Badge.astro'
+import Icon from '../../../components/Icon.astro'
+
+const cards = [
+  {},
+  { rounded: true },
+  { rounded: true, size: 'sm' },
+  { rounded: true, size: 'sm', icon: 'x', iconDirection: 'left' },
+  { rounded: true, size: 'sm', icon: 'x', iconDirection: 'right' },
+  { rounded: true, size: 'sm', icon: 'x', iconDirection: 'left', iconClickable: true },
+
+  { color: 'red' },
+  { color: 'yellow' },
+  { color: 'green' },
+  { color: 'blue' },
+  { color: 'indigo' },
+  { color: 'purple' },
+  { color: 'pink' },
+] as const
+---
+
+<Wrapper headline="Badge">
+  <Table>
+    <tr class="flex flex-wrap gap-4">
+      <td class="td grid place-items-center">
+        <Badge icon="x">
+          <Icon
+            icon="mail"
+            class="-ml-1 mr-1"
+          />
+          Blalala
+        </Badge>
+      </td>
+      {
+        cards.map((cardProps) => (
+          <td class="td grid place-items-center">
+            <Badge {...cardProps}>Badge</Badge>
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

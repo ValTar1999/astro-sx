@@ -1,0 +1,19 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import EditFild from '../../../components/UNVERIFIED/EditFild.astro'
+import Button from '../../../components/Button.astro'
+---
+
+<Wrapper headline="EditFild">
+  <Table>
+    <tr>
+      <td class="td">
+        <EditFild>
+          <Button variant="linkPrimary">Save</Button>
+          <Button variant="linkSecondary">Cancel</Button>
+        </EditFild>
+      </td>
+    </tr>
+  </Table>
+</Wrapper>

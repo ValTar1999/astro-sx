@@ -1,0 +1,353 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+import Box from '../components/layout/Box.astro'
+import Modal from '../components/modals/Modal.astro'
+import ModalPayNow from '../components/modals/ModalPayNow.astro'
+import ModalPaySchedule from '../components/modals/ModalPaySchedule.astro'
+import ModalCardFunded from '../components/modals/ModalCardFunded.astro'
+
+import Button from '../components/Button.astro'
+import Badge from '../components/Badge.astro'
+import Icon from '../components/Icon.astro'
+import Input from '../components/Input.astro'
+import Tooltip from '../components/Tooltip.astro'
+import TitleValueBoxex from '../components/TitleValueBoxex.astro'
+import PaymentStepProgress from '../components/PaymentStepProgress.astro'
+
+import CollapseRadio from '../components/modules/CollapseRadio.astro'
+import CollapseInBox from '../components/modules/CollapseInBox.astro'
+import DropdownPaymentType from '../components/modules/DropdownPaymentType.astro'
+import TablePayableSummary from '../components/modules/TablePayableSummary.astro'
+import DropdownBankAccount from '../components/modules/DropdownBankAccount.astro'
+
+import StaticActivityLog from '../components/static/StaticActivityLog.astro'
+
+import { link as linkStyle } from '../config/commonStyles'
+
+const titleValueItems = [
+  {
+    title: 'Due Date',
+    description: 'Aug 13, 2022',
+  },
+  {
+    title: 'Vendor',
+    description: 'Flatley-Kovacek',
+  },
+  {
+    title: 'INVOICE NUMBER',
+    description: 'LC7-C',
+  },
+]
+---
+
+<Layout
+  title="Home"
+  figmaLink="https://www.figma.com/file/oUEpKnTkI0RP1q3KDxiH3E/SH---VC-Changes-%5BTCDM-3981%5D?type=design&node-id=30623-55068&mode=design&t=zFQAYVRqPGXEA5pX-4"
+>
+  <Box class="mx-auto max-w-5xl">
+    <div
+      slot="header"
+      class="flex items-center"
+    >
+      <Button
+        icon="arrow-left"
+        class="mr-4"
+        variant="linkSecondary"
+      />
+
+      <div class="text-lg font-medium text-gray-900">Initiate a Payment</div>
+    </div>
+
+    <div class="divide-y divide-gray-200 p-6">
+      <!-- row -->
+      <div class="flex flex-wrap items-center gap-6 pb-6">
+        <div class="flex flex-wrap gap-x-6 gap-y-2">
+          <div class="m-0 whitespace-nowrap text-2xl text-gray-900">
+            $7,320,100.00
+            <span class="text-gray-500">USD</span>
+          </div>
+
+          <div class="flex items-center">
+            <Badge
+              icon="flag"
+              iconDirection="left"
+              class="mr-4"
+            >
+              Unprocessed
+            </Badge>
+            <Button
+              icon="refresh"
+              variant="gray"
+              size="sm"
+              iconDirection="left"
+              title="Refresh status"
+            >
+              Refresh
+            </Button>
+          </div>
+        </div>
+
+        <div class="ml-auto grid grid-flow-col items-center gap-3">
+          <DropdownPaymentType class="w-full" />
+          <Button size="lg">Pay: $20,100.00</Button>
+        </div>
+      </div>
+      <!-- END row -->
+      <!-- row -->
+      <div class="py-6 pb-6">
+        <TitleValueBoxex items={titleValueItems} />
+      </div>
+      <!-- END row -->
+      <!-- row -->
+      <div>
+        <div class="mt-6 flex flex-col gap-6">
+          <!-- ROW 1 -->
+          <div class="flex">
+            <div class="w-full min-w-0">
+              <div>
+                <div class="mb-1 flex items-center text-sm font-medium text-gray-700">
+                  Origination Account
+                  <Tooltip
+                    class="ml-1"
+                    title="Some title"
+                    description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate."
+                  />
+                </div>
+                <div>
+                  <DropdownBankAccount />
+                </div>
+              </div>
+            </div>
+
+            <div class="mx-6 mt-6 flex h-10 w-10 flex-shrink-0 rounded-full bg-gray-50 ring-2 ring-inset ring-gray-200">
+              <Icon
+                icon="arrow-right"
+                class="m-auto text-gray-500"
+              />
+            </div>
+
+            <div class="w-full min-w-0">
+              <div>
+                <div class="mb-1 text-sm font-medium text-gray-700">Method of Payment</div>
+                <div>
+                  <DropdownBankAccount
+                    variant="mop"
+                    select="disburse"
+                  />
+                </div>
+              </div>
+
+              <div class="mt-4 text-sm">
+                <a
+                  href="#"
+                  class:list={['font-semibold', linkStyle()]}
+                  >Switch to SMART Card to get cashback of up to 1%.</a
+                >
+              </div>
+
+              <div class="mt-4 text-sm text-gray-500">
+                By choosing this option you can get cashback of up to <strong class="font-medium text-green-500">1%</strong> ($201.00 USD).
+              </div>
+
+              <div class="mt-8">
+                <div class="flex items-center">
+                  <div class="text-sm font-medium text-gray-900">Select a card to pay with</div>
+                  <Button
+                    size="xs"
+                    variant="linkSecondary"
+                    icon="arrow-right"
+                    class="ml-auto"
+                  >
+                    Manage cards
+                  </Button>
+                </div>
+
+                <div class="mt-2.5 text-sm text-gray-500">Simply load your card with the amount of the invoice, and send the card to your customer for a hassle-free checkout experience.</div>
+
+                <div class="mt-4">
+                  <DropdownBankAccount />
+
+                  <div class="mt-1 text-sm text-gray-500">
+                    Available balance: <b class="font-medium text-gray-700">$23,050.00 USD</b>
+                  </div>
+
+                  <div class="mt-1 text-sm text-gray-500">
+                    Available balance: <b class="font-medium text-yellow-500">$1,340.00 USD</b>
+                  </div>
+                </div>
+
+                <div class="mt-4 rounded-lg bg-gray-50 p-3 text-sm text-gray-500">
+                  Card balance too low. We will match the payment of <strong class="font-medium text-gray-700">$18,760.00 USD</strong> and fund your card.
+                </div>
+
+                <div class="mt-8">
+                  <div class="mb-1 text-sm font-medium text-gray-700">Sending method</div>
+                  <div class="grid gap-2.5">
+                    <CollapseRadio
+                      headline="Do nothing, card is on file with my vendor"
+                      name="sendingMethod"
+                      id="sendingMethod_n"
+                    />
+                    <CollapseRadio
+                      headline="Send securely via Delivery Website"
+                      name="sendingMethod"
+                      id="sendingMethod_dw"
+                    >
+                      <div class="mb-4">Provide your payee's email address or/and phone number where the card token will be sent to.</div>
+
+                      <div>
+                        <div class="mb-1 text-sm font-medium text-gray-700">Contact Addresses</div>
+                        <Input placeholder="Email address or phone number" />
+                      </div>
+                    </CollapseRadio>
+                    <CollapseRadio
+                      headline="Display the card details"
+                      name="sendingMethod"
+                      id="sendingMethod_dcd"
+                    >
+                      <Tooltip
+                        slot="header"
+                        class="ml-1"
+                        title="Some title"
+                        description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate."
+                      />
+                      <div>Please note that card details will be shown on the final payment confirmation page after finalizing this invoice for you to send manually.</div>
+                    </CollapseRadio>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--  -->
+
+          <CollapseInBox headline="Payable Summary">
+            <TablePayableSummary />
+          </CollapseInBox>
+          <CollapseInBox headline="Activity log">
+            <StaticActivityLog />
+          </CollapseInBox>
+        </div>
+      </div>
+      <!-- END row -->
+    </div>
+
+    <div
+      slot="footer"
+      class="ml-auto grid grid-flow-col items-center gap-3"
+    >
+      <DropdownPaymentType class="w-full" />
+      <Button size="lg">Pay: $20,100.00</Button>
+    </div>
+  </Box>
+
+  <!-- Only for preview / Modals -->
+  <div class="flex flex-wrap items-start gap-6">
+    <!--  -->
+    <ModalPaySchedule />
+    <!--  -->
+
+    <!--  -->
+    <ModalCardFunded title="Virtual card funded!" />
+    <!--  -->
+
+    <!--  -->
+    <ModalPayNow />
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Payment Submitted!"
+      description="Your payment is in progress. Check back later for status updates. If there are additional actions for you to take, you'll be notified."
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+
+      <PaymentStepProgress title="Payment Initiation" />
+      <Button
+        size="xl"
+        class="w-full"
+        >Pay: $20,100.00</Button
+      >
+    </Modal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Payment Request Submitted!"
+      description="Your payment request is in progress. Check back later for status updates. If there are additional actions for you to take, you'll be notified."
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+
+      <PaymentStepProgress title="Request Initiation" />
+      <Button
+        size="xl"
+        class="w-full"
+        >Pay: $20,100.00</Button
+      >
+    </Modal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Payment Scheduled!"
+      description="Your payment has been scheduled for 01/23/22. If there are additional actions for you to take, you'll be notified."
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+
+      <PaymentStepProgress title="Payment Initiation" />
+      <Button
+        size="xl"
+        class="w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-150"
+      title="Are you sure you want to remove this card?"
+      description="By removing this card, it will be removed from the list, though your card data will remain intact. However, sensitive information will be deleted, and consequently, you won't have access to bills or transaction history associated with the card."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Yes, remove the card</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>

@@ -1,0 +1,67 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'w-full',
+    classes,
+  ],
+}
+
+const data = [
+  {
+    title: 'Transaction Code',
+    value: '12874972394853',
+  },
+  {
+    title: 'Response Code',
+    value: '3827482718421',
+  },
+  {
+    title: 'Response Description',
+    value: 'Lorem ipsum dolor sit amet consectetur.',
+  },
+  {
+    title: 'Merchant Category Code',
+    value: '4821478214',
+  },
+  {
+    title: 'Transaction Type',
+    value: 'Credit',
+  },
+  {
+    title: 'Merchant Location',
+    value: '3476 Orphan Road<br>Hayward<br>Wisconsin<br>54843<br>United States',
+  },
+  {
+    title: 'Fee',
+    value: '$10.00<span class="ml-1 text-gray-500 uppercase">USD</span>',
+  },
+]
+---
+
+<table
+  class:list={classConstructor.root}
+  {...props}
+>
+  <tbody class="divide-y divide-gray-200 text-sm">
+    {
+      data.map((item) => (
+        <tr class="align-top">
+          <td
+            class="whitespace-nowrap py-3 pr-8 font-medium text-gray-500"
+            set:html={item.title}
+          />
+          <td
+            class="w-full py-3"
+            set:html={item.value}
+          />
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

@@ -1,0 +1,97 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { focusItem } from '../../config/commonStyles'
+
+import Dropdown from '../Dropdown.astro'
+import Button from '../Button.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  vertical?: true
+  data?: [][]
+}
+
+const defaultData = [
+  [
+    {
+      title: 'Transfer Funds',
+    },
+    {
+      title: 'Export Monthly Statements',
+    },
+    {
+      title: 'Lock',
+    },
+    {
+      title: 'Close',
+    },
+  ],
+  [
+    {
+      title: 'Removed',
+      classes: 'text-red-600',
+    },
+  ],
+]
+
+const { data = defaultData, vertical, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  item: [
+    'relative inline-flex items-center w-full px-4 py-3 text-sm font-normal whitespace-nowrap text-gray-900 focus:z-10 hover:bg-gray-50',
+    focusItem(),
+  ],
+}
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <!--  -->
+  {
+    Astro.slots.has('button') ? (
+      <slot
+        name="button"
+        slot="trigger"
+      />
+    ) : (
+      <Button
+        slot="trigger"
+        icon={vertical ? 'dots-vertical' : 'dots-horizontal'}
+        variant="secondary"
+      />
+    )
+  }
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class:list={['w-min rounded bg-white py-1 shadow-dropdown', Array.isArray(data[0]) && 'divide-y divide-gray-200']}
+  >
+    {
+      data.map((group) => {
+        return Array.isArray(group) ? (
+          <div>
+            {group.map((item) => (
+              <button class:list={[...classConstructor.item, item.classes]}>
+                <span>{item.title}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <button class:list={[...classConstructor.item, group.classes || '']}>
+            <span>{group}</span>
+          </button>
+        )
+      })
+    }
+  </div>
+  <!--  -->
+</Dropdown>

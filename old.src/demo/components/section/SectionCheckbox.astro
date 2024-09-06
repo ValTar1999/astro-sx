@@ -1,0 +1,28 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import Checkbox from '../../../components/Checkbox.astro'
+
+const cards = [
+  {},
+  { disabled: true },
+  { error: true },
+  { type: 'radio' },
+  { type: 'radio', disabled: true },
+  { type: 'radio', error: true },
+] as const
+---
+
+<Wrapper headline="Checkbox">
+  <Table>
+    <tr>
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <Checkbox {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

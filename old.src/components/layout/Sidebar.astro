@@ -1,0 +1,130 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Button from '../Button.astro'
+import Logo from './Logo.astro'
+import SidebarFooter from './SidebarFooter.astro'
+import SidebarItem from './SidebarItem.astro'
+import { sidebarMenu } from '../../config/common'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const sidebarDefaultState: 'short' | 'long' = 'short'
+
+const sidebarToggle = {
+  jsSidebar: {
+    short: 'is-sidebar-hidden',
+    long: 'w-90',
+  },
+  jsToggleSidebarIcon: {
+    short: 'rotate-180',
+    long: '',
+  },
+  jsToggleSidebarNav: {
+    short: 'justify-items-center',
+    long: '',
+  },
+  jsMenuCollapseItemsChildrens: {
+    short: '',
+    long: 'ml-6',
+  },
+}
+---
+
+<div
+  class:list={['js-sidebar hidden md:flex md:flex-shrink-0', sidebarToggle.jsSidebar[sidebarDefaultState], classes]}
+  {...props}
+>
+  <div class="flex flex-col transition-width">
+    <div class="flex min-h-0 flex-1 flex-col border-r border-gray-200 bg-white">
+      <div class="no-scrollbar flex flex-1 flex-col overflow-y-auto overflow-x-hidden pb-4 pt-5">
+        <div class="flex items-center px-6">
+          <Logo class="is-short-hidden mr-2 w-35 transition-all" />
+          <Button
+            variant="linkSecondary"
+            size="lg"
+            class="js-toggleSidebar ml-auto"
+            icon="logout"
+            iconClass={['js-toggleSidebarIcon', sidebarToggle.jsToggleSidebarIcon[sidebarDefaultState]]}
+          />
+        </div>
+
+        <nav class:list={['js-toggleSidebarNav mt-5 grid grid-cols-1 justify-items-center gap-1 bg-white px-6', sidebarToggle.jsToggleSidebarNav[sidebarDefaultState]]}>
+          {
+            sidebarMenu.map((itemGroup, index) => [
+              index > 0 && <hr class="border-bottom my-2 w-full border-gray-200" />,
+              itemGroup.map((item) => (
+                <SidebarItem
+                  {...item}
+                  childrensClasses={sidebarToggle.jsMenuCollapseItemsChildrens[sidebarDefaultState]}
+                />
+              )),
+            ])
+          }
+        </nav>
+
+        <div class="border-color-200 mx-6 mt-7 border-t pt-2">
+          <!-- <div class="flex items-center">
+            <Icon icon="phone" class="text-gray-400 mr-1.5" />
+            <div class="text-sm leading-5 font-medium text-gray-500 whitespace-nowrap transition-all">
+              Support: <span class="text-gray-800">800-890-3128</span>
+            </div>
+          </div> -->
+
+          <Button
+            icon="question-mark-circle"
+            iconDirection="left"
+            variant="linkSecondary"
+            size="md"
+            class="is-short-hidden"
+            title="Help from Transcard"
+          >
+            Help from Transcard
+          </Button>
+          <Button
+            icon="question-mark-circle"
+            variant="linkSecondary"
+            size="md"
+            class="is-long-hidden mx-auto"
+            title="Help from Transcard"
+          />
+        </div>
+
+        <div class="mt-5 space-y-1 bg-white px-6">
+          <!-- sidebar information -->
+        </div>
+
+        <SidebarFooter class="mt-auto" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggleSidebar = document.querySelector('.js-toggleSidebar')
+
+    toggleSidebar.addEventListener('click', function () {
+      document.querySelector('.js-sidebar').classList.toggle('is-sidebar-hidden')
+      document.querySelector('.js-sidebar').classList.toggle('w-90')
+      document.querySelector('.js-toggleSidebarIcon').classList.toggle('rotate-180')
+      document.querySelector('.js-toggleSidebarNav').classList.toggle('justify-items-center')
+      document.querySelector('.js-MenuCollapseItemsChildrens').classList.toggle('ml-6')
+    })
+  })
+</script>
+
+<style is:global>
+  .is-sidebar-hidden .is-short-hidden {
+    display: none;
+  }
+
+  .is-long-hidden {
+    display: none;
+  }
+
+  .is-sidebar-hidden .is-long-hidden {
+    display: block;
+  }
+</style>

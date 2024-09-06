@@ -1,0 +1,18 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'a'>
+
+const { ...props } = Astro.props
+---
+
+<a
+  href={Astro.site}
+  class:list={['flex flex-shrink-0 items-center', props.class]}
+>
+  <img
+    src={`${Astro.site.href}assets/images/smart-hub-logo-new.svg`}
+    class="w-full min-w-8"
+    alt="SMART Hub"
+  />
+</a>

@@ -1,0 +1,100 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
+
+import WrapSelected from '../WrapSelected.astro'
+import Dropdown from '../Dropdown.astro'
+import Icon from '../Icon.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  button: [
+    'w-full',
+    enumClasses.common,
+    enumClasses.colors.secondary,
+    enumSizes.buttonSize.default.lg,
+    enumSizes.rounded.lg,
+  ],
+  input: [
+    'px-4 py-3 mb-1px w-full rounded-t text-sm text-gray-500 focus:z-10 border-transparent',
+  ],
+}
+
+const defaultData = [
+  {
+    title: 'Jan 2024',
+    checked: true,
+  },
+  {
+    title: 'Dec 2023',
+  },
+  {
+    title: 'Nov 2023',
+  },
+  {
+    title: 'Oct 2023',
+  },
+  {
+    title: 'Sept 2023',
+  },
+  {
+    title: 'Aug 2023',
+  },
+]
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-start"
+  data-dropdown-same-width
+>
+  <!--  -->
+  <button
+    slot="trigger"
+    class:list={[classConstructor.button]}
+  >
+    <div class="flex flex-grow overflow-hidden text-left text-base">Jan 2024</div>
+    <Icon
+      icon="selector"
+      class="-mr-1 ml-2 text-gray-500"
+    />
+  </button>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-full divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+  >
+    <div class="w-full">
+      <input
+        type="text"
+        placeholder="Search ..."
+        class:list={[classConstructor.input]}
+      />
+    </div>
+    {
+      defaultData.map((item) => {
+        const { checked, title } = item
+
+        return (
+          <WrapSelected
+            class="first:rounded-t last:rounded-b"
+            checked={checked}
+          >
+            <div class="text-sm">{title}</div>
+          </WrapSelected>
+        )
+      })
+    }
+  </div>
+  <!--  -->
+</Dropdown>

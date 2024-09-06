@@ -1,0 +1,168 @@
+---
+/* eslint-disable */
+import Icon from '../Icon.astro'
+import Button from '../Button.astro'
+import type { HTMLAttributes } from 'astro/types'
+import { type TSeparators, classes as enumClasses } from '../../enums/DropDown'
+import { exampleData } from '../../enums/dropdown2'
+import Badge from '../Badge.astro'
+
+type Link = {
+  icon?: string
+  name?: string
+  description?: string
+  text: string
+  link: string
+  Separators?: TSeparators
+  mention?: string
+  badge?: string
+}
+
+type Props = HTMLAttributes<'div'> & {
+  links: Link[]
+  Separators?: TSeparators
+}
+
+const { links, Separators = 'off', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    props.class,
+    'flex flex-col',
+    enumClasses[Separators],
+  ],
+}
+---
+
+<div class="relative inline-block">
+  <div class="">
+    <Button
+      icon="chevron-down"
+      variant="secondary"
+      id="toggleButton"
+    >
+      <Icon
+        icon="check-circle"
+        class="mr-2"
+      />
+      Options
+    </Button>
+  </div>
+  <div
+    class="absolute z-50 mt-1 hidden w-80 rounded-md border border-gray-900 border-opacity-10 bg-white shadow-md"
+    id="hiddenElement"
+  >
+    {
+      exampleData.title && (
+        <div
+          date-type={exampleData.title.type}
+          class="px-4 py-3"
+        >
+          <div class={`text-lg text-gray-900 ${exampleData.title.type === 'double' ? 'text-sm font-normal' : 'font-medium'}`}>{exampleData.title.text}</div>
+          {exampleData.title.type === 'double' && <div class="text-sm font-medium text-gray-900">{exampleData.title.subtext}</div>}
+        </div>
+      )
+    }
+    {
+      exampleData.list.map((item, index) => (
+        <div
+          class:list={classConstructor.root}
+          {...props}
+        >
+          {Array.isArray(item) ? (
+            item.map((groupItem, groupIndex) => (
+              <a
+                class="flex flex-col px-4 py-3 hover:bg-gray-100"
+                href={groupItem.type}
+              >
+                <div class="w-full">
+                  <div class="relative flex w-full items-center">
+                    <div class="flex w-full items-center gap-2">
+                      {groupItem.icon && (
+                        <Icon
+                          icon={groupItem.icon.name}
+                          variant={groupItem.icon.variant}
+                          class="text-gray-500"
+                        />
+                      )}
+                      <div class="text-sm font-normal text-gray-900">{groupItem.title}</div>
+                      {groupItem.mention && <div class="text-sm font-normal text-gray-500">{groupItem.mention}</div>}
+                      {groupItem.badge && <Badge color={groupItem.badge.color}>{groupItem.badge.title}</Badge>}
+                      {groupItem.buttonLink && <Button variant={groupItem.buttonLink.variant}>{groupItem.buttonLink.title}</Button>}
+                    </div>
+                    {groupItem.check && (
+                      <Icon
+                        icon="check"
+                        class="text-green-500"
+                      />
+                    )}
+                  </div>
+                  {groupItem.badgeDate && (
+                    <Badge
+                      icon={groupItem.badgeDate.icon.name}
+                      iconDirection="right"
+                      color={groupItem.badgeDate.color}
+                    >
+                      {groupItem.badgeDate.title}
+                    </Badge>
+                  )}
+                  {groupItem.description && <div class="mt-1 text-sm font-normal text-gray-500">{groupItem.description}</div>}
+                </div>
+              </a>
+            ))
+          ) : (
+            <a
+              class="flex flex-col px-4 py-3 hover:bg-gray-100"
+              href={item.type}
+            >
+              <div class="flex items-start gap-2">
+                {item.icon && (
+                  <Icon
+                    icon={item.icon.name}
+                    variant={item.icon.variant}
+                    class="mt-0.5 text-gray-500"
+                  />
+                )}
+                <div class="w-full">
+                  <div class="relative flex w-full items-center">
+                    <div class="flex w-full items-center gap-2">
+                      <div class="text-sm font-normal text-gray-900">{item.title}</div>
+                      {item.mention && <div class="text-sm font-normal text-gray-500">{item.mention}</div>}
+                      {item.badge && <Badge color={item.badge.color}>{item.badge.title}</Badge>}
+                      {item.buttonLink && <Button variant={item.buttonLink.variant}>{item.buttonLink.title}</Button>}
+                    </div>
+                    {item.check && (
+                      <Icon
+                        icon="check"
+                        class="absolute right-0 text-green-500"
+                      />
+                    )}
+                  </div>
+                  {item.badgeDate && (
+                    <Badge
+                      icon={item.badgeDate.icon.name}
+                      iconDirection="right"
+                      color={item.badgeDate.color}
+                    >
+                      {item.badgeDate.title}
+                    </Badge>
+                  )}
+                  {item.description && <div class="mt-1 text-sm font-normal text-gray-500">{item.description}</div>}
+                </div>
+              </div>
+            </a>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const button = document.getElementById('toggleButton')
+  const hiddenElement = document.getElementById('hiddenElement')
+
+  button.addEventListener('click', () => {
+    hiddenElement.classList.toggle('hidden')
+  })
+</script>

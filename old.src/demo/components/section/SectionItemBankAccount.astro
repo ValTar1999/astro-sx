@@ -1,0 +1,26 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import ItemBankAccount from '../../../components/ItemBankAccount.astro'
+
+const cards = [
+  {},
+  { card: 'visa' },
+  { card: 'mastercard' },
+  { balance: 'balance' },
+] as const
+---
+
+<Wrapper headline="ItemBankAccount">
+  <Table>
+    <tr>
+      {
+        cards.map((cardProps) => (
+          <td class="td">
+            <ItemBankAccount {...cardProps} />
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

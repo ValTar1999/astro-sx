@@ -1,0 +1,43 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import InfoBox from '../../../components/UNVERIFIED/InfoBox.astro'
+import Button from '../../../components/Button.astro'
+
+const cards = [
+  { button1: 'primaryDistructive', button2: 'linkError' },
+  { color: 'yellow', closeIcon: 'linkYellow', button1: 'yellow', button2: 'linkYellow' },
+  { color: 'blue', closeIcon: 'linkPrimary', button1: 'primary', button2: 'linkPrimary' },
+  { color: 'green', closeIcon: 'linkGreen', button1: 'green', button2: 'linkGreen' },
+] as const
+---
+
+<Wrapper headline="InfoBox">
+  <Table>
+    <tr class="grid gap-4">
+      {
+        cards.map((cardProps) => (
+          <td class="td flex">
+            <InfoBox
+              color={cardProps.color}
+              closeIcon={cardProps.closeIcon}
+            >
+              <Button
+                variant={cardProps.button1}
+                size="xs"
+              >
+                Action
+              </Button>
+              <Button
+                variant={cardProps.button2}
+                size="xs"
+              >
+                Action
+              </Button>
+            </InfoBox>
+          </td>
+        ))
+      }
+    </tr>
+  </Table>
+</Wrapper>

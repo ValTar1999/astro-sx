@@ -1,0 +1,96 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { type TSizes, classes as enumClasses } from '../enums/Avatar'
+
+type Props = HTMLAttributes<'div'> & {
+  firstName?: string
+  lastName?: string
+  fullName?: string
+  size?: TSizes
+  notification?: boolean
+  imageSrc?: string
+}
+
+const { fullName, firstName, lastName, size = 'xs', notification, imageSrc, class: classes, ...props } = Astro.props
+
+// const getRandomColorClass = () => {
+//   const colors = [
+//     'bg-red-500',
+//     'bg-rose-500',
+//     'bg-blue-500',
+//     'bg-green-500',
+//     'bg-yellow-500',
+//     'bg-purple-500',
+//     'bg-pink-500',
+//     'bg-indigo-500',
+//     'bg-gray-500',
+//     'bg-orange-500',
+//   ]
+//   const randomIndex = Math.floor(Math.random() * colors.length)
+//   return colors[randomIndex]
+// }
+// const randomColorClass = getRandomColorClass()
+
+const classConstructor = {
+  root: [
+    classes,
+    'relative',
+    enumClasses[size].image,
+  ],
+  wrap: [
+    'w-full h-full rounded-full overflow-hidden bg-gray-100 ring-2 ring-white',
+  ],
+  image: [
+    'object-cover',
+  ],
+  notifications: [
+    'absolute right-0 rounded-full ring-2 ring-white bg-green-400',
+    enumClasses[size].notifications,
+  ],
+  text: [
+    'flex items-center justify-center rounded-full w-full h-full uppercase text-white bg-slate-500',
+    enumClasses[size].text,
+    //randomColorClass,
+  ],
+}
+
+const letters = () => {
+  const { fullName, firstName, lastName } = Astro.props
+  if (fullName) {
+    const lettersArr = fullName.split(' ')
+    return (lettersArr[0][0] + lettersArr[1][0]).toUpperCase()
+  }
+  return (((firstName && firstName[0]) || '') + ((lastName && lastName[0]) || '')).toUpperCase()
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {notification && <div class:list={classConstructor.notifications} />}
+
+  <div class:list={classConstructor.wrap}>
+    {
+      imageSrc && (
+        <img
+          class:list={classConstructor.image}
+          src={imageSrc}
+          alt="User Avatar"
+        />
+      )
+    }
+
+    {
+      !imageSrc && !fullName && !firstName && !lastName && (
+        <img
+          class:list={classConstructor.image}
+          src={`${Astro.site.href}/assets/images/avatar-placeholder.svg`}
+          alt="User Avatar Placeholder"
+        />
+      )
+    }
+
+    {(fullName || firstName || (lastName && !imageSrc)) && <div class:list={classConstructor.text}>{letters()}</div>}
+  </div>
+</div>

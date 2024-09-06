@@ -1,0 +1,80 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Button from '../Button.astro'
+import StepDot from '@components/UNVERIFIED/StepDot.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  noCross?: boolean
+  numberStep?: number
+  currentStep?: number
+  errorStep?: number
+}
+
+const { noCross, numberStep, currentStep, errorStep, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'rounded-md bg-white shadow-modal-style',
+    noCross && 'pt-10',
+    (numberStep || currentStep || errorStep) && 'block',
+    classes,
+  ],
+}
+
+const isSlotFooterNotEmpty = (await Astro.slots.render('footer'))?.trim().length > 0
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="flex w-full items-center justify-end">
+    {
+      (numberStep || currentStep || errorStep) && (
+        <div class="w-full pl-6">
+          <StepDot
+            numberStep={numberStep}
+            currentStep={currentStep}
+            errorStep={errorStep}
+          />
+        </div>
+      )
+    }
+
+    {
+      !noCross && (
+        <div class:list={['flex w-full items-center text-lg font-medium', Astro.slots.has('header') && ' border-b border-gray-200', Astro.slots.has('header-col') && 'items-start']}>
+          {Astro.slots.has('header') && (
+            <div class="flex items-center px-6 py-5">
+              <slot name="header" />
+            </div>
+          )}
+          {Astro.slots.has('header-col') && (
+            <div class="flex flex-col p-6">
+              <slot name="header-col" />
+            </div>
+          )}
+          <Button
+            variant="outline"
+            icon="x"
+            size="xl"
+            variant="linkSecondary"
+            class:list={['ml-auto', Astro.slots.has('header-col') ? 'my-4 mr-4' : 'my-3 mr-4']}
+          />
+        </div>
+      )
+    }
+  </div>
+
+  <div>
+    <slot />
+  </div>
+
+  {
+    isSlotFooterNotEmpty && (
+      <div class="border-t border-gray-200 px-6 py-5">
+        <slot name="footer" />
+      </div>
+    )
+  }
+</div>

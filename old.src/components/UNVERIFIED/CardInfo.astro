@@ -1,0 +1,93 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Badge from '../Badge.astro'
+import Icon from '../Icon.astro'
+
+type Props = HTMLAttributes<'a'> & {
+  disabled?: boolean
+  checked?: boolean
+  error?: boolean
+  href?: string
+  badgeIcon?: string
+  badgeColor?: string
+  badgeIconDirection?: string
+  badgeText?: string
+  icon?: string
+  iconColor?: string
+  title?: string
+  description?: string
+  balance?: string
+  replenishment?: string
+}
+
+const { href = 'link', disabled, checked, error, badgeIcon = 'information-circle', badgeColor = 'gray', badgeIconDirection = 'right', badgeText = 'Reloadable', icon = 'check-circle', iconColor = 'text-blue-600', title = 'Title', description = 'Description', balance = '$0.00', replenishment = '+ $1,250.50', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    props.class,
+    'inline-flex flex-col gap-2 justify-between p-4 rounded-lg shadow-sm w-64 transition relative',
+    disabled ? 'contrast-[0.9] opacity-60 bg-gray-100 pointer-events-none select-none' : 'contrast-100 pointer-events-auto bg-white hover:bg-gray-50 focus:bg-white',
+    checked ? 'border-2 border-smart-main' : 'border border-gray-300',
+    error ? 'border border-red-500' : 'border border-gray-300',
+  ],
+}
+---
+
+<a
+  {href}
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <img
+        class="h-6"
+        src={`${Astro.site.href}assets/images/mastercard.svg`}
+        alt=""
+      />
+      {
+        badgeText && (
+          <Badge
+            icon={badgeIcon}
+            color={badgeColor}
+            iconDirection={badgeIconDirection}
+            rounded
+          >
+            {badgeText}
+          </Badge>
+        )
+      }
+    </div>
+    {
+      icon && (
+        <Icon
+          icon={icon}
+          class={iconColor}
+        />
+      )
+    }
+  </div>
+  <div class="flex items-start justify-between">
+    <div class="flex flex-col items-start gap-0.5">
+      <div class="flex items-center gap-3">
+        <div class="text-sm font-medium text-gray-900">{title}</div>
+        <Badge
+          color="gray"
+          rounded
+        >
+          Details
+        </Badge>
+      </div>
+      <div class="text-sm font-normal text-gray-500">{description}</div>
+    </div>
+    {
+      balance && (
+        <div class="flex flex-col items-end">
+          <div class="text-xs font-normal text-gray-500">Balance</div>
+          <div class="text-sm font-medium text-gray-900">{balance}</div>
+          {replenishment && <div class="text-sm font-medium text-blue-600">{replenishment}</div>}
+        </div>
+      )
+    }
+  </div>
+</a>

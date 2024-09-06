@@ -1,0 +1,172 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+// import demo components
+import SectionBalancesBlock from '../demo/components/section/SectionBalancesBlock.astro'
+import SectionBankAccountPreview from '../demo/components/section/SectionBankAccountPreview.astro'
+import SectionBankCard from '../demo/components/section/SectionBankCard.astro'
+import SectionBoxTabs from '../demo/components/section/SectionBoxTabs.astro'
+import SectionButton from '../demo/components/section/SectionButton.astro'
+import SectionCheckbox from '../demo/components/section/SectionCheckbox.astro'
+import SectionInfo from '../demo/components/section/SectionInfo.astro'
+import SectionInput from '../demo/components/section/SectionInput.astro'
+import SectionItemBankAccount from '../demo/components/section/SectionItemBankAccount.astro'
+import SectionAvatar from '../demo/components/section/SectionAvatar.astro'
+import SectionBadge from '../demo/components/section/SectionBadge.astro'
+import SectionPagination from '../demo/components/section/SectionPagination.astro'
+import SectionPaymentStepProgress from '../demo/components/section/SectionPaymentStepProgress.astro'
+import SectionTitleValueBoxex from '../demo/components/section/SectionTitleValueBoxex.astro'
+import SectionTooltip from '../demo/components/section/SectionTooltip.astro'
+import SectionUser from '../demo/components/section/SectionUser.astro'
+import SectionCard from '../demo/components/section/SectionCard.astro'
+import SectionWrapModal from '../demo/components/section/SectionWrapModal.astro'
+import SectionWrapSelected from '../demo/components/section/SectionWrapSelected.astro'
+import SectionCardGroup from '../demo/components/section/SectionCardGroup.astro'
+import SectionDot from '../demo/components/section/SectionDot.astro'
+import SectionLoader from '../demo/components/section/SectionLoader.astro'
+import SectionCardInfo from '../demo/components/section/SectionCardInfo.astro'
+import SectionEditFild from '../demo/components/section/SectionEditFild.astro'
+import SectionInfoBox from '../demo/components/section/SectionInfoBox.astro'
+import SectionUploadArea from '../demo/components/section/SectionUploadArea.astro'
+import SectionNewButton from '../demo/components/section/SectionNewButton.astro'
+import SectionProgressBar from '../demo/components/section/SectionProgressBar.astro'
+import StepDot from '@components/UNVERIFIED/StepDot.astro'
+import SelectCard from '@components/UNVERIFIED/SelectCard.astro'
+import DropdownBusinessChange from '@components/modules/DropdownBusinessChange.astro'
+import DropdownCardMore from '@components/modules/DropdownCardMore.astro'
+import DropdownDownloadCSV from '@components/modules/DropdownDownloadCSV.astro'
+import DropdownFilterCards from '@components/modules/DropdownFilterCards.astro'
+import DropdownMonth from '@components/modules/DropdownMonth.astro'
+import DropdownPaymentType from '@components/modules/DropdownPaymentType.astro'
+import DropdownBankAccount from '@components/modules/DropdownBankAccount.astro'
+import DropdownInvoiceCustomer from '@components/modules/DropdownInvoiceCustomer.astro'
+import DropdownCalendar from '@components/modules/DropdownCalendar.astro'
+import DropdownPaymentAccount from '@components/modules/DropdownPaymentAccount.astro'
+import DropdownNetwork from '@components/modules/DropdownNetwork.astro'
+import DropdownMultiSelect from '@components/modules/DropdownMultiSelect.astro'
+import Calendar from '@components/UNVERIFIED/Calendar.astro'
+
+import Breadcrumbs from '../components/Breadcrumbs.astro'
+import Collapse from '../components/Collapse.astro'
+import Icon from '../components/Icon.astro'
+import Main from '../../src/components/UNVERIFIED/Main.astro'
+
+const daysConfig1 = {
+  startDate: '2023-07-27',
+  endDate: '2023-09-06',
+  month: 8,
+  today: '2023-08-04',
+  selected: '2023-08-12',
+  due: '2023-08-13',
+}
+---
+
+<Layout title="Component">
+  <!--  -->
+  <DropdownMultiSelect />
+  <!--  -->
+
+  <!--  -->
+  <DropdownInvoiceCustomer />
+  <!--  -->
+
+  <!--  -->
+  <Calendar {...daysConfig1} />
+  <!--  -->
+
+  <!--  -->
+  <DropdownNetwork />
+  <!--  -->
+
+  <!--  -->
+  <DropdownPaymentAccount />
+  <!--  -->
+
+  <!--  -->
+  <DropdownBusinessChange />
+  <!--  -->
+
+  <!--  -->
+  <DropdownCalendar notification />
+  <!--  -->
+
+  <!--  -->
+  <DropdownCardMore />
+  <!--  -->
+
+  <!--  -->
+  <DropdownDownloadCSV />
+  <!--  -->
+
+  <!--  -->
+  <DropdownFilterCards />
+  <!--  -->
+
+  <!--  -->
+  <DropdownMonth />
+  <!--  -->
+
+  <!--  -->
+  <DropdownPaymentType />
+  <!--  -->
+
+  <!--  -->
+  <DropdownBankAccount />
+  <!--  -->
+
+  <!--  -->
+  <SelectCard selected />
+  <!--  -->
+
+  <!--  -->
+  <StepDot
+    numberStep={10}
+    currentStep={4}
+    errorStep={2}
+  />
+  <!--  -->
+
+  <SectionAvatar />
+  <SectionBadge />
+  <SectionBankAccountPreview />
+  <SectionBankCard />
+  <SectionBalancesBlock />
+  <SectionBoxTabs />
+  <SectionButton />
+  <SectionCard />
+  <SectionCardGroup />
+  <SectionCardInfo />
+  <SectionCheckbox />
+  <SectionDot />
+  <SectionEditFild />
+  <SectionInfo />
+  <SectionInfoBox />
+  <SectionInput />
+  <SectionItemBankAccount />
+  <SectionLoader />
+  <SectionPagination />
+  <SectionPaymentStepProgress />
+  <SectionTitleValueBoxex />
+  <SectionTooltip />
+  <SectionUploadArea />
+  <SectionUser />
+  <SectionWrapModal />
+  <SectionWrapSelected />
+  <SectionProgressBar />
+
+  <!--  -->
+  <SectionNewButton />
+  <!--  -->
+  <!--  -->
+  <Breadcrumbs title="aaa" />
+  <!--  -->
+  <!--  -->
+  <Collapse />
+  <!--  -->
+  <!-- -->
+  <Icon icon="x" />
+  <!--  -->
+  <!--  -->
+  <Main> aaa </Main>
+  <!--  -->
+</Layout>

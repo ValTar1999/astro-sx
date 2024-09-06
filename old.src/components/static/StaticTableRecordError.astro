@@ -1,0 +1,91 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'w-full',
+    classes,
+  ],
+  th: [
+    'px-4 py-2 font-medium',
+  ],
+  td: [
+    'px-4 py-2',
+  ],
+}
+
+const data = [
+  {
+    title: 'LG-SRDD',
+    value: 'Payable cannot be created with an approval status of Canceled.',
+  },
+  {
+    title: 'LG-43T',
+    value: 'Payable contains invalid characters. Only alphanumeric characters (a-z, A-Z, 0-9) and the following special characters underscore (_), period (.), comma (,), and hyphen (-) are allowed.',
+  },
+  {
+    title: 'LG-435',
+    value: 'Tax must be between 0.00 and 99 999 999.99.',
+  },
+  {
+    title: 'LG-23F5',
+    value: 'Payable contains invalid characters. Only alphanumeric characters (a-z, A-Z, 0-9) and the following special characters underscore (_), period (.), comma (,), and hyphen (-) are allowed.',
+  },
+  {
+    title: 'LG-SRDD',
+    value: 'Payable cannot be created with an approval status of Canceled.',
+  },
+  {
+    title: 'LG-43T',
+    value: 'Payable contains invalid characters. Only alphanumeric characters (a-z, A-Z, 0-9) and the following special characters underscore (_), period (.), comma (,), and hyphen (-) are allowed.',
+  },
+  {
+    title: 'LG-435',
+    value: 'Tax must be between 0.00 and 99 999 999.99.',
+  },
+  {
+    title: 'LG-23F5',
+    value: 'Payable contains invalid characters. Only alphanumeric characters (a-z, A-Z, 0-9) and the following special characters underscore (_), period (.), comma (,), and hyphen (-) are allowed.',
+  },
+  {
+    title: 'LG-435',
+    value: 'Tax must be between 0.00 and 99 999 999.99.',
+  },
+  {
+    title: 'LG-23F5',
+    value: 'Payable contains invalid characters. Only alphanumeric characters (a-z, A-Z, 0-9) and the following special characters underscore (_), period (.), comma (,), and hyphen (-) are allowed.',
+  },
+]
+---
+
+<table
+  class:list={classConstructor.root}
+  {...props}
+>
+  <thead>
+    <tr class="whitespace-nowrap border-b border-dashed border-gray-200 text-left text-xs uppercase tracking-wider text-gray-500">
+      <th class:list={[classConstructor.th, 'min-w-36']}>record #</th>
+      <th class:list={[classConstructor.th, 'w-full']}>payable error explanation</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-gray-200 text-sm">
+    {
+      data.map((item) => (
+        <tr class="align-top text-sm">
+          <td
+            class:list={[classConstructor.td, 'whitespace-nowrap font-medium']}
+            set:html={item.title}
+          />
+          <td
+            class:list={[classConstructor.td, 'text-gray-500']}
+            set:html={item.value}
+          />
+        </tr>
+      ))
+    }
+  </tbody>
+</table>

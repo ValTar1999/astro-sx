@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import type { TIconName, TIconVariant } from '../enums/Icon'
+
+interface Props extends HTMLAttributes<'svg'> {
+  icon: TIconName // TODO: add here icons list in future
+  variant?: TIconVariant
+}
+
+const { icon, variant = 'solid', class: classes, ...props } = Astro.props
+
+const sprites = {
+  solid: 'heroicons-solid.sprite.svg',
+  outline: 'heroicons-outline.sprite.svg',
+  bicolor: 'bicolor.sprite.svg',
+}
+
+const classConstructor = {
+  root: [
+    'flex-shrink-0',
+    (!classes || !classes.match(/(^(w-)|( w-))(.)/g)) && 'w-5 h-5',
+    classes,
+  ],
+}
+---
+
+<!-- Icon -->
+<svg
+  class:list={classConstructor.root}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 20 20"
+  aria-hidden="true"
+  {...props}
+>
+  <use href={`${Astro.site.href}assets/images/sprites/${sprites[variant]}#${icon}`}></use>
+</svg>
+<!-- END Icon -->

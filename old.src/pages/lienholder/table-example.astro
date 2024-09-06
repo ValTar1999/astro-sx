@@ -1,0 +1,380 @@
+---
+import Layout from '@layouts/Layout.astro'
+import Box from '@components/layout/Box.astro'
+import Button from '@components/Button.astro'
+import ButtonTab from '@components/ButtonTab.astro'
+
+import DropdownDownloadCSV from '@components/modules/DropdownDownloadCSV.astro'
+import EmptyBoxInfo from '@components/EmptyBoxInfo.astro'
+import BoxHeader from '@components/layout/modules/BoxHeader.astro'
+import RootTable from '@components/modules/RootTable.astro'
+import StaticButtonConcated from '@components/static/StaticButtonConcated.astro'
+import StaticTableRecordError from '@components/static/StaticTableRecordError.astro'
+import StaticTableLienholderDetails from '@components/static/StaticTableLienholderDetails.astro'
+
+const tableFiles = {
+  dataTh: [
+    {
+      key: 'text-main',
+      title: 'File name',
+      filter: true,
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: '# of records',
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'upload date',
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'imported date',
+      sort: true,
+    },
+    {
+      key: 'badge',
+      title: 'status',
+      filter: true,
+    },
+    {
+      key: 'actions',
+    },
+  ],
+  data: [
+    [
+      'Divi-Engine-Payables.csv',
+      '500/1,000',
+      'Aug 17, 2023',
+      '—',
+      {
+        title: 'Errors Found',
+        attrs: {
+          color: 'red',
+          icon: 'exclamation',
+          iconDirection: 'left',
+        },
+      },
+    ],
+  ],
+}
+
+const tableProgress = {
+  dataTh: [
+    {
+      key: 'checkbox',
+    },
+    {
+      key: 'value',
+      title: 'amount',
+      align: 'right',
+      sort: true,
+    },
+    {
+      key: 'text-secondary',
+      title: 'claim <br>number',
+      sort: true,
+    },
+    {
+      key: 'text-main',
+      title: 'claimant name',
+      filter: true,
+      sort: true,
+      count: true,
+    },
+    {
+      key: 'text-main',
+      title: 'lienholder name',
+      filter: true,
+      sort: true,
+      count: true,
+    },
+    {
+      key: 'badge',
+      title: 'in network',
+    },
+    {
+      key: 'text-secondary',
+      title: 'Due Date',
+      sort: true,
+    },
+    {
+      key: 'badge',
+      title: 'status',
+    },
+    {
+      key: 'actions',
+    },
+  ],
+  data: [
+    [
+      'example-id',
+      {
+        value: '$5,000.00',
+        currency: 'USD',
+      },
+      'COMP1502',
+      'Nichol Nickel Mining',
+      'Capital One, MSG',
+      {
+        title: 'Manual',
+        attrs: {
+          color: 'indigo',
+          size: 'lg',
+          rounded: true,
+        },
+      },
+      'Aug 17, 2023',
+      {
+        title: 'Pending',
+        attrs: {
+          color: 'gray',
+          icon: 'clock',
+          size: 'lg',
+          iconDirection: 'left',
+        },
+      },
+    ],
+    [
+      'example-id',
+      {
+        value: '$11,829.00',
+        currency: 'USD',
+      },
+      'COMP1501',
+      'John Smith, Jenny Wilson, Ethan Sullivan',
+      'Raymond James',
+      {
+        title: 'No Connectivity',
+        attrs: {
+          rounded: true,
+        },
+      },
+      'Aug 15, 2023',
+      {
+        title: 'Pending',
+        attrs: {
+          icon: 'clock',
+          iconDirection: 'left',
+        },
+      },
+    ],
+  ],
+}
+---
+
+<Layout title="Home">
+  <Box class="max-w-9xl mx-auto">
+    <BoxHeader slot="header" />
+    <!-- <DropdownDownloadCSV variant="linkPrimary" /> -->
+
+    <div class="py-12">
+      <EmptyBoxInfo
+        title="Import Data"
+        description="Please download the required CSV template to import data."
+      >
+        <div class="grid grid-flow-col gap-6">
+          <DropdownDownloadCSV variant="secondary" />
+          <Button
+            size="md"
+            iconDirection="left"
+            icon="upload"
+          >
+            Upload
+          </Button>
+        </div>
+      </EmptyBoxInfo>
+    </div>
+  </Box>
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <BoxHeader slot="header">
+      <DropdownDownloadCSV
+        slot="buttons"
+        variant="linkPrimary"
+      />
+    </BoxHeader>
+
+    <div class="px-6 py-4">
+      <!-- tabs variants -->
+      <div class="grid grid-flow-col justify-start gap-9">
+        <ButtonTab
+          variant="blue"
+          count="1"
+        >
+          File Manager
+        </ButtonTab>
+        <hr class="h-full w-1px border-l border-gray-200" />
+        <ButtonTab count="3,750">Ready to Pay</ButtonTab>
+        <ButtonTab count="500">In Progress</ButtonTab>
+        <ButtonTab count="0">Paid</ButtonTab>
+        <ButtonTab
+          count="0"
+          variant="red"
+        >
+          Exceptions
+        </ButtonTab>
+      </div>
+      <div class="grid grid-flow-col justify-start gap-9">
+        <ButtonTab
+          variant="blue"
+          count="1"
+          active
+        >
+          File Manager
+        </ButtonTab>
+        <hr class="h-full w-1px border-l border-gray-200" />
+        <ButtonTab
+          count="3,750"
+          disabled
+        >
+          Ready to Pay
+        </ButtonTab>
+        <ButtonTab count="500">In Progress</ButtonTab>
+        <ButtonTab count="0">Paid</ButtonTab>
+        <ButtonTab
+          count="0"
+          variant="red"
+        >
+          Exceptions
+        </ButtonTab>
+      </div>
+      <div class="grid grid-flow-col justify-start gap-9">
+        <ButtonTab
+          variant="blue"
+          count="1"
+          disabled
+        >
+          File Manager
+        </ButtonTab>
+        <hr class="h-full w-1px border-l border-gray-200" />
+        <ButtonTab
+          count="3,750"
+          disabled
+        >
+          Ready to Pay</ButtonTab
+        >
+        <ButtonTab
+          count="500"
+          disabled
+        >
+          In Progress
+        </ButtonTab>
+        <ButtonTab
+          count="0"
+          disabled
+        >
+          Paid
+        </ButtonTab>
+        <ButtonTab
+          count="455"
+          variant="red"
+          active
+        >
+          Exceptions
+        </ButtonTab>
+      </div>
+      <!-- END tabs-variants -->
+    </div>
+
+    <div class="overflow-x-auto px-6 pb-6">
+      <div class="min-w-min">
+        <RootTable {...tableFiles}>
+          <div
+            slot="actions"
+            class="grid grid-flow-col items-center justify-end gap-2"
+          >
+            <Button
+              icon="document-text"
+              variant="secondary"
+              size="sm"
+              aria-label="refresh"
+            />
+            <StaticButtonConcated />
+          </div>
+
+          <div class="grid gap-4">
+            <div class="text-sm text-gray-600">
+              Only 500/1,000 records are valid: <b class="font-semibold">100</b> rows failed due to missing required fields, <b class="font-semibold">490</b> rows failed due to invalid date format. Please fix errors and re-import to overwrite batch data. Initiated payments cannot be overwritten.
+            </div>
+
+            <div class="-mx-4 overflow-x-auto px-4">
+              <div class="min-w-min">
+                <StaticTableRecordError />
+              </div>
+            </div>
+          </div>
+
+          <Button variant="linkPrimary">Load More</Button>
+        </RootTable>
+      </div>
+    </div>
+  </Box>
+  <!--  -->
+  <Box class="max-w-9xl mx-auto">
+    <BoxHeader slot="header">
+      <DropdownDownloadCSV
+        slot="buttons"
+        variant="linkPrimary"
+      />
+    </BoxHeader>
+
+    <div class="px-6 py-4">
+      <!-- tabs variants -->
+      <div class="grid grid-flow-col justify-start gap-9">
+        <ButtonTab
+          variant="blue"
+          count="1"
+        >
+          File Manager
+        </ButtonTab>
+        <hr class="h-full w-1px border-l border-gray-200" />
+        <ButtonTab count="22">Ready to Pay</ButtonTab>
+        <ButtonTab
+          count="500"
+          active
+        >
+          In Progress
+        </ButtonTab>
+        <ButtonTab count="0">Paid</ButtonTab>
+        <ButtonTab
+          count="0"
+          variant="red"
+        >
+          Exceptions
+        </ButtonTab>
+      </div>
+      <!-- END tabs-variants -->
+    </div>
+
+    <div class="overflow-x-auto px-6 pb-6">
+      <div class="min-w-min">
+        <RootTable
+          {...tableProgress}
+          noCollapsePadding
+        >
+          <div
+            slot="actions"
+            class="grid grid-flow-col items-center justify-end gap-2"
+          >
+            <Button
+              variant="gray"
+              size="md"
+            >
+              Cancel
+            </Button>
+          </div>
+
+          <div class="-mx-4 overflow-x-auto px-4">
+            <div class="min-w-min">
+              <StaticTableLienholderDetails />
+            </div>
+          </div>
+        </RootTable>
+      </div>
+    </div>
+  </Box>
+</Layout>

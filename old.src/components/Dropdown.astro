@@ -1,0 +1,43 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  menuClass?: string
+}
+
+const { class: classes, menuClass, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'relative',
+  ],
+  button: [
+    'flex w-full',
+  ],
+  menu: [
+    'fixed inline-flex z-10',
+    menuClass,
+  ],
+}
+---
+
+<div
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown
+>
+  <div
+    class:list={classConstructor.button}
+    data-dropdown-button
+  >
+    <slot name="trigger" />
+  </div>
+
+  <div
+    class:list={classConstructor.menu}
+    data-dropdown-tooltip
+  >
+    <slot name="menu" />
+  </div>
+</div>

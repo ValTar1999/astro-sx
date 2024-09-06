@@ -1,0 +1,84 @@
+---
+import type { HTMLTag, Polymorphic } from 'astro/types'
+import { focusButton } from '../../config/commonStyles'
+import Icon from '../Icon.astro'
+import type { TIconName } from '../../enums/Icon'
+
+type Props<Tag extends HTMLTag> = Polymorphic<{
+  as: Tag
+  title: string
+  counter?: number
+  childrens?: object
+  icon: TIconName
+  childrensClasses?: string | string[]
+}>
+
+const { as: Tag = 'button', class: classes, title, counter, childrensClasses, childrens, icon, ...props } = Astro.props
+
+const isActive = false
+
+const classConstructor = {
+  root: [
+    'flex items-center w-full px-2 py-2 text-sm font-medium rounded-md',
+    isActive ? 'bg-gray-100 text-gray-900' : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900',
+    childrens?.length && 'js-MenuCollapseItems',
+    focusButton(),
+    classes,
+  ],
+  icon: [
+    isActive ? 'text-smart-secondary' : 'text-gray-400',
+  ],
+}
+---
+
+<div>
+  <Tag
+    class:list={classConstructor.root}
+    {title}
+    {...props}
+  >
+    <Icon
+      {icon}
+      variant="outline"
+      class:list={classConstructor.icon}
+    />
+    <div class="is-short-hidden flex flex-grow items-center pl-3 transition-all">
+      <span>{title}</span>
+      {counter && <span class:list={['ml-auto rounded-full px-3 py-0.5 text-xs font-medium transition-opacity duration-100', isActive ? 'bg-white text-gray-900' : 'bg-gray-100 text-gray-600']}>{counter}</span>}
+    </div>
+    {
+      childrens?.length && (
+        <Icon
+          icon="chevron-up"
+          class="js-MenuCollapseItemsArrow is-short-hidden rotate-180 transform text-gray-400 transition-all"
+        />
+      )
+    }
+  </Tag>
+  {
+    childrens?.length && (
+      <div class:list={['js-MenuCollapseItemsChildrens mt-1 grid h-0 gap-1 overflow-hidden', childrensClasses]}>
+        {childrens.map((item) => (
+          <Astro.self {...item} />
+        ))}
+      </div>
+    )
+  }
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuItems = document.querySelectorAll('.js-MenuCollapseItems')
+
+    menuItems.forEach((item) => {
+      item.addEventListener('click', function () {
+        const arrow = item.querySelector('.js-MenuCollapseItemsArrow')
+        const container = item.nextElementSibling
+
+        arrow.classList.toggle('rotate-180')
+        container.classList.toggle('h-0')
+        container.classList.toggle('overflow-hidden')
+      })
+    })
+  })
+</script>

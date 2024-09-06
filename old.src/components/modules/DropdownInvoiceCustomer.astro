@@ -1,0 +1,94 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
+import { focusButton } from '../../config/commonStyles'
+import Icon from '../Icon.astro'
+import Badge from '../Badge.astro'
+import Dropdown from '../Dropdown.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  button: [
+    'inline-flex',
+    enumClasses.common,
+    enumClasses.colors.secondary,
+    enumSizes.buttonSize.default.lg,
+    enumSizes.rounded.lg,
+  ],
+  item: [
+    'relative flex items-start p-4 cursor-pointer w-full focus:z-10 first:rounded-t last:rounded-b hover:bg-gray-50',
+    focusButton(),
+  ],
+}
+
+const items = [
+  {
+    title: 'Invoice Customer',
+    description: 'Present an invoice requesting payment on a specific date.',
+    selected: true,
+  },
+  {
+    title: 'Charge Customer',
+    description: 'Charge customer immediately.',
+    selected: false,
+    badgeSlot: true,
+  },
+]
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-end"
+>
+  <!--  -->
+  <button
+    slot="trigger"
+    class:list={[classConstructor.button]}
+  >
+    <div class="overflow-hidden text-ellipsis text-sm font-semibold text-gray-700">Invoice Customer</div>
+    <Icon
+      icon="selector"
+      class="-mr-1 ml-1 text-gray-500"
+    />
+  </button>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-90 divide-y divide-gray-200 rounded-lg bg-white shadow-dropdown"
+  >
+    {
+      items.map((item) => (
+        <button class:list={[...classConstructor.item, item.selected && 'bg-gray-100']}>
+          <div class="w-full">
+            <div class="flex w-full items-center">
+              <div class="flex items-center">
+                <div class:list={['mr-2', item.selected && 'font-medium']}>{item.title}</div>
+                {item.badge && <Badge rounded>{item.badge}</Badge>}
+                {Astro.slots.has('badge') && item.badgeSlot && <slot name="badge" />}
+              </div>
+              {item.selected && (
+                <Icon
+                  icon="check"
+                  variant="outline"
+                  class="ml-auto text-green-500"
+                />
+              )}
+            </div>
+            <div class="mt-1 text-left text-sm leading-5 text-gray-500">{item.description}</div>
+          </div>
+        </button>
+      ))
+    }
+  </div>
+  <!--  -->
+</Dropdown>

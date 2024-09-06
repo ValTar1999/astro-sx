@@ -1,0 +1,321 @@
+---
+import Layout from '@layouts/Layout.astro'
+
+import Box from '@components/layout/Box.astro'
+// import Modal from '@components/modals/Modal.astro'
+// import ModalPayNow from '@components/modals/ModalPayNow.astro'
+// import ModalPaySchedule from '@components/modals/ModalPaySchedule.astro'
+// import ModalCardFunded from '@components/modals/ModalCardFunded.astro'
+
+import Button from '@components/Button.astro'
+import Badge from '@components/Badge.astro'
+import Icon from '@components/Icon.astro'
+import Input from '@components/Input.astro'
+import TooltipDark from '@components/TooltipDark.astro'
+import ItemBankAccount from '@components/ItemBankAccount.astro'
+// import TitleValueBoxex from '@components/TitleValueBoxex.astro'
+// import PaymentStepProgress from '@components/PaymentStepProgress.astro'
+
+// import CollapseRadio from '@components/modules/CollapseRadio.astro'
+// import CollapseInBox from '@components/modules/CollapseInBox.astro'
+// import DropdownPaymentType from '@components/modules/DropdownPaymentType.astro'
+// import TablePayableSummary from '@components/modules/TablePayableSummary.astro'
+// import DropdownBankAccount from '@components/modules/DropdownBankAccount.astro'
+
+// import StaticActivityLog from '@components/static/StaticActivityLog.astro'
+
+import { link as linkStyle } from '@config/commonStyles'
+---
+
+<Layout
+  title="Home"
+  figmaLink="https://www.figma.com/design/BocTBwu7NK2aFDseHNvBvt/%5BAR-Module%5D---ACH-Debit?node-id=8-60952&t=6rEUO50LXx1oyICe-4"
+>
+  <Box class="mx-auto max-w-5xl">
+    <div class="grid gap-12 p-6">
+      <!-- Component  -->
+      <div class="flex items-center gap-9 rounded-xl border border-gray-200 px-6 py-5">
+        <div class="mr-auto grid gap-4">
+          <div class="flex items-center gap-4">
+            <div class="text-2xl font-bold">Rad Roofing Ltd.</div>
+            <Button
+              variant="gray"
+              size="md"
+              >663271</Button
+            >
+          </div>
+          <div class="flex items-center gap-1.5">
+            <Icon
+              icon="office-building"
+              class="h-4.5 w-4.5 text-gray-400"
+            />
+            <div class="text-sm text-gray-500">2972 Westheimer Rd. Santa Ana, Illinois 85486, US</div>
+          </div>
+        </div>
+
+        <div class="flex gap-9">
+          <div class="grid gap-1">
+            <div class="ui-label">status</div>
+            <Badge color="green">Active</Badge>
+          </div>
+
+          <hr class="h-auto w-1px border-l border-gray-200" />
+
+          <div class="grid gap-1">
+            <div class="ui-label">created on</div>
+            <div class="text-base font-medium text-gray-700">Jun 09, 2023</div>
+          </div>
+        </div>
+      </div>
+      <!-- END Component -->
+
+      <div class="grid gap-9">
+        <div class="grid gap-1 border-b border-gray-200 pb-3">
+          <div class="text-lg font-medium">Settings</div>
+          <div class="text-sm text-gray-500">These are global setting for your business. Some of the settings can be overwritten on an individual level in the Customer or Vendor master.</div>
+        </div>
+
+        <!-- EXAMPLE #1 -->
+        <div class="flex items-start gap-9">
+          <!--  -->
+          <div class="flex-grow">
+            <div class="text-sm font-medium text-gray-700">ACH Debit</div>
+          </div>
+          <!--  -->
+          <div class="grid w-3/4 gap-6">
+            <div class="flex flex-shrink-0 items-center gap-9">
+              <div class="w-3/5 flex-shrink-0">
+                <div class="grid justify-items-start gap-1.5">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    >Enable</Button
+                  >
+                  <div class="text-sm text-gray-500">Activate ACH Debit to automate invoice presentment using customer account details and streamline payments.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--  -->
+        </div>
+
+        <!-- EXAMPLE #2 -->
+        <div class="flex items-start gap-9">
+          <!--  -->
+          <div class="flex-grow">
+            <div class="text-sm font-medium text-gray-700">ACH Debit</div>
+          </div>
+          <!--  -->
+          <div class="grid w-3/4 gap-6">
+            <div class="flex flex-shrink-0 items-center gap-9">
+              <div class="w-3/5 flex-shrink-0">
+                <div class="grid justify-items-start gap-1.5">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    disabled
+                    >Enable</Button
+                  >
+                  <div class="text-sm text-gray-500">To enable ACH Debit, go to <a class:list={[linkStyle(), 'font-semibold']}>Enrollment Portal</a> to submit your application for Card Acceptance feature.</div>
+                </div>
+              </div>
+              <!-- --- -->
+            </div>
+          </div>
+          <!--  -->
+        </div>
+
+        <!-- EXAMPLE #3 -->
+        <div class="flex items-start gap-9">
+          <!--  -->
+          <div class="flex-grow">
+            <div class="text-sm font-medium text-gray-700">ACH Debit</div>
+          </div>
+          <!--  -->
+          <div class="grid w-3/4 gap-6">
+            <!-- ## -->
+            <div class="flex flex-shrink-0 items-start gap-9">
+              <div class="grid w-3/5 flex-shrink-0 gap-4">
+                <!-- !!! -->
+                <div class="grid justify-items-start gap-1.5">
+                  <Badge
+                    icon="check-circle"
+                    color="green"
+                    iconDirection="left"
+                  >
+                    Enabled
+                  </Badge>
+                  <Badge
+                    icon="disconnect"
+                    iconDirection="left"
+                  >
+                    Suspended
+                  </Badge>
+                  <div class="text-sm text-gray-500">ACH debits are now enabled for receivables.</div>
+                </div>
+                <!-- !!! -->
+                <div class="flex items-center gap-4 py-2">
+                  <div>
+                    <div class="text-sm font-semibold text-gray-700">Last Confirmation Date</div>
+                    <TooltipDark>Some ttooltip can be here</TooltipDark>
+                  </div>
+                  <Input
+                    value="12/31/2024"
+                    disabled
+                    class="w-36"
+                    icon="calendar"
+                  />
+                </div>
+                <!-- !!! -->
+                <div class="flex items-start gap-2.5 rounded-xl bg-yellow-50 p-4">
+                  <div class="flex-shrink-0">
+                    <Icon
+                      icon="exclamation"
+                      class="text-yellow-400"
+                    />
+                  </div>
+                  <div class="grid justify-items-start gap-2.5">
+                    <div class="grid gap-2">
+                      <div class="text-sm text-yellow-800">Yearly Confirmation is about to expire</div>
+                      <div class="text-sm text-yellow-700">To keep ACH Debit enabled please re-confirm that you have consent from your customers before <b class="font-medium">Dec 31, 2024</b>.</div>
+                    </div>
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      >Re-confirm</Button
+                    >
+                  </div>
+                </div>
+                <!-- !!! -->
+                <div class="flex items-start gap-2.5 rounded-xl bg-red-50 p-4">
+                  <div class="flex-shrink-0">
+                    <Icon
+                      icon="exclamation"
+                      class="text-red-400"
+                    />
+                  </div>
+                  <div class="grid justify-items-start gap-2.5">
+                    <div class="grid gap-2">
+                      <div class="text-sm text-red-800">Yearly Confirmation Expired</div>
+                      <div class="text-sm text-red-700">All of the scheduled transactions have been cancelled. Please confirm that you have consent from your customers to enable ACH Debit and re-schedule.</div>
+                    </div>
+                    <Button
+                      variant="secondary"
+                      size="md"
+                      >Confirm</Button
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- --- -->
+              <div class="flex flex-grow justify-end">
+                <div class="grid grid-flow-col gap-4">
+                  <Button
+                    size="md"
+                    variant="linkSecondary"
+                  >
+                    Disable
+                  </Button>
+                  <hr class="h-auto w-1px border-l border-gray-200" />
+                  <Button
+                    size="md"
+                    variant="linkPrimary"
+                  >
+                    Update
+                  </Button>
+                </div>
+              </div>
+            </div>
+            <!-- ## -->
+            <hr class="border-b-1 w-3/5 border-gray-200" />
+            <!-- ## -->
+            <div class="flex flex-shrink-0 items-start gap-9">
+              <div class="w-3/5 flex-shrink-0">
+                <div class="flex items-start gap-2.5">
+                  <div class="flex-shrink-0">
+                    <Icon
+                      icon="check-circle"
+                      class="text-blue-600"
+                    />
+                  </div>
+                  <div class="grid gap-4">
+                    <div class="grid gap-1">
+                      <div class="text-sm font-semibold text-gray-700">ACH Company IDs for Debit Transactions</div>
+                      <div class="text-sm text-gray-500">These unique identifiers have been assigned to your bank accounts to facilitate streamlined ACH Debit transactions.</div>
+                    </div>
+                    <div class="grid gap-3 py-3">
+                      <ItemBankAccount
+                        button="1270239450"
+                        detail="Bank AG ••••1010"
+                        description="ACH originator name:"
+                        description2="Expensify"
+                      />
+                      <hr class="border-b-1 w-full border-gray-200" />
+                      <ItemBankAccount
+                        button="1270239450"
+                        detail="Bank AG ••••1010"
+                        description="ACH originator name:"
+                        description2="Expensify"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- --- -->
+            </div>
+            <!-- ## -->
+            <hr class="border-b-1 w-3/5 border-gray-200" />
+            <!-- ## -->
+            <div class="flex flex-shrink-0 items-start gap-9">
+              <div class="w-3/5 flex-shrink-0">
+                <div class="flex items-start gap-2.5">
+                  <div class="flex-shrink-0">
+                    <Icon
+                      icon="exclamation-circle"
+                      class="text-yellow-500"
+                    />
+                  </div>
+                  <div class="grid justify-items-start gap-4">
+                    <div class="grid gap-1">
+                      <div class="text-sm font-semibold text-yellow-700">ACH Company IDs for Debit Transactions</div>
+                      <div class="text-sm text-yellow-700">Please select at least one ACH Company ID for Debit Transactions to activate ACH debit for all your customers.</div>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      >Select</Button
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- --- -->
+            </div>
+            <!-- ## -->
+            <hr class="border-b-1 w-3/5 border-gray-200" />
+            <!-- ## -->
+            <div class="flex flex-shrink-0 items-center gap-9">
+              <div class="w-3/5 flex-shrink-0">
+                <div class="flex items-start gap-2.5">
+                  <div class="flex-shrink-0">
+                    <Icon
+                      icon="check-circle"
+                      class="text-blue-600"
+                    />
+                  </div>
+                  <div class="grid gap-4">
+                    <div class="grid gap-1">
+                      <div class="text-sm font-semibold text-gray-700">NACHA Compliance Acknowledgment</div>
+                      <div class="text-sm text-gray-500">You acknowledge that you're responsible for obtaining consent from customers according to <a class:list={[linkStyle(), 'font-semibold']}>NACHA rules</a>. You will be required to re-confirm adherence to NACHA rules andobtaining agreements from your customers on an annual basis.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- --- -->
+            </div>
+            <!-- ## -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </Box>
+</Layout>

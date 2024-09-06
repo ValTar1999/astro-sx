@@ -1,0 +1,37 @@
+---
+import Wrapper from '../Wrapper.astro'
+import Table from '../Table.astro'
+import Input from '../../../components/Input.astro'
+
+const table = {
+  input: {
+    icons: [
+      null,
+      'left',
+      'right',
+    ],
+  },
+}
+---
+
+<Wrapper headline="Input">
+  <Table>
+    {
+      table.input.icons.map((itemTdIcon) => (
+        <tr>
+          <td class="td">
+            <span class="text-gray-900">{!itemTdIcon ? 'default' : itemTdIcon}</span>
+          </td>
+          <td class="td">
+            <Input
+              {...(itemTdIcon && {
+                icon: 'search',
+                iconDirection: itemTdIcon,
+              })}
+            />
+          </td>
+        </tr>
+      ))
+    }
+  </Table>
+</Wrapper>

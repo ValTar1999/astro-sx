@@ -1,0 +1,475 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+import Modal from '../components/modals/Modal.astro'
+import WrapModal from '../components/modals/WrapModal.astro'
+
+import CheckboxField from '../components/modules/CheckboxField.astro'
+import DropdownBankAccount from '../components/modules/DropdownBankAccount.astro'
+import DropdownMonth from '../components/modules/DropdownMonth.astro'
+
+import Button from '../components/Button.astro'
+import Icon from '../components/Icon.astro'
+import Input from '../components/Input.astro'
+import Dropdown from '../components/Dropdown.astro'
+import Tooltip from '../components/Tooltip.astro'
+import Collapse from '../components/Collapse.astro'
+import BankAccountPreview from '../components/BankAccountPreview.astro'
+
+import { link as linkStyle } from '../config/commonStyles'
+---
+
+<Layout
+  title="Card Manager Modals"
+  figmaLink="https://www.figma.com/file/oUEpKnTkI0RP1q3KDxiH3E/SH---VC-Changes-%5BTCDM-3981%5D?type=design&node-id=30018-35913&mode=design&t=jlPCfJy6PK0aLHlf-4"
+>
+  <div class="flex flex-wrap items-start gap-6">
+    <!--  -->
+    <WrapModal class="w-150">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Create a Virtual Card
+      </div>
+
+      <div class="grid gap-6 p-6">
+        <BankAccountPreview
+          variant="card"
+          size="short"
+        />
+        <div>
+          <div class="mb-1 flex items-center text-sm font-medium text-gray-700">
+            Card Name
+            <Tooltip
+              class="ml-1"
+              title="Some title"
+              description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate."
+            />
+          </div>
+          <div>
+            <Input value="Personal virtual card" />
+          </div>
+        </div>
+
+        <div>
+          <Collapse class="rounded-md bg-gray-50">
+            <div
+              slot="header"
+              class="flex cursor-pointer items-center p-4"
+            >
+              <Icon
+                icon="chevron-down"
+                class="mr-1.5 text-blue-500"
+                data-collapse-icon
+              />
+              <h3 class="text-base font-semibold text-blue-600">Would you like to assign a balance to the card?</h3>
+              <Dropdown
+                data-dropdown-placement="top"
+                class="ml-1"
+              >
+                <!--  -->
+                <Button
+                  slot="trigger"
+                  icon="information-circle"
+                  variant="linkSecondary"
+                  size="xs"
+                />
+                <!--  -->
+                <!--  -->
+                <div
+                  slot="menu"
+                  class="w-90 rounded-md bg-gray-900 p-4 text-sm font-normal text-gray-50 shadow-dropdown"
+                >
+                  You can fund this card at the transaction level when you are about to pay an invoice.
+                </div>
+                <!--  -->
+              </Dropdown>
+              <div class="ml-auto text-sm font-medium text-gray-400">Optional</div>
+            </div>
+
+            <div class="grid gap-4 px-6 pb-6 pt-2">
+              <div>
+                <div class="mb-1 flex items-center text-sm font-medium text-gray-700">
+                  Origination Account
+                  <Tooltip
+                    class="ml-1"
+                    title="Some title"
+                    description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate."
+                  />
+                </div>
+                <div>
+                  <DropdownBankAccount
+                    variant="acc"
+                    select="acc"
+                  />
+                </div>
+              </div>
+              <div>
+                <div class="mb-1 flex items-center text-sm font-medium text-gray-700">Amount</div>
+                <div class="w-64">
+                  <Input
+                    value="300.00"
+                    icon="currency-dollar-lined"
+                  />
+                </div>
+              </div>
+            </div>
+          </Collapse>
+        </div>
+      </div>
+
+      <div
+        slot="footer"
+        class="grid grid-flow-col items-center gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="lg"
+          >Back</Button
+        >
+        <Button size="lg">Create</Button>
+      </div>
+    </WrapModal>
+    <!--  -->
+
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Export
+      </div>
+
+      <div class="p-6 text-sm">
+        <div class="text-gray-700">
+          You're about to export <b class="font-semibold">10 row(s)</b> from <a
+            href="#"
+            class:list={['font-bold', linkStyle()]}
+          >
+            Bill History
+          </a>.
+        </div>
+        <div class="mt-1 text-gray-500">(in CSV format)</div>
+      </div>
+
+      <div
+        slot="footer"
+        class="grid grid-flow-col items-center justify-end gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+        <Button size="md">Export</Button>
+      </div>
+    </WrapModal>
+    <!--  -->
+
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Transfer Funds
+      </div>
+
+      <div class="px-6 pb-6 pt-4">
+        <div class="mb-4">
+          <div class="mb-2 text-sm font-medium text-gray-700">Send to</div>
+          <DropdownBankAccount
+            variant="acc"
+            select="acc"
+          />
+        </div>
+
+        <div>
+          <div class="mb-1 flex items-center">
+            <div class="text-sm font-medium text-gray-700">Enter Amount</div>
+            <Button
+              size="sm"
+              variant="linkPrimary"
+              class="ml-auto"
+              >Max amount</Button
+            >
+          </div>
+          <Input
+            placeholder="0.00"
+            icon="currency-dollar-lined"
+          />
+          <div class="mt-1 text-sm text-gray-500">
+            Available balance: <b class="font-medium text-gray-700">$23,050.00 USD</b>
+          </div>
+        </div>
+
+        <hr class="border-b-1 my-6 w-full border-gray-200" />
+
+        <div>
+          <CheckboxField description="Send <b class='font-medium'>$0.00</b> from <b class='font-medium'>Online Purchases  •••• 0011</b> to <b class='font-medium'>Corporate Card LTD •••• 3204</b>" />
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-flow-col items-center justify-end gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          >Back</Button
+        >
+
+        <Dropdown data-dropdown-placement="top">
+          <Button
+            slot="trigger"
+            size="md"
+            disabled
+            >Add to balance</Button
+          >
+          <div
+            slot="menu"
+            class="rounded bg-white p-4 shadow-lg"
+          >
+            <div class="text-sm text-gray-700">First, confirm this transfer by ticking the box</div>
+          </div>
+        </Dropdown>
+      </div>
+    </WrapModal>
+    <!--  -->
+
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header-col"
+        class="mb-3 text-lg font-semibold"
+      >
+        You can’t remove this card right now
+      </div>
+      <div
+        slot="header-col"
+        class="text-sm text-gray-500"
+      >
+        You have some funds on this card. If you want to remove this card you have to transfer all amount to another account
+      </div>
+
+      <div class="px-6 pb-6">
+        <div>
+          <div class="mb-2 text-sm font-medium text-gray-700">Choose destination account to unload funds:</div>
+          <DropdownBankAccount
+            variant="acc"
+            select="acc"
+          />
+        </div>
+        <hr class="border-b-1 my-6 w-full border-gray-200" />
+        <div>
+          <CheckboxField description="Transfer <b class='font-semibold'>$1,734.58</b> from <b class='font-semibold'>Corporate Card LTD •••• 3204</b> to selected account, and <b class='font-semibold'>agree to close this card</b>" />
+        </div>
+      </div>
+      <div
+        slot="footer"
+        class="grid grid-flow-col items-center justify-end gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          class="w-full"
+          >Back</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="md"
+          class="w-full"
+          >Transfer and Remove Card</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-128">
+      <div
+        slot="header"
+        class="text-lg font-medium"
+      >
+        Download Monthly Statements
+      </div>
+      <div class="p-6">
+        <div class="mb-6 text-sm text-gray-700">A monthly statement is a written record prepared by a financial institution, usually once a month, listing all credit card transactions for an account, including purchases, payments, fees and finance charges.</div>
+        <div>
+          <div class="mb-2 text-sm font-medium text-gray-700">Select Month</div>
+          <DropdownMonth class="w-56" />
+        </div>
+      </div>
+
+      <div
+        slot="footer"
+        class="grid grid-flow-col items-center justify-end gap-4"
+      >
+        <Button
+          variant="secondary"
+          size="md"
+          class="w-full"
+          >Back</Button
+        >
+        <Button
+          size="md"
+          class="w-full"
+          >Download</Button
+        >
+      </div>
+    </WrapModal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Card Closed"
+      description="Your card <b class='font-semibold'>Corporate Card LTD</b> was closed."
+      noCross
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+      <Button
+        size="xl"
+        class="w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Card Removed"
+      description="Your card <b class='font-semibold'>Corporate Card LTD</b> was removed."
+      noCross
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+      <Button
+        size="xl"
+        class="w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Card Removed"
+      description="The card balance of <b class='font-semibold'>$1734.58</b> was transferred to <b class='font-semibold'>Secondary Bank Account ***1010</b> and your <b class='font-semibold'>Corporate Card LTD</b> was removed."
+      noCross
+    >
+      <Icon
+        slot="icon"
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+      <Button
+        size="xl"
+        class="w-full"
+        >Done</Button
+      >
+    </Modal>
+    <!--  -->
+
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Close your card?"
+      description="You are about to close this card. You'll be able to access past transaction history, but you can't undo this action."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Yes, close the card</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Are you sure you want to remove this card?"
+      description="You're about to remove this card. All sensitive information will be removed, you won't be able to use this card and you can't undo this action."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Yes, remove the card</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Remove this card?"
+      description="You're about to remove this card. All sensitive information will be removed, you won't be able to use this card and you can't undo this action."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+      <div
+        slot="footer"
+        class="grid grid-cols-2 items-center gap-6"
+      >
+        <Button
+          variant="secondary"
+          size="xl"
+          class="w-full"
+          >Cancel</Button
+        >
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+          class="w-full"
+          >Yes, remove the card</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>
