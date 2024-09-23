@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusItem } from '../../config/commonStyles'
+
+type Props = HTMLAttributes<'button'> & {
+  title: string
+  variant?: 'orange' | 'blue'
+}
+
+const { title, variant = 'orange', class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'bg-gray-50 p-4 rounded-lg text-xl font-semibold',
+    focusItem(),
+    classes,
+  ],
+}
+
+const gradientClass = variant === 'orange' ? 'bg-gradient-to-r from-rose-500 from-10% to-orange-400 to-90%' : 'bg-gradient-to-b from-blue-600 from-10% to-cyan-600 to-90%'
+---
+
+<button
+  class:list={classConstructor.root}
+  {...props}
+>
+  <span class={`text-transparent bg-clip-text ${gradientClass}`}>
+    {title}
+  </span>
+</button>

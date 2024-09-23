@@ -1,0 +1,366 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Icon from '../base/Icon.astro'
+import Button from '../base/Button.astro'
+import Tooltip from '../base/Tooltip.astro'
+import Badge from '../base/Badge.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  variant?: 'accountBank' | 'card'
+  size?: 'default' | 'happyPath' | 'vc1' | 'check' | 'summaryVC' | 'summaryACH1' | 'summaryACH2' | 'summaryCheck' | 'finalScreenVC'
+  nobox?: boolean
+  noLine?: boolean
+}
+
+const { class: classes, nobox, noLine, size = 'default', variant = 'accountBank', ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'rounded-md w-full text-sm',
+    classes,
+  ],
+}
+
+const defaultData = {
+  accountBank: {
+    title: 'Origination Account',
+    descriptionFirst: 'Bank of America',
+    descriptionSecond: '••••1010',
+  },
+  card: {
+    default: [
+      {
+        title: 'Card Details',
+        type: 'button-reval',
+      },
+      {
+        title: 'Name on Card',
+        value: 'ABC Corporation',
+      },
+      {
+        title: 'Number',
+        value: '•••• 0011',
+      },
+      {
+        title: 'CVC2',
+        value: '•••',
+      },
+      {
+        title: 'Expires',
+        value: '12/2026',
+        copy: true,
+      },
+      {
+        title: 'Type',
+        type: 'mc-reloadable',
+      },
+      {
+        title: 'Address',
+        value: '3476 Orphan Road<br>Hayward<br>Wisconsin<br>54843<br>United States',
+        tooltip: {
+          title: 'Some title',
+          description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate.',
+        },
+      },
+    ],
+    happyPath: [
+      {
+        title: 'Business Legal Name',
+        value: 'Big Kahuna Burger Ltd',
+      },
+      {
+        title: 'Business Address',
+        value: '2972 Westheimer Rd <br> Chicago, Illinois, 85486 <br> United States',
+      },
+      {
+        title: 'Taxpayer Identification Number (TIN)',
+        value: '•••-•••-•••-001',
+        line: true,
+      },
+      {
+        title: 'Contact Name',
+        value: 'Johnny Anderson',
+      },
+      {
+        title: 'Contact Email Address',
+        value: 'j.anderson@mail.com',
+      },
+      {
+        title: 'Contact Phone Number',
+        value: '+1 (555) 987-6543',
+      },
+    ],
+    unHappyPath: [
+      {
+        title: 'Business Legal Name',
+        value: 'Big Kahuna Burger Ltd',
+      },
+      {
+        title: 'Business Address',
+        value: '2972 Westheimer Rd <br> Chicago, Illinois, 85486 <br> United States',
+      },
+      {
+        title: 'Taxpayer Identification Number (TIN)',
+        type: 'required',
+        line: true,
+      },
+      {
+        title: 'Contact Name',
+        type: 'required',
+      },
+      {
+        title: 'Contact Email Address',
+        type: 'required',
+      },
+    ],
+    vc1: [
+      {
+        title: 'Name on Card',
+        value: 'Rad Roofing Ltd',
+      },
+      {
+        title: 'Customer Address',
+        value: '3476 Orphan Road<br>Hayward, Wisconsin, 54843<br>United States',
+      },
+    ],
+    check: [
+      {
+        title: 'Billing Address',
+        value: '2972 Westheimer Rd <br>Chicago, Illinois, 85486 <br>United States',
+      },
+    ],
+    summaryVC: [
+      {
+        title: 'Name on Card',
+        value: 'Rad Roofing Ltd',
+      },
+      {
+        title: 'Customer Address',
+        value: '3476 Orphan Road <br>Hayward, Wisconsin, 54843 <br>United States',
+      },
+      {
+        title: 'Type',
+        type: 'mc',
+      },
+      {
+        title: 'Card Number',
+        value: '•••• 5612',
+      },
+      {
+        title: 'Expires',
+        value: '12/2026',
+      },
+      {
+        title: 'CVV',
+        value: '•••',
+      },
+    ],
+    summaryACH1: [
+      {
+        title: 'Business Legal Name',
+        value: 'Big Kahuna Burger Ltd',
+      },
+      {
+        title: 'Business Address',
+        value: '2972 Westheimer Rd <br> Chicago, Illinois, 85486 <br> United States',
+      },
+      {
+        title: 'Taxpayer Identification Number (TIN)',
+        value: '•••-•••-•••-001',
+        reveal: true,
+        line: true,
+      },
+      {
+        title: 'Contact Name',
+        value: 'Johnny Anderson',
+      },
+      {
+        title: 'Contact Email Address',
+        value: 'j.anderson@mail.com',
+      },
+      {
+        title: 'Contact Phone Number',
+        value: '+1 (555) 987-6543',
+      },
+    ],
+    summaryACH2: [
+      {
+        title: 'Name on Bank Account',
+        value: 'Big Kahuna Burger Ltd',
+      },
+      {
+        title: 'Routing Number',
+        value: '123455667',
+      },
+      {
+        title: 'Account Number',
+        value: '09886785764625615',
+      },
+    ],
+    summaryCheck: [
+      {
+        title: 'Billing Address',
+        value: '2972 Westheimer Rd <br>Chicago, Illinois, 85486 <br>United States',
+      },
+    ],
+    finalScreenVC: [
+      {
+        title: 'Name on Card',
+        value: 'Rad Roofing Ltd',
+      },
+      {
+        title: 'Customer Address',
+        value: '3476 Orphan Road <br>Hayward, Wisconsin, 54843<br>United States',
+      },
+      {
+        title: 'Type',
+        type: 'mc',
+      },
+      {
+        title: 'Card Number',
+        value: '5444 1234 0000 5612',
+        copy: true,
+      },
+      {
+        title: 'Expires',
+        value: '12/2026',
+        copy: true,
+      },
+      {
+        title: 'CVC2',
+        value: '999',
+        copy: true,
+      },
+    ],
+  },
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    variant === 'card' ? (
+      <div class:list={[!nobox && 'divide-y divide-gray-200']}>
+        {defaultData.card[size].map((item) => (
+          <div class:list={['grid items-start gap-2 py-2 sm:grid-cols-2 sm:gap-6', nobox && 'first:border-b first:border-gray-200 first:pt-0', noLine && 'first:border-b first:border-white/0', item.line && 'border-b border-gray-200 py-4']}>
+            <div class:list={['flex items-center font-medium', !['button-reval', 'title'].includes(item.type) && 'text-gray-500']}>
+              {item.title}
+              {item.tooltip && (
+                <Tooltip
+                  class="ml-1"
+                  size="xs"
+                  {...item.tooltip}
+                />
+              )}
+            </div>
+            <div class="flex items-center text-start justify-between">
+              {item.type ? (
+                [
+                  item.type === 'button-reval' && (
+                    <Button
+                      icon="eye"
+                      variant="linkPrimary"
+                      iconDirection="left"
+                      size="xs"
+                    >
+                      Reveal Details
+                    </Button>
+                  ),
+                  item.type === 'mc-reloadable' && (
+                    <div class="flex items-center">
+                      <div class="mr-2 w-8 flex-shrink-0 text-gray-500">
+                        <img
+                          class="w-full"
+                          src={`${Astro.site.href}../../../public/images/sprites/mastercard.svg`}
+                          alt="Mastercard"
+                        />
+                      </div>
+
+                      <Badge
+                        size="sm"
+                        rounded
+                      >
+                        Reloadable
+                        <Tooltip
+                          class="-mr-2 ml-1"
+                          size="xs"
+                          title="Some title"
+                          description="Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet impedit dolore ratione a quo inventore eum eligendi cupiditate."
+                        />
+                      </Badge>
+                    </div>
+                  ),
+                  item.type === 'mc' && (
+                    <div class="w-6">
+                      <img
+                        class="w-full"
+                        src="../../../public/images/sprites/mastercard.svg"
+                        alt="Mastercard"
+                      />
+                    </div>
+                  ),
+                  item.type === 'required' && (
+                    <div class="flex items-center gap-1 text-sm">
+                      <Icon
+                        class="text-red-400"
+                        icon="exclamation"
+                      />
+                      <div class="text-red-700">Required</div>
+                    </div>
+                  ),
+                ]
+              ) : (
+                <>
+                  <span
+                    class="mr-1"
+                    set:html={item.value}
+                  />
+                  {item.copy && (
+                    <Button
+                      variant="linkSecondary"
+                      size="xs"
+                      icon="duplicate"
+                    />
+                  )}
+                  {item.reveal && (
+                    <Button
+                      variant="gray"
+                      size="xs"
+                      icon="eye"
+                      iconDirection="left"
+                    >
+                      Reveal
+                    </Button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="grid grid-cols-2 gap-6">
+        <div class="flex items-center">
+          <div class="mr-2 w-6 text-gray-500">
+            {variant === 'accountBank' ? (
+              <Icon icon="library" />
+            ) : (
+              <img
+                class="w-full"
+                src={`${Astro.site.href}../../../public/images/sprites/mastercard.svg`}
+                alt="Mastercard"
+              />
+            )}
+          </div>
+          <span class="font-medium text-gray-500">{defaultData[variant].title}</span>
+        </div>
+        <div>
+          {defaultData[variant].descriptionFirst}
+          <span class="ml-2">{defaultData[variant].descriptionSecond}</span>
+        </div>
+      </div>
+    )
+  }
+</div>

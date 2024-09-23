@@ -1,0 +1,235 @@
+---
+import LayoutMessage from '../../layouts/LayoutMessage.astro'
+import WrapModal from '../../components/modals/WrapModal.astro'
+import Button from '../../components/base/Button.astro'
+import Input from '../../components/base/Input.astro'
+import DropdownCountry from '../../components/Dropdown/DropdownCountry.astro'
+import Dropdown from '../../components/Dropdown/Dropdown.astro'
+---
+
+<LayoutMessage>
+  <WrapModal class="max-w-128">
+    <div
+      slot="header"
+      class="text-lg font-medium"
+    >
+      Edit Details
+    </div>
+    <div class="p-6">
+      <div class="text-base font-medium text-gray-900">Business Details</div>
+      <form class="mt-4 grid gap-4">
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="name"
+            >Business Legal Name</label
+          >
+          <Input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Legal Name"
+            value="Big Kahuna Burger Ltd"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="address1"
+            >Address Line 1</label
+          >
+          <Input
+            type="text"
+            id="address1"
+            name="address1"
+            placeholder="Address Line 1"
+            value="2972 Westheimer Rd"
+          />
+        </div>
+        <div class="grid gap-1">
+          <div class="flex items-center justify-between">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="address2"
+              >Address Line 2</label
+            >
+            <div class="text-sm font-medium text-gray-500">Optional</div>
+          </div>
+          <Input
+            type="text"
+            id="address2"
+            name="address2"
+            placeholder="Address Line 2"
+          />
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="city"
+            >City</label
+          >
+          <Input
+            type="text"
+            id="city"
+            name="city"
+            placeholder="City"
+            value="Chicago"
+          />
+        </div>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="state"
+              >State</label
+            >
+            <Input
+              type="text"
+              id="state"
+              name="state"
+              placeholder="State"
+              value="Illinois"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="zip"
+              >ZIP Code</label
+            >
+            <Input
+              type="text"
+              id="zip"
+              name="zip"
+              placeholder="ZIP Code"
+              value="85486"
+            />
+          </div>
+        </div>
+        <DropdownCountry />
+        <div class="grid gap-1">
+          <div class="flex items-center gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="TIN"
+              >Taxpayer Identification Number (TIN)</label
+            >
+            <Dropdown
+              data-dropdown-placement="top"
+              class="ml-1"
+            >
+              <!--  -->
+              <Button
+                slot="trigger"
+                icon="information-circle"
+                variant="linkSecondary"
+                size="xs"
+              />
+              <!--  -->
+              <!--  -->
+              <ul
+                slot="menu"
+                class="w-90 list-disc rounded-lg bg-gray-900 p-4 text-sm font-normal text-gray-100 shadow-dropdown"
+              >
+                <li class="ml-4">
+                  Please enter your Taxpayer Identification Number (TIN) or Employer Identification
+                  Number (EIN).
+                </li>
+                <li class="ml-4">
+                  If your business is a sole proprietorship and you use your SSN as your tax ID,
+                  enter it here in the TIN field.
+                </li>
+                <li class="ml-4">
+                  Your information is safely stored and encrypted to ensure your privacy and
+                  security.
+                </li>
+              </ul>
+              <!--  -->
+            </Dropdown>
+          </div>
+          <Input
+            type="number"
+            id="TIN"
+            name="TIN"
+            placeholder="000-000-000-000"
+          />
+        </div>
+        <div class="mt-6 text-base font-medium text-gray-900">Contact Information</div>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="firstName"
+              >First Name</label
+            >
+            <Input
+              type="text"
+              id="firstName"
+              name="firstName"
+              placeholder="Johnny"
+            />
+          </div>
+          <div class="grid gap-1">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="lastName"
+              >Last Name</label
+            >
+            <Input
+              type="text"
+              id="lastName"
+              name="lastName"
+              placeholder="Anderson"
+            />
+          </div>
+        </div>
+        <div class="grid gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="email"
+            >Email Address</label
+          >
+          <Input
+            type="text"
+            id="email"
+            name="email"
+            placeholder="j.anderson@mail.com"
+          />
+        </div>
+        <div class="grid gap-1">
+          <div class="flex items-center justify-between">
+            <label
+              class="text-sm font-medium text-gray-700"
+              for="number"
+              >Phone Number</label
+            >
+            <div class="text-sm font-medium text-gray-400">Optional</div>
+          </div>
+          <Input
+            type="number"
+            id="number"
+            name="number"
+            placeholder="+1 (555) 987-6543"
+          />
+        </div>
+      </form>
+    </div>
+    <div
+      slot="footer"
+      class="flex flex-col-reverse items-center gap-4 sm:grid sm:grid-cols-2"
+    >
+      <Button
+        variant="secondary"
+        size="xl"
+        class="w-full"
+        >Cancel</Button
+      >
+      <Button
+        variant="blueGredient"
+        size="xl"
+        class="w-full"
+        >Save</Button
+      >
+    </div>
+  </WrapModal>
+</LayoutMessage>

@@ -5,7 +5,7 @@ import Sidebar from '../components/layout/Sidebar.astro'
 import Footer from '@/components/layout/Footer.astro'
 
 type Props = HTMLAttributes<'div'> & {
-  title: string
+  title?: string
   nomobsidebar?: boolean
   activeItemIndex?: number
 }
@@ -52,20 +52,20 @@ const classConstructor = {
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <!-- <link
+    <link
       rel="icon"
       type="image/svg+xml"
       href="/favicon.svg"
-    /> -->
+    />
     <!-- TODO: Set favicon -->
-    <!-- <link
+    <link
       rel="stylesheet"
-      href={`${Astro.site.href}assets/styles/popper.css`}
+      href={`${Astro.site.href}../../public/styles/popper.css`}
     />
     <link
       rel="stylesheet"
-      href={`${Astro.site.href}assets/styles/collapse.css`}
-    /> -->
+      href={`${Astro.site.href}../../public/styles/collapse.css`}
+    />
 
     <slot name="head" />
   </head>
@@ -74,11 +74,11 @@ const classConstructor = {
     {...props}
   >
     <div
-      class="flex min-h-screen w-screen bg-gray-100 text-gray-900 md:block md:h-screen"
+      class="flex min-h-screen w-full bg-gray-100 text-gray-900 md:block"
       data-layout
     >
       <div
-        class="mx-auto flex w-full max-w-7xl flex-col bg-white md:min-h-full md:flex-row md:items-start"
+        class="mx-auto flex w-full max-w-5xl flex-col bg-white md:min-h-full md:flex-row md:items-start"
       >
         <Sidebar
           {activeItemIndex}
@@ -90,10 +90,10 @@ const classConstructor = {
             nomobsidebar ? 'mt-0 pt-11' : '-mt-6 pt-9',
           ]}
         >
-          <div class="flex flex-grow flex-col">
+          <div class="flex flex-grow flex-col justify-between">
             <slot />
           </div>
-          <Footer class="mt-auto" />
+          <Footer class="m-auto mt-6 md:mt-14" />
         </div>
       </div>
     </div>

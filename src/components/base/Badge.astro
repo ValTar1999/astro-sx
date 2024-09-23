@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton } from '../../config/commonStyles'
+import { type TColors, type TSizes, classes as enumClasses } from '../../enums/Badge'
+import type { TIconName, TIconVariant, TIconDirectionLR } from '../../enums/Icon'
+import Icon from '../base/Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  size?: TSizes
+  color?: TColors
+  rounded?: boolean
+} & (
+    | {
+        icon: TIconName
+        iconVariant?: TIconVariant
+        iconDirection?: TIconDirectionLR
+        iconClickable?: boolean
+      }
+    | {
+        icon?: void
+        iconVariant?: never
+        iconDirection?: never
+        iconClickable?: never
+      }
+  )
+
+const {
+  size = 'lg',
+  color = 'gray',
+  rounded = false,
+  icon,
+  iconVariant,
+  iconDirection = 'right',
+  iconClickable,
+  class: classes,
+  ...props
+} = Astro.props
+
+const isIconDirectionMap = !icon ? 'default' : iconDirection
+
+const classConstructor = {
+  root: [
+    `inline-flex items-center py-0.5 whitespace-nowrap font-medium`,
+    color !== 'custom' && `text-${color}-800 bg-${color}-100 ring-inset ring-1 ring-${color}-200`,
+    size === 'lg' ? 'text-sm' : 'text-xs',
+    rounded ? 'rounded-full' : 'rounded',
+    enumClasses[size][isIconDirectionMap],
+    classes,
+  ],
+  icon: [
+    'w-3.5 h-3.5',
+    `text-${color}-400`,
+    !iconClickable && (iconDirection === 'right' ? 'ml-1' : 'mr-1'),
+  ],
+  iconButton: [
+    iconDirection === 'right' ? 'ml-1' : 'mr-1',
+    rounded ? 'rounded-full' : 'rounded-1px',
+    focusButton(),
+  ],
+}
+
+const attrIcon = {
+  icon,
+  variant: iconVariant,
+  'class:list': classConstructor.icon,
+}
+---
+
+<!-- Badge -->
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {iconDirection === 'right' && <slot />}
+  {
+    icon &&
+      (iconClickable ? (
+        <button class:list={classConstructor.iconButton}>
+          <Icon {...attrIcon} />
+        </button>
+      ) : (
+        <Icon {...attrIcon} />
+      ))
+  }
+  {iconDirection === 'left' && <slot />}
+</div>
+<!-- END Badge -->

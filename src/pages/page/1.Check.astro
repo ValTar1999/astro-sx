@@ -1,0 +1,72 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import BankAccount from '@/components/base/BankAccount.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+---
+
+<Layout activeItemIndex={4}>
+  <div class="grid gap-6 pb-9">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Send me a Check</div>
+      <div class="text-sm text-gray-500">
+        <span class="font-medium text-gray-700">$3,526.00</span>
+        will be sent to you via a check. Please make sure the details are correct.
+      </div>
+    </div>
+    <div class="grid gap-4 rounded-md bg-gray-50 p-4">
+      <div class="flex w-full items-start justify-between">
+        <div class="grid gap-4">
+          <BankAccount
+            variant="card"
+            size="check"
+          />
+          <div class="hidden items-start gap-2 rounded-md bg-blue-50 p-3 sm:flex">
+            <Icon
+              icon="information-circle"
+              class="text-blue-500"
+            />
+            <div class="text-sm text-blue-700">Please update if you want to use a different billing address for receiving checks.</div>
+          </div>
+        </div>
+        <Button
+          icon="pencil"
+          iconDirection="left"
+          variant="white"
+          size="sm"
+        >
+          Edit
+        </Button>
+      </div>
+      <div class="flex items-start gap-2 rounded-md bg-blue-50 p-3 md:hidden">
+        <Icon
+          icon="information-circle"
+          class="text-blue-500"
+        />
+        <div class="text-sm text-blue-700">Please update if you want to use a different billing address for receiving checks.</div>
+      </div>
+    </div>
+  </div>
+  <div class="grid gap-6">
+    <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+      <Button
+        variant="secondary"
+        class="hidden md:block"
+        >Back</Button
+      >
+      <Button variant="blueGredient">
+        Next
+        <Icon
+          icon="arrow-narrow-right"
+          class="ml-3 h-5 w-5"
+        />
+      </Button>
+    </div>
+    <a
+      href="#"
+      class="hidden text-center text-sm font-semibold text-blue-600 md:block"
+    >
+      I'd rather send it directly to my bank account
+    </a>
+  </div>
+</Layout>

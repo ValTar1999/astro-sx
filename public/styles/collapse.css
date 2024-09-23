@@ -1,0 +1,26 @@
+.custom-collapse-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: auto hidden;
+  transition: grid-template-rows 0.3s;
+}
+
+[data-checkbox-collapse]:checked ~ [data-collapse-content] {
+  grid-template-rows: 1fr;
+}
+
+/* [data-collapse-icon] {
+  transition: transform 0.3s;
+} */
+
+/* [data-radio-figure] {
+  transition: box-shadow 0.3s;
+} */
+
+[data-checkbox-collapse]:checked ~ [data-collapse-header] [data-collapse-icon] {
+  transform: rotate(180deg);
+}
+
+[data-checkbox-collapse]:checked ~ [data-collapse-header] [data-radio-figure] {
+  box-shadow: inset 0 0 0 5px rgb(37 99 235 / 100%);
+}

@@ -1,0 +1,63 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import PaymentAmountBanner from '@/components/base/PaymentAmountBanner.astro'
+import BankAccount from '@/components/base/BankAccount.astro'
+import CheckboxField from '@/components/base/CheckboxField.astro'
+---
+
+<Layout activeItemIndex={6}>
+  <div class="grid gap-6 pb-6">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Almost Done</div>
+      <div class="text-sm text-gray-500">Make sure all the details are accurate.</div>
+    </div>
+    <PaymentAmountBanner variant="step2" />
+    <div class="rounded-lg bg-gray-50 p-4">
+      <BankAccount
+        variant="card"
+        size="summaryVC"
+        noLine
+        nobox
+      />
+      <div class="mt-4 flex items-start gap-2 rounded-md bg-blue-50 p-3">
+        <Icon
+          icon="information-circle"
+          class="text-blue-500"
+        />
+        <div class="text-sm text-blue-700">The full card details will be revealed on the next screen.</div>
+      </div>
+    </div>
+    <div class="grid gap-2">
+      <CheckboxField
+        checked
+        size="xs"
+        title={`By checking this you agree to the Virtual
+        <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">Card Terms & Conditions</a>.`}
+      />
+      <CheckboxField
+        checked
+        size="xs"
+        title={`I've read, understood and consent to the
+        <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">Terms of Use</a>,
+        <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">Privacy Policy</a> and
+        <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">E-Sign Consent</a>.`}
+      />
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      class="hidden md:block"
+      >Back</Button
+    >
+    <Button variant="blueGredient">
+      Next
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

@@ -1,27 +1,60 @@
 ---
 import type { HTMLTag, HTMLAttributes, Polymorphic } from 'astro/types'
+import Icon from './Icon.astro'
+import type { TIconName, TIconVariant, TIconDirectionLR } from '../../enums/Icon'
+import { classes as enumClasses, sizes as enumSizes, type TVariants } from '../../enums/Button'
+import { type TCommonSizes } from '../../enums/Sizes'
 
 type Props<Tag extends HTMLTag> = (Polymorphic<{ as: Tag }> | HTMLAttributes<'button'>) & {
-  variant?: string
-}
+  size?: TCommonSizes
+  variant?: TVariants
+  title?: string
+  roundedFull?: boolean
+} & (
+    | {
+        icon: TIconName
+        iconVariant?: TIconVariant
+        iconDirection?: TIconDirectionLR
+        iconClass?: string
+      }
+    | {
+        icon?: undefined
+        iconVariant?: never
+        iconDirection?: never
+        iconClass?: never
+      }
+  )
 
-const { as: Tag = 'button', variant = 'primary', class: classes, ...props } = Astro.props
+const isSlotDefaultNotEmpty = (await Astro.slots.render('default'))?.trim().length > 0
 
-const CLASSES = {
-  common:
-    'inline-flex items-center justify-center rounded text-base min-h-11 py-2 px-6 leading-6 font-medium text-center',
-  primary: 'bg-button-blue text-white shadow-button-blue hover:bg-button-blue-hover',
-  secondary: 'text-gray-700 shadow-button-secondary hover:bg-gray-50',
-  danger: 'bg-red-600 text-white hover:bg-red-700',
-  disabled: 'bg-gray-200 text-gray-400 cursor-not-allowed pointer-events-none',
-}
+const {
+  as: Tag = 'button',
+  icon,
+  iconVariant,
+  iconClass,
+  iconDirection = isSlotDefaultNotEmpty ? 'right' : 'only',
+  size = 'lg',
+  variant = 'primary',
+  class: classes,
+  ...props
+} = Astro.props
+
+const isIconDirectionMap = iconDirection === 'only' ? 'only' : 'default'
 
 const classConstructor = {
   root: [
-    CLASSES.common,
-    props.disabled ? CLASSES.disabled : CLASSES[variant],
-    // props.disabled ? 'outline-none' : global.alias.commonFocus,
+    enumClasses.common,
+    enumClasses.colors[variant],
+    enumSizes.buttonSize[isIconDirectionMap][size],
+    props.roundedFull ? 'rounded-full' : enumSizes.rounded[size],
+    props.disabled && enumClasses.disabled,
     classes,
+  ],
+  icon: [
+    enumClasses.colorsIcon[variant],
+    enumSizes.iconSize[isIconDirectionMap][size],
+    isIconDirectionMap === 'default' && enumSizes.iconMargin[iconDirection][size],
+    iconClass,
   ],
 }
 ---
@@ -29,10 +62,20 @@ const classConstructor = {
 <!-- Button -->
 <Tag
   class:list={classConstructor.root}
-  disabled={Tag === 'button' && props.disabled}
-  onclick={props.disabled && 'event.preventDefault()'}
   {...props}
 >
-  <slot />
+  {iconDirection === 'right' && <slot />}
+
+  {
+    icon && (
+      <Icon
+        icon={icon}
+        variant={iconVariant}
+        class:list={classConstructor.icon}
+      />
+    )
+  }
+
+  {iconDirection === 'left' && <slot />}
 </Tag>
 <!-- END Button -->

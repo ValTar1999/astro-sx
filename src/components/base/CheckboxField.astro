@@ -1,0 +1,63 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Checkbox from '@/components/base/Checkbox.astro'
+
+type Props = HTMLAttributes<'label'> & {
+  title?: string
+  text?: string
+  subtitle?: string
+  description?: string
+  checked?: boolean
+  size?: 'sm' | 'xs'
+}
+
+const { title, text, subtitle, description, checked, size = 'sm', class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex items-start cursor-pointer',
+    classes,
+  ],
+}
+---
+
+<label class:list={classConstructor.root}>
+  <Checkbox
+    {checked}
+    {...props}
+  />
+  <div class={`ml-3 text-${size}`}>
+    {
+      Astro.slots.has('default') ? (
+        <slot />
+      ) : (
+        <>
+          {title && (
+            <div
+              class="font-medium text-gray-700"
+              set:html={title}
+            />
+          )}
+          {text && (
+            <div
+              class="text-gray-900"
+              set:html={text}
+            />
+          )}
+          {subtitle && (
+            <div
+              class="text-gray-500"
+              set:html={subtitle}
+            />
+          )}
+          {description && (
+            <div
+              class="text-gray-700"
+              set:html={description}
+            />
+          )}
+        </>
+      )
+    }
+  </div>
+</label>

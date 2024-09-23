@@ -1,0 +1,73 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import WrapModal from '@/components/modals/WrapModal.astro'
+import Button from '../base/Button.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+  description?: string
+}
+
+const { title, description, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'absolute bottom-12 right-12 max-w-86 hidden lg:block',
+    classes,
+  ],
+}
+---
+
+<WrapModal
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="flex flex-col items-center gap-6 px-4 pb-4 text-center">
+    <slot name="icon" />
+
+    <div class="-mt-6 flex flex-col gap-1">
+      {title && <div class="text-lg font-semibold text-gray-900">{title}</div>}
+      {
+        description && (
+          <div
+            class="text-sm text-gray-500"
+            set:html={description}
+          />
+        )
+      }
+    </div>
+    <div class="w-full">
+      <div class="flex items-center justify-between">
+        <Button
+          size="xxl"
+          icon="very-unsatisfied"
+          variant="primaryTransparent"
+        />
+        <Button
+          size="xxl"
+          icon="unsatisfied"
+          variant="primaryTransparent"
+        />
+        <Button
+          size="xxl"
+          icon="emoji-normal"
+          variant="primaryTransparent"
+        />
+        <Button
+          size="xxl"
+          icon="satisfied"
+          variant="primaryTransparent"
+        />
+        <Button
+          size="xxl"
+          icon="very-satisfied"
+          variant="primaryTransparent"
+        />
+      </div>
+      <div class="flex items-center justify-between pt-2 text-xs text-gray-400">
+        <div class="">Very unsatisfied</div>
+        <div class="">Very satisfied</div>
+      </div>
+    </div>
+  </div>
+</WrapModal>

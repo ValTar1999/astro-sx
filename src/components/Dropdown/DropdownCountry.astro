@@ -1,0 +1,118 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import WrapSelected from '../base/WrapSelected.astro'
+import Dropdown from '../Dropdown/Dropdown.astro'
+import Icon from '../base/Icon.astro'
+import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
+
+type Props = HTMLAttributes<'div'> & {
+  error?: boolean
+  disabled?: boolean
+}
+
+const { error, disabled, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'inline-flex',
+  ],
+  input: [
+    'px-4 py-3 mb-1px w-full rounded-t text-sm text-gray-500 focus:z-10 border-transparent',
+  ],
+  button: [
+    'w-full justify-between',
+    enumClasses.common,
+    enumClasses.colors.secondary,
+    enumSizes.buttonSize.default.lg,
+    enumSizes.rounded.lg,
+    disabled ? 'cursor-not-allowed opacity-50' : '',
+  ],
+}
+
+const defaultData = [
+  {
+    icon: 'flag-france',
+    title: 'France',
+  },
+  {
+    icon: 'flag-united-states',
+    title: 'United States',
+    checked: true,
+  },
+  {
+    icon: 'flag-germany',
+    title: 'Germany',
+  },
+  {
+    icon: 'flag-spain',
+    title: 'Spain',
+  },
+]
+const checkedItem = defaultData.find((item) => item.checked) || defaultData[0]
+---
+
+<Dropdown
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom-start"
+  data-dropdown-same-width
+>
+  <!--  -->
+  <div
+    slot="trigger"
+    class="grid w-full gap-0.5"
+  >
+    <label class="text-sm font-medium text-gray-700">Country</label>
+
+    <button
+      class:list={[classConstructor.button]}
+      {disabled}
+    >
+      <div class="flex items-center gap-2">
+        <Icon
+          class="h-5 w-5"
+          icon={checkedItem.icon}
+        />
+        <div class="flex flex-grow overflow-hidden text-left text-base font-normal">
+          {checkedItem.title}
+        </div>
+      </div>
+      <Icon
+        icon="chevron-down"
+        class="-mr-1 ml-2 text-gray-500"
+      />
+    </button>
+
+    {error && <div class="text-sm text-red-600">Country is required</div>}
+  </div>
+
+  <!--  -->
+  <!--  -->
+
+  <div
+    slot="menu"
+    class="w-full divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+  >
+    {
+      defaultData.map((item) => {
+        const { checked, icon, title } = item
+
+        return (
+          <WrapSelected
+            class="flex items-center gap-3 first:rounded-t last:rounded-b"
+            checked={checked}
+          >
+            <Icon
+              icon={icon}
+              class="h-5 w-5"
+            />
+            <div class="text-sm">{title}</div>
+          </WrapSelected>
+        )
+      })
+    }
+  </div>
+  <!--  -->
+</Dropdown>

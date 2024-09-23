@@ -1,0 +1,73 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  card?: 'visa' | 'mastercard' | 'amex'
+  amount?: string
+  numberCard?: string
+  date?: string
+  userName?: string
+  badge?: string
+  secure?: boolean
+  square?: boolean
+  generic?: boolean
+}
+
+const {
+  card = 'mastercard',
+  amount,
+  numberCard = '4000 0099 9000 3507',
+  date = '12/25',
+  userName = 'ABC Corporation',
+  badge,
+  secure,
+  square,
+  generic,
+  class: classes,
+  ...props
+} = Astro.props
+
+const classConstructor = {
+  root: [
+    'p-5 w-80 text-white min-h-52 relative shadow-lg flex flex-col justify-end',
+    generic ? 'bg-[#151A32]' : 'bg-[#142435]',
+    !square && 'rounded-xl',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  <div class="absolute left-5 top-5 h-4">
+    <img
+      src={`${Astro.site.href}../../../public/images/sprites/transcard-logo-bank-card.svg`}
+      alt=""
+      class:list={['h-full', generic ? 'hidden' : 'block']}
+    />
+  </div>
+  <img
+    class="absolute right-5 top-16"
+    src={`${Astro.site.href}../../../public/images/sprites/pay-pass.svg`}
+    alt="path"
+  />
+  <img
+    src={`${Astro.site.href}../../../public/images/sprites/on-card-${card}.svg`}
+    alt="on-card"
+    class:list={['absolute bottom-5 right-5 max-h-8', generic ? 'hidden' : 'block']}
+  />
+  {badge && <div class="absolute right-5 top-5 rounded-full bg-white/25 px-1.5 text-xs text-white">{badge}</div>}
+  {amount && <div class="mt-6 text-2xl font-bold text-start">{amount}</div>}
+  <div class="text-start text-lg tracking-wide">
+    {secure ? <div>•••• •••• •••• {numberCard.slice(-4)}</div> : <div>{numberCard}</div>}
+  </div>
+  <div class="ml-14 mt-2 flex items-center">
+    <div class="mr-2 text-[7px] font-bold leading-tight">
+      VALID<br />THRU
+    </div>
+    <div class="text-sm">{date}</div>
+  </div>
+  <div class="pt-4 text-start text-sm uppercase">{userName}</div>
+</div>

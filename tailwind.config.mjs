@@ -4,7 +4,7 @@ import plugin from 'tailwindcss/plugin'
 // import { Colors as BadgeColors } from './src/enums/Badge'
 // import { Colors as InfoBoxColors } from './src/enums/UNVERIFIED/InfoBox'
 // import { Colors as CardColors } from './src/enums/UNVERIFIED/-Card'
-// import twColors from 'tailwindcss/colors'
+import twColors from 'tailwindcss/colors'
 
 // const classBadgeColors = BadgeColors.map((color) => `text-${color}-800 text-${color}-400 bg-${color}-100 border-${color}-200 ring-${color}-200`)
 // const classInfoBoxColors = InfoBoxColors.map((color) => `text-${color}-800 text-${color}-700 text-${color}-500 text-${color}-400 bg-${color}-50 border-${color}-400`)
@@ -33,40 +33,45 @@ export default {
       boxShadow: {
         'button-secondary': 'inset 0 0 0 1px #d1d5db, 0 1px 2px 0 rgb(0 0 0 / 0.05)',
       },
-      // colors: {
-      //   'smart-main': '#2563EB',
-      //   'smart-main-darken': '#1D4ED8',
+      colors: {
+        'smart-main': '#2563EB',
+        'smart-main-darken': '#1D4ED8',
 
-      //   'smart-secondary': '#2563EB',
-      //   'smart-secondary-lighten': '#EFF6FF',
-      //   'smart-secondary-darken': '#1D4ED8',
+        'smart-secondary': '#2563EB',
+        'smart-secondary-lighten': '#EFF6FF',
+        'smart-secondary-darken': '#1D4ED8',
 
-      //   green: twColors.emerald,
-      //   yellow: twColors.amber,
-      //   purple: twColors.violet,
-      //   blue: twColors.blue,
-      // },
-      // width: {
-      //   '1px': '1px',
-      //   4.5: '18px',
-      //   35: '8.75rem',
-      //   50: '12.5rem',
-      //   90: '22.5rem',
-      //   100: '26.75rem',
-      //   86: '21.5rem',
-      //   128: '32rem',
-      //   150: '37.5rem',
-      //   175: '42.5rem',
-      //   200: '61.25rem',
-      // },
-      // maxWidth: {
-      //   86: '21.5rem',
-      //   95: '25rem',
-      //   256: '64rem',
-      //   '8xl': '88rem',
-      //   '9xl': '96rem',
-      //   120: '30rem',
-      // },
+        green: twColors.emerald,
+        yellow: twColors.amber,
+        purple: twColors.violet,
+        blue: twColors.blue,
+      },
+      width: {
+        '1px': '1px',
+        4.5: '18px',
+        35: '8.75rem',
+        50: '12.5rem',
+        90: '22.5rem',
+        100: '26.75rem',
+        86: '21.5rem',
+        128: '32rem',
+        150: '37.5rem',
+        175: '42.5rem',
+        200: '61.25rem',
+      },
+      maxWidth: {
+        86: '21.5rem',
+        95: '25rem',
+        256: '64rem',
+        '8xl': '88rem',
+        '9xl': '96rem',
+        120: '30rem',
+        128: '32rem',
+        150: '36.75rem',
+      },
+      height: {
+        'screen-minus-110': 'calc(100dvh - 110px)',
+      },
       // padding: {
       //   '3px': '3px',
       //   '5px': '5px',

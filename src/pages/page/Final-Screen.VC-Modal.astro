@@ -1,0 +1,95 @@
+---
+import LayoutMessage from '../../layouts/LayoutMessage.astro'
+import Icon from '@/components/base/Icon.astro'
+import Button from '@/components/base/Button.astro'
+import Modal from '@/components/modals/Modal.astro'
+import BankCard from '@/components/base/BankCard.astro'
+import BankAccount from '@/components/base/BankAccount.astro'
+---
+
+<LayoutMessage feedback>
+  <div class="mx-auto grid w-full max-w-95 gap-4 md:gap-9">
+    <div class="flex flex-col items-center gap-4">
+      <Icon
+        icon="check-circle"
+        class="h-11 w-11 text-green-500"
+      />
+      <div class="text-lg font-semibold text-gray-900">Successfully Submitted!</div>
+    </div>
+    <div class="divide-y divide-gray-200 rounded-md border border-gray-200 bg-gray-50">
+      <div class="p-4">
+        <div class="grid gap-1.5">
+          <div class="text-sm font-semibold text-gray-600">Amount</div>
+          <div class="text-3xl font-bold text-gray-900">$3,526.00</div>
+        </div>
+        <div class="mt-4 inline-flex items-center rounded-md bg-gray-100 pr-1.5">
+          <div class="flex flex-col items-end rounded-md bg-gray-950 p-2">
+            <img
+              class="h-[14px]"
+              src="../../../public/images/sprites/on-card-mastercard.svg"
+              alt=""
+            />
+            <div class="text-[10px] leading-3 text-gray-200">•••• 5612</div>
+          </div>
+          <Button
+            variant="linkGray"
+            icon="eye"
+            size="sm"
+          >
+            Reveal Card Details
+          </Button>
+        </div>
+      </div>
+      <div class="grid gap-2 p-4">
+        <div class="grid grid-cols-2 gap-6">
+          <div class="text-xs text-gray-500">Transaction ID</div>
+          <div class="break-words text-xs font-medium text-gray-900">233DFERDRGRG54EV45GT</div>
+        </div>
+        <div class="grid grid-cols-2 gap-6">
+          <div class="text-xs text-gray-500">Payment date</div>
+          <div class="text-xs font-medium text-gray-900">June 10, 2024</div>
+        </div>
+      </div>
+      <div class="px-2 py-4">
+        <Button
+          variant="linkPrimary"
+          icon="arrow-down-tray"
+          size="sm"
+        >
+          Download Receipt
+        </Button>
+      </div>
+    </div>
+    <div class="divide-y divide-gray-200 rounded-md border border-gray-200 bg-white">
+      <div class="grid gap-1.5 p-4">
+        <div class="text-base font-semibold text-gray-900">Supplier Portal Account Created</div>
+        <div class="text-sm text-gray-700">Access portal to view payment details.</div>
+      </div>
+      <div class="grid grid-cols-2 gap-6 p-4">
+        <div class="text-xs text-gray-500">Username</div>
+        <div class="break-words text-xs font-medium text-gray-900">j.anderson@mail.com</div>
+      </div>
+    </div>
+  </div>
+</LayoutMessage>
+
+<div class="fixed inset-0 flex items-center justify-center overflow-y-auto bg-gray-900/75">
+  <Modal class="max-w-128">
+    <div class="-mt-6 flex flex-col items-center gap-6">
+      <BankCard
+        amount="$3,526.00"
+        numberCard="5444 1234 0000 5612"
+        date="12/26"
+        userName="Rad Roofing Ltd"
+      />
+      <div class="w-full rounded-lg bg-gray-50 p-4">
+        <BankAccount
+          variant="card"
+          size="finalScreenVC"
+          noLine
+          nobox
+        />
+      </div>
+    </div>
+  </Modal>
+</div>

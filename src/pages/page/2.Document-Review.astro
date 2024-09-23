@@ -1,0 +1,41 @@
+---
+import LayoutMessage from '../../layouts/LayoutMessage.astro'
+import Icon from '../../components/base/Icon.astro'
+import Button from '../../components/base/Button.astro'
+---
+
+<LayoutMessage>
+  <div class="m-auto flex h-full max-w-sm flex-col items-center justify-center text-center">
+    <Icon
+      icon="x-circle"
+      class="h-11 w-11 text-red-500"
+    />
+    <div class="py-4 text-lg font-semibold text-gray-900">Unfortunately, your payment was revoked.</div>
+    <div class="max-w-72 text-sm text-gray-600 lg:max-w-full">
+      <div class="">Revocation reason:</div>
+      <div class="">[Dispute of documents].</div>
+      <div class="pt-5">
+        Please contact <span class="font-medium text-gray-800">[Client]</span> for further information.
+      </div>
+    </div>
+    <div class="flex w-full flex-col gap-3 pt-6">
+      <Button
+        variant="primaryTransparent"
+        icon="phone"
+        iconDirection="left"
+      >
+        [ContactPhoneNumber]
+      </Button>
+      <Button
+        variant="primaryTransparent"
+        icon="mail"
+        iconDirection="left"
+      >
+        [ContactEmailAddress]
+      </Button>
+    </div>
+    <div class="max-w-72 pt-10 text-xs text-gray-600 lg:max-w-full">
+      Please quote reference: <span class="font-medium text-gray-800">[ClientPaymentReferenceId]</span>
+    </div>
+  </div>
+</LayoutMessage>

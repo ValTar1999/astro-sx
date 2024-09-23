@@ -1,0 +1,35 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Input from '../../components/base/Input.astro'
+import Button from '../../components/base/Button.astro'
+import Icon from '../../components/base/Icon.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="pb-9">
+    <div class="pb-4 text-3xl font-semibold text-gray-900">Let’s make sure it’s you!</div>
+    <div class="text-sm text-gray-500">
+      To collect your <span class="text-gary-700 font-medium">payment,</span> please confirm the following.
+    </div>
+    <div class="mt-6 grid gap-4 rounded-xl border border-gray-300 px-4 py-6">
+      <div class="">
+        <label class="pb-1 text-sm font-medium text-gray-700">Invoice Number</label>
+        <Input value='TA6-D'/>
+      </div>
+      <div class="">
+        <label class="pb-1 text-sm font-medium text-gray-700">Your Vendor ID</label>
+        <Input value='0000'/>
+      </div>
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button variant="secondary">Back</Button>
+    <Button variant="blueGredient">
+      Next
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

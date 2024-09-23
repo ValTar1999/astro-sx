@@ -1,0 +1,153 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Icon from '@/components/base/Icon.astro'
+import Input from '@/components/base/Input.astro'
+import Button from '@/components/base/Button.astro'
+import Dropdown from '@/components/Dropdown/Dropdown.astro'
+---
+
+<Layout activeItemIndex={5}>
+  <div class="grid gap-6 pb-6">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Create a Supplier Portal</div>
+      <div class="text-sm text-gray-500">Future payments will be provided through the Supplier Portal.</div>
+    </div>
+    <div class="grid gap-3 rounded-lg bg-gray-50 p-4">
+      <div class="text-sm font-semibold text-gray-900">Benefits include:</div>
+      <div class="flex items-start gap-2">
+        <Icon
+          icon="check-circle"
+          class="text-blue-600"
+        />
+        <div class="text-sm text-gray-700">
+          Access to past and pending payments from
+          <span class="font-semibold">Rad Roofing Ltd.</span>
+        </div>
+      </div>
+      <div class="flex items-start gap-2">
+        <Icon
+          icon="check-circle"
+          class="text-blue-600"
+        />
+        <div class="text-sm text-gray-700">View and update your payment preferences and business details.</div>
+      </div>
+    </div>
+    <form
+      action=""
+      class="grid gap-4 rounded-lg border border-gray-300 px-4 pb-6 pt-4"
+    >
+      <div class="grid gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for="email"
+          >Your Email</label
+        >
+        <Input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="j.anderson@mail.com"
+        />
+      </div>
+      <div class="grid gap-1">
+        <div class="flex">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="password"
+            >Create Password</label
+          >
+          <Dropdown
+            data-dropdown-placement="top"
+            class="ml-1"
+          >
+            <!--  -->
+            <Button
+              slot="trigger"
+              icon="information-circle"
+              variant="linkSecondary"
+              size="xs"
+            />
+            <!--  -->
+            <!--  -->
+            <div
+              slot="menu"
+              class="w-86 rounded-lg bg-gray-900 p-4 text-sm text-gray-100"
+            >
+              <div class="font-semibold">Create a strong password:</div>
+              <ul class="mt-5 list-disc">
+                <li class="ml-4">Don't reuse a previous password;</li>
+                <li class="ml-4">Don't use your name or email in the password;</li>
+                <li class="ml-4">Use 8 characters, including upper and lower case;</li>
+                <li class="ml-4">Include numbers and symbols.</li>
+              </ul>
+            </div>
+            <!--  -->
+          </Dropdown>
+        </div>
+        <Input
+          type="password"
+          id="password"
+          name="password"
+        />
+      </div>
+      <div class="grid gap-1">
+        <div class="flex">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for="confirmPassword"
+            >Confirm Password</label
+          >
+          <Dropdown
+            data-dropdown-placement="top"
+            class="ml-1"
+          >
+            <!--  -->
+            <Button
+              slot="trigger"
+              icon="information-circle"
+              variant="linkSecondary"
+              size="xs"
+            />
+            <!--  -->
+            <!--  -->
+            <div
+              slot="menu"
+              class="w-86 rounded-lg bg-gray-900 p-4 text-sm text-gray-100"
+            >
+              <div class="font-semibold">Create a strong password:</div>
+              <ul class="mt-5 list-disc">
+                <li class="ml-4">Don't reuse a previous password;</li>
+                <li class="ml-4">Don't use your name or email in the password;</li>
+                <li class="ml-4">Use 8 characters, including upper and lower case;</li>
+                <li class="ml-4">Include numbers and symbols.</li>
+              </ul>
+            </div>
+            <!--  -->
+          </Dropdown>
+        </div>
+        <Input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+        />
+      </div>
+    </form>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      class="hidden md:block"
+      >Back</Button
+    >
+    <Button
+      variant="blueGredient"
+      disabled
+    >
+      Continue with My Payment
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

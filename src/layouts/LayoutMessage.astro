@@ -1,0 +1,97 @@
+---
+import '@/assets/styles/tailwind.css'
+import type { HTMLAttributes } from 'astro/types'
+import Footer from '@/components/layout/Footer.astro'
+import FeedbackModal from '@/components/modals/FeedbackModal.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+  nomobsidebar?: boolean
+  feedback?: boolean
+}
+
+const { title = 'Default Title', nomobsidebar, feedback = false, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Site Description"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width"
+    />
+    <title>{title}</title>
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="/favicon.svg"
+    />
+    <!-- TODO: Set favicon -->
+    <link
+      rel="stylesheet"
+      href={`${Astro.site.href}../../public/styles/popper.css`}
+    />
+    <link
+      rel="stylesheet"
+      href={`${Astro.site.href}../../public/styles/collapse.css`}
+    />
+
+    <slot name="head" />
+  </head>
+  <body
+    class:list={classConstructor.root}
+    {...props}
+  >
+    <div
+      class="flex min-h-screen w-full bg-gray-100 text-gray-900 md:block"
+      data-layout
+    >
+      <div class="mx-auto flex w-full max-w-5xl flex-col bg-white md:min-h-full md:flex-row md:items-start">
+        <div class:list={['relative flex min-w-0 flex-grow flex-col rounded-3xl bg-white px-4 md:-mt-0 md:min-h-screen md:rounded-none lg:px-14', nomobsidebar ? 'mt-0 pt-11' : '-mt-6 pt-9']}>
+          <div class="flex flex-grow flex-col items-center justify-center">
+            <slot />
+          </div>
+          <Footer class="mt-auto" />
+        </div>
+      </div>
+      {
+        feedback && (
+          <FeedbackModal
+            title="We would appreciate your feedback!"
+            description="Let us know about your experience."
+          />
+        )
+      }
+    </div>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
+    <!-- <script src="https://unpkg.com/@popperjs/core@2"></script> -->
+    <!-- <script src="../assets/scripts/popper.js"></script>
+    <script src="../assets/scripts/table-collapse.js"></script> -->
+    <script src="../assets/scripts/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import BankAccount from '../../components/base/BankAccount.astro'
+import Button from '../../components/base/Button.astro'
+import Icon from '../../components/base/Icon.astro'
+---
+
+<Layout activeItemIndex={1}>
+  <div class="grid gap-6 pb-9">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Please Confirm Your Business Details</div>
+      <div class="text-sm text-gray-500">Let’s validate your business. Please make sure the details are accurate.</div>
+    </div>
+    <div class="flex gap-4 rounded-md bg-gray-50 p-4">
+      <BankAccount
+        variant="card"
+        size="happyPath"
+        noLine
+        nobox
+      />
+      <div class="">
+        <Button
+          icon="pencil"
+          iconDirection="left"
+          variant="white"
+          size="sm"
+        >
+          Edit
+        </Button>
+      </div>
+    </div>
+  </div>
+  <div class="">
+    <div class="pb-5 text-sm text-gray-500">By clicking "Next" you confirm this information is correct.</div>
+    <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+      <Button variant="secondary">Back</Button>
+      <Button variant="blueGredient">
+        Next
+        <Icon
+          icon="arrow-narrow-right"
+          class="ml-3 h-5 w-5"
+        />
+      </Button>
+    </div>
+  </div>
+</Layout>

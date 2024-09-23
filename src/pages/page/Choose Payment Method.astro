@@ -1,0 +1,59 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import PaymentAmountBanner from '@/components/base/PaymentAmountBanner.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import ButtonGredient from '@/components/base/ButtonGredient.astro'
+---
+
+<Layout activeItemIndex={4}>
+  <div class="">
+    <PaymentAmountBanner />
+    <div class="grid grid-cols-3 gap-2 py-9">
+      <Button
+        variant="gray"
+        roundedFull={true}
+      >
+        <Icon
+          icon="mail"
+          class="mr-1 text-blue-600"
+        />
+        Message
+      </Button>
+      <Button
+        variant="gray"
+        roundedFull={true}
+      >
+        <Icon
+          icon="calendar"
+          class="mr-1 text-blue-600"
+        />
+        Expiration
+      </Button>
+      <Button
+        variant="gray"
+        roundedFull={true}
+      >
+        <Icon
+          icon="menu"
+          class="mr-1 text-blue-600"
+        />
+        Full details
+      </Button>
+    </div>
+    <div class="mb-6 text-center text-3xl font-semibold text-gray-900">Get your money:</div>
+    <div class="grid gap-4">
+      <ButtonGredient title="Quick Pay" />
+      <ButtonGredient
+        title="Send to my Bank"
+        variant="blue"
+      />
+      <Button
+        variant="add_on"
+        size="md"
+      >
+        No, I want a check
+      </Button>
+    </div>
+  </div>
+</Layout>

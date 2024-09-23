@@ -1,0 +1,95 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import BankAccount from '@/components/base/BankAccount.astro'
+import CheckboxField from '@/components/base/CheckboxField.astro'
+import Dropdown from '@/components/Dropdown/Dropdown.astro'
+import BankCard from '@/components/base/BankCard.astro'
+---
+
+<Layout activeItemIndex={4}>
+  <div class="grid gap-6 pb-9">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Instant with a Virtual Card</div>
+      <div class="text-sm text-gray-500">
+        <span class="font-medium text-gray-700">Rad Roofing Ltd</span>
+        sent you a virtual card you can process for
+        <span class="font-medium text-gray-700">$3,526.00</span> on your terminal.
+      </div>
+    </div>
+    <BankCard
+      amount="$3,526.00"
+      numberCard="4000 0099 9000 5612"
+      date="12/26"
+      userName="Rad Roofing Ltd"
+      secure
+      generic
+    />
+    <div class="rounded-lg bg-gray-50 p-4">
+      <BankAccount
+        variant="card"
+        size="vc1"
+        noLine
+        nobox
+      />
+      <div class="mt-2 flex items-start gap-2 rounded-md bg-blue-50 p-3">
+        <Icon
+          icon="information-circle"
+          class="text-blue-500"
+        />
+        <div class="text-sm text-blue-700">Full card details will be displayed on the last step.</div>
+      </div>
+    </div>
+    <div class="flex items-start gap-1">
+      <CheckboxField
+        title={`Save and set as default for 
+        <span class="font-semibold">Rad Roofing Ltd</span>`}
+      />
+      <Dropdown
+        data-dropdown-placement="top"
+        class="ml-1"
+      >
+        <!--  -->
+        <Button
+          slot="trigger"
+          icon="information-circle"
+          variant="linkSecondary"
+          size="xs"
+        />
+        <!--  -->
+        <!--  -->
+        <ul
+          slot="menu"
+          class="w-90 list-disc rounded-lg bg-gray-900 p-4 text-sm font-normal text-gray-50"
+        >
+          <li class="ml-4">Please enter your Taxpayer Identification Number (TIN) or Employer Identification Number (EIN).</li>
+          <li class="ml-4">If your business is a sole proprietorship and you use your SSN as your tax ID, enter it here in the TIN field.</li>
+          <li class="ml-4">Your information is safely stored and encrypted to ensure your privacy and security.</li>
+        </ul>
+        <!--  -->
+      </Dropdown>
+    </div>
+  </div>
+  <div class="grid gap-6">
+    <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+      <Button
+        variant="secondary"
+        class="hidden md:block"
+        >Back</Button
+      >
+      <Button variant="blueGredient">
+        Next
+        <Icon
+          icon="arrow-narrow-right"
+          class="ml-3 h-5 w-5"
+        />
+      </Button>
+    </div>
+    <a
+      href="#"
+      class="text-center text-sm font-semibold text-blue-600"
+      >I'd rather send it directly to my bank account</a
+    >
+  </div>
+</Layout>

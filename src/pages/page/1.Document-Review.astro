@@ -1,0 +1,22 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import DownloadDoc from '@/components/base/DownloadDoc.astro'
+import Button from '@/components/base/Button.astro'
+---
+
+<Layout activeItemIndex={2}>
+  <div class="grid gap-6 pb-6">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Review Documents</div>
+      <div class="text-sm text-gray-500">Please review the document(s) below before proceeding with your payment.</div>
+    </div>
+    <div class="">
+      <div class="pb-2.5 text-xs font-medium uppercase text-gray-600">Attachments</div>
+      <DownloadDoc />
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button variant="secondary">Dispute</Button>
+    <Button variant="blueGredient">Accept</Button>
+  </div>
+</Layout>

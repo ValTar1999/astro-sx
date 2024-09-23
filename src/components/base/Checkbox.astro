@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton } from '../../config/commonStyles'
+
+type Props = HTMLAttributes<'input'> & {
+  error?: boolean
+}
+
+const { error, type = 'checkbox', class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'h-4 w-4 text-smart-main-600 bg-white cursor-pointer',
+    'hover:text-smart-main-darken focus:border-gray-300',
+    'disabled:bg-gray-100 disabled:text-blue-300 disabled:border-gray-200',
+    'disabled:checked:bg-current disabled:checked:border-current',
+    error ? 'border-red-500 hover:border-red-600' : 'border-gray-300 hover:border-gray-400',
+    type === 'radio' ? 'rounded-full' : 'rounded',
+    focusButton(),
+    classes,
+  ],
+}
+---
+
+<input
+  class:list={classConstructor.root}
+  {type}
+  {...props}
+/>

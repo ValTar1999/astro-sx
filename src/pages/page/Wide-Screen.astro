@@ -1,0 +1,88 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+// import Input from '@/components/base/Input.astro'
+import Icon from '@/components/base/Icon.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+}
+---
+
+<Layout
+  class:list={classConstructor.root}
+  nomobsidebar
+  title="Wide Screen"
+  {...props}
+>
+  <div class="m-auto flex w-full max-w-[500px] flex-grow flex-col items-center justify-center">
+    <img
+      class="max-w-64"
+      src="/images/logo-placeholder.svg"
+      alt=""
+    />
+
+    <div
+      class="flex-basis-0 bg-welcome-form mt-6 flex min-h-[380px] w-full flex-grow flex-col rounded-[32px] p-6 px-6 md:mt-10 md:max-h-[600px] md:min-h-[540px] md:p-14"
+    >
+      <div class="flex min-h-0 flex-grow flex-col justify-center">
+        <div class="mb-3 text-base font-normal leading-none text-white">Hi,</div>
+        <div class="break-all text-4xl font-extrabold tracking-tight text-white">
+          Big Kahuna Burger Ltd
+        </div>
+        <div
+          class="hidden-scrollbar mt-6 flex max-h-40 min-h-[85px] flex-shrink flex-col items-start overflow-y-auto rounded-lg bg-white bg-opacity-15 p-4 text-white ring-8 ring-white/[.05]"
+        >
+          <div class="relative">
+            <div class="absolute -top-[2px] right-0 h-2.5 w-2.5 rounded-full bg-blue-600"></div>
+            <Icon
+              icon="bell"
+              class="z-4 relative h-5 w-5 text-white"
+            />
+          </div>
+          <div class="mt-2 break-all">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Culpa similique ratione autem
+            harum. Eveniet optio necessitatibus molestias ut adipisci modi quos, nam amet
+            reprehenderit nemo dolore nostrum. Dicta, ad recusandae. Lorem ipsum dolor sit amet
+            consectetur, adipisicing elit. Quod maxime, fuga placeat quo nam hic pariatur, ratione
+            quasi quisquam qui dignissimos est molestias voluptatibus officiis recusandae? Odio
+            suscipit fugiat in.
+          </div>
+        </div>
+
+        <div class="mt-3 flex items-start">
+          <button
+            class="flex items-center rounded py-3 pr-6 text-base font-medium text-white underline hover:text-gray-100 focus:outline-none"
+          >
+            <Icon
+              icon="question-mark-circle"
+              class="mr-3 h-5 w-5"
+            />
+            <span class="text-base font-medium underline">Learn more</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center md:flex-col md:items-start">
+        <Button
+          class="w-full md:w-64 md:max-w-full"
+          variant="blueGredient"
+        >
+          Accept Payment
+          <Icon
+            icon="arrow-narrow-right"
+            class="ml-3 h-5 w-5"
+          />
+        </Button>
+      </div>
+    </div>
+  </div>
+</Layout>

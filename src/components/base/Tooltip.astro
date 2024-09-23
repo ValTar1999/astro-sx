@@ -1,0 +1,89 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { classes as enumClasses } from '../../enums/Button'
+import Dropdown from '../../components/Dropdown/Dropdown.astro'
+import Icon from './Icon.astro'
+
+type Props = HTMLAttributes<'div'> & {
+  title?: string
+  description?: string
+  size?: 'default' | 'xs'
+}
+
+const { title, description, size = 'default', class: classes, ...props } = Astro.props
+
+const sizes = {
+  default: {
+    button: 'p-1px',
+    icon: 'w-4.5 h-4.5',
+  },
+  xs: {
+    button: '',
+    icon: 'w-3.5 h-3.5',
+  },
+}
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+  button: [
+    'rounded-full',
+    enumClasses.colors.linkSecondary,
+    sizes[size].button,
+  ],
+  icon: [
+    enumClasses.colorsIcon.linkSecondary,
+    sizes[size].icon,
+  ],
+}
+
+const isSlotDefaultNotEmpty = (await Astro.slots.render('default'))?.trim().length > 0
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+  data-dropdown-click
+  data-dropdown-placement="bottom"
+>
+  <!--  -->
+  <button
+    slot="trigger"
+    class:list={classConstructor.button}
+  >
+    <Icon
+      icon="information-circle"
+      class:list={classConstructor.icon}
+    />
+  </button>
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="w-80 divide-y divide-gray-200 rounded bg-white"
+  >
+    <div class="flex p-4 text-sm font-normal text-gray-900">
+      {
+        isSlotDefaultNotEmpty ? (
+          <slot />
+        ) : (
+          <>
+            <div class="mr-3 flex-shrink-0">
+              <Icon
+                icon="information-circle"
+                class="text-blue-400"
+              />
+            </div>
+            <div class="flex flex-col gap-1 whitespace-normal">
+              {title && <div class="font-medium">{title}</div>}
+              {description && <div class="text-gray-500">{description}</div>}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </div>
+  <!--  -->
+</Dropdown>

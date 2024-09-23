@@ -15,3 +15,29 @@ button:focus {
     url('/images/welcome-figures.svg') center/cover no-repeat,
     linear-gradient(180deg, #02296c -26%, #011a46 100%);
 }
+
+
+
+[data-popper-placement^="top"] > #arrow {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+[data-popper-placement^="bottom"] > #arrow {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+[data-popper-placement^="left"] > #arrow {
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+[data-popper-placement^="right"] > #arrow {
+  top: 50%;
+  left: -5px;
+  transform: translateY(-50%) rotate(45deg);
+}

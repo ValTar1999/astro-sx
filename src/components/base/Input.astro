@@ -1,20 +1,42 @@
 ---
+// Importing the necessary types and components
 import type { HTMLAttributes } from 'astro/types'
 import Icon from '@/components/base/Icon.astro'
+import Button from '@/components/base/Button.astro'
+import type { TIconName, TIconVariant, TIconDirectionLR } from '../../enums/Icon'
 
 type Props = HTMLAttributes<'input'> & {
   rounded?: boolean
   inputClass?: string
+  value?: string
+  buttonIcon?: string
+  buttonVariant?: string
+  buttonIconVariant?: string
   error?: boolean
-}
+} & (
+    | {
+        icon: TIconName
+        iconVariant?: TIconVariant
+        iconDirection?: TIconDirectionLR
+      }
+    | {
+        icon?: void
+        iconVariant?: never
+        iconDirection?: never
+      }
+  )
 
 const {
   type = 'text',
   rounded = true,
+  value,
   inputClass,
   icon,
   iconVariant,
   iconDirection = 'left',
+  buttonIcon,
+  buttonVariant = 'linkGray',
+  buttonIconVariant,
   class: classes,
   readonly,
   disabled,
@@ -29,7 +51,7 @@ const classConstructor = {
   ],
   iconWrap: ['absolute inset-0 w-full px-3 pointer-events-none flex items-center'],
   icon: [
-    'text-gray-400',
+    'text-gray-500',
     iconDirection === 'right' && 'ml-auto',
   ],
   input: [
@@ -41,6 +63,7 @@ const classConstructor = {
     (readonly || disabled) && 'bg-gray-50',
     inputClass,
   ],
+  button: ['absolute right-1 top-1/2 transform -translate-y-1/2 z-50'],
 }
 ---
 
@@ -57,10 +80,21 @@ const classConstructor = {
       </div>
     )
   }
+  {
+    buttonIcon && buttonVariant && (
+      <Button
+        icon={buttonIcon}
+        variant={buttonVariant}
+        iconVariant={buttonIconVariant}
+        class:list={classConstructor.button}
+      />
+    )
+  }
   <input
     {type}
     {disabled}
     {readonly}
+    {value}
     class:list={classConstructor.input}
     {...attrs}
   />
