@@ -10,13 +10,15 @@ type Props = HTMLAttributes<'div'> & {
   size?: 'default' | 'happyPath' | 'vc1' | 'check' | 'summaryVC' | 'summaryACH1' | 'summaryACH2' | 'summaryCheck' | 'finalScreenVC'
   nobox?: boolean
   noLine?: boolean
+  button?: boolean
+  buttonLable?: string
 }
 
-const { class: classes, nobox, noLine, size = 'default', variant = 'accountBank', ...props } = Astro.props
+const { class: classes, nobox, noLine, button = false, buttonLable = "Edit", size = 'default', variant = 'accountBank', ...props } = Astro.props
 
 const classConstructor = {
   root: [
-    'rounded-md w-full text-sm',
+    'rounded-md w-full text-sm relative',
     classes,
   ],
 }
@@ -255,7 +257,7 @@ const defaultData = {
                 />
               )}
             </div>
-            <div class="flex items-center text-start justify-between">
+            <div class="flex items-center justify-between text-start">
               {item.type ? (
                 [
                   item.type === 'button-reval' && (
@@ -314,7 +316,7 @@ const defaultData = {
               ) : (
                 <>
                   <span
-                    class="mr-1"
+                    class="mr-1 max-w-48 overflow-hidden text-ellipsis text-nowrap"
                     set:html={item.value}
                   />
                   {item.copy && (
@@ -360,6 +362,20 @@ const defaultData = {
           {defaultData[variant].descriptionFirst}
           <span class="ml-2">{defaultData[variant].descriptionSecond}</span>
         </div>
+      </div>
+    )
+  }
+  {
+    button && (
+      <div class="absolute right-0 top-0">
+        <Button
+          icon="pencil"
+          iconDirection="left"
+          variant="white"
+          size="sm"
+        >
+          {buttonLable}
+        </Button>
       </div>
     )
   }

@@ -13,21 +13,23 @@ import CheckboxField from '@/components/base/CheckboxField.astro'
       <div class="text-sm text-gray-500">Make sure all the details are accurate.</div>
     </div>
     <PaymentAmountBanner variant="step4" />
-    <div class="rounded-lg bg-gray-50 p-4">
-      <BankAccount
-        variant="card"
-        size="summaryACH1"
-        noLine
-        nobox
-      />
-    </div>
-    <div class="flex items-start justify-between rounded-lg bg-gray-50 p-4">
-      <BankAccount
-        variant="card"
-        size="summaryCheck"
-        noLine
-        nobox
-      />
+    <div class="grid gap-3">
+      <div class="rounded-lg bg-gray-50 p-4">
+        <BankAccount
+          variant="card"
+          size="summaryACH1"
+          noLine
+          nobox
+        />
+      </div>
+      <div class="rounded-lg bg-gray-50 p-4">
+        <BankAccount
+          variant="card"
+          size="summaryCheck"
+          noLine
+          nobox
+        />
+      </div>
     </div>
     <CheckboxField
       checked
