@@ -1,0 +1,40 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import DownloadDoc from '@/components/base/DownloadDoc.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Review Documents</div>
+      <div class="text-sm text-gray-500">
+        Please review the document(s) below before proceeding with your payment.
+      </div>
+    </div>
+
+    <div class="grid gap-4">
+      <div class="flex flex-col gap-2.5">
+        <div class="text-xs font-medium uppercase tracking-wide text-gray-600">Attachments</div>
+        <div class="flex flex-col gap-2">
+          <DownloadDoc />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      size="xl"
+    >
+      Dispute
+    </Button>
+    <Button
+      variant="blueGredient"
+      size="xl"
+    >
+      Accept
+    </Button>
+  </div>
+</Layout>

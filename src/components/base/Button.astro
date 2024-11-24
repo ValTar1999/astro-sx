@@ -1,9 +1,9 @@
 ---
 import type { HTMLTag, HTMLAttributes, Polymorphic } from 'astro/types'
 import Icon from './Icon.astro'
-import type { TIconName, TIconVariant, TIconDirectionLR } from '../../enums/Icon'
-import { classes as enumClasses, sizes as enumSizes, type TVariants } from '../../enums/Button'
-import { type TCommonSizes } from '../../enums/Sizes'
+import type { TIconName, TIconVariant, TIconDirectionLR } from '@/enums/Icon'
+import { classes as enumClasses, sizes as enumSizes, type TVariants } from '@/enums/Button'
+import { type TCommonSizes } from '@/enums/Sizes'
 
 type Props<Tag extends HTMLTag> = (Polymorphic<{ as: Tag }> | HTMLAttributes<'button'>) & {
   size?: TCommonSizes
@@ -47,7 +47,7 @@ const classConstructor = {
     enumClasses.colors[variant],
     enumSizes.buttonSize[isIconDirectionMap][size],
     props.roundedFull ? 'rounded-full' : enumSizes.rounded[size],
-    props.disabled && enumClasses.disabled,
+    enumClasses.disabled,
     classes,
   ],
   icon: [

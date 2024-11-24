@@ -32,37 +32,31 @@
   pointer-events: none;
 }
 
-[data-popper-arrow],
-[data-popper-arrow]::before {
-  position: absolute;
-  border-radius: 2px;
-  width: 16px;
-  height: 16px;
-  background: inherit;
-}
-
 [data-popper-arrow] {
   visibility: hidden;
 }
 
-[data-show] [data-popper-arrow]::before {
-  content: '';
-  visibility: visible;
-  transform: rotate(45deg);
+[data-popper-custom-arrow] {
+  position: absolute;
+  transform: translateX(-50%);
 }
 
-[data-popper-placement^='top'] > [data-popper-arrow] {
-  bottom: -4px;
+[data-popper-placement^='top'] > [data-popper-custom-arrow] {
+  bottom: -5px;
+  left: 50%;
 }
 
-[data-popper-placement^='bottom'] > [data-popper-arrow] {
-  top: -4px;
+[data-popper-placement^='bottom'] > [data-popper-custom-arrow] {
+  top: -0.25rem;
+  left: 50%;
 }
 
-[data-popper-placement^='left'] > [data-popper-arrow] {
-  right: -4px;
+[data-popper-placement^='left'] > [data-popper-custom-arrow] {
+  top: 50%;
+  right: -0.25rem;
 }
 
-[data-popper-placement^='right'] > [data-popper-arrow] {
-  left: -4px;
+[data-popper-placement^='right'] > [data-popper-custom-arrow] {
+  top: 50%;
+  left: -0.25rem;
 }

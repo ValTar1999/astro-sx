@@ -57,7 +57,7 @@ const classConstructor = {
   input: [
     'block w-full h-10 border-gray-300 text-base font-normal text-gray-800 placeholder-gray-400 overflow-hidden',
     icon && iconDirection === 'left' && 'pl-10',
-    icon && iconDirection === 'right' && 'pr-10',
+    (icon && iconDirection === 'right') || (buttonIcon && 'pr-10'),
     rounded && 'rounded-md',
     disabled ? 'text-gray-500' : 'text-gray-800',
     (readonly || disabled) && 'bg-gray-50',

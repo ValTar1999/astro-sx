@@ -20,6 +20,7 @@ export default {
   semi: false,
   printWidth: 100,
   singleAttributePerLine: true,
+  htmlWhitespaceSensitivity: 'css',
   overrides: [
     {
       files: '*.astro',
@@ -33,6 +34,8 @@ export default {
       options: {
         parser: 'html',
         htmlWhitespaceSensitivity: 'ignore',
+        printWidth: 1000,
+        singleAttributePerLine: false,
         attributeGroups: [
           '^class$',
           '^(id|name)$',

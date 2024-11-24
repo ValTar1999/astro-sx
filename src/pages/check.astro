@@ -1,0 +1,70 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+---
+
+<Layout activeItemIndex={4}>
+  <div class="flex flex-col gap-9 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Send me a Check</div>
+      <div class="text-sm text-gray-500">
+        <span class="font-medium text-gray-700">$3,526.00</span> will be sent to you via a check. Please
+        make sure the details are correct.
+      </div>
+    </div>
+
+    <div class="relative flex items-start gap-4 rounded-md bg-gray-50 p-4">
+      <div class="grid gap-5 md:gap-4">
+        <div class="grid grid-cols-1 gap-x-6 gap-y-2 pr-20 text-sm md:grid-cols-2 md:pr-0">
+          <div class="font-medium text-gray-500">Billing Address</div>
+          <div>
+            3476 Orphan Road <br />Hayward, Wisconsin, 54843 <br />United States
+          </div>
+        </div>
+        <div class="flex items-start gap-3 rounded-md bg-blue-50 p-3">
+          <Icon
+            icon="information-circle"
+            class="text-blue-500"
+          />
+          <div class="text-sm text-blue-700">
+            Please update if you want to use a different billing address for receiving checks.
+          </div>
+        </div>
+      </div>
+      <div class="absolute right-4 top-4 md:relative md:right-auto md:top-auto">
+        <Button
+          iconDirection="left"
+          icon="pencil"
+          variant="secondary"
+          size="sm"
+          >Edit</Button
+        >
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-col items-center gap-6">
+    <div class="grid w-full gap-4 lg:grid-cols-2 lg:gap-8">
+      <Button
+        class="hidden md:inline-flex"
+        variant="secondary"
+        size="xl"
+      >
+        Back
+      </Button>
+      <Button>
+        Next
+        <Icon
+          icon="arrow-narrow-right"
+          class="ml-3 h-5 w-5"
+        />
+      </Button>
+    </div>
+    <Button
+      variant="linkPrimary"
+      size="md"
+    >
+      I'd rather send it directly to my bank account
+    </Button>
+  </div>
+</Layout>

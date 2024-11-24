@@ -1,0 +1,94 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  cvc?: string
+  amount?: string
+  number?: string
+  date?: string
+  name?: string
+  type?: 'mastercard'
+  hidden?: boolean
+}
+
+const { cvc, amount, number, date, name, type, hidden, class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'relative flex flex-col font-mono text-white bg-card rounded-2lg p-5 w-card h-card',
+    classes,
+  ],
+}
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    cvc && (
+      <div class="absolute right-5 top-5 flex items-center gap-1 text-xxs">
+        CVC2:{' '}
+        {hidden ? <div class="w-5 self-stretch rounded-full bg-white bg-opacity-20 px-1.5" /> : cvc}
+      </div>
+    )
+  }
+
+  <div class="mt-9 flex h-9 items-center">
+    {amount && <div class="font-sans text-3xl font-semibold">{amount}</div>}
+
+    <img
+      class="ml-auto"
+      src={`${Astro.site.href}images/pay-pass.svg`}
+      alt="PayPass"
+    />
+  </div>
+
+  <div class="mt-1.5 flex h-7 items-center text-xl">
+    {
+      hidden ? (
+        <div class="flex h-4 items-center gap-0.5">
+          <div class="w-11 self-stretch rounded-full bg-white bg-opacity-20 px-1.5" />
+          -
+          <div class="w-11 self-stretch rounded-full bg-white bg-opacity-20 px-1.5" />
+          -
+          <div class="w-11 self-stretch rounded-full bg-white bg-opacity-20 px-1.5" />
+          -
+          <div class="w-11 self-stretch rounded-full bg-white bg-opacity-20 px-1.5" />
+        </div>
+      ) : (
+        number
+      )
+    }
+  </div>
+
+  <div class="ml-14 mt-2.5 flex items-center">
+    <div class="mr-2 text-xxs font-medium">
+      VALID<br />THRU
+    </div>
+
+    {
+      hidden ? (
+        <div class="h-3.5">
+          <div class="h-full w-11 rounded-full bg-white bg-opacity-20 px-1.5" />
+        </div>
+      ) : (
+        <div class="text-sm">{date}</div>
+      )
+    }
+  </div>
+
+  <div class="mt-auto text-start text-sm uppercase">{name}</div>
+
+  <div class="absolute bottom-5 right-5">
+    {
+      type === 'mastercard' && (
+        <img
+          class="h-8"
+          src={`${Astro.site.href}images/on-card-mastercard.svg`}
+          alt="Mastercard"
+        />
+      )
+    }
+  </div>
+</div>

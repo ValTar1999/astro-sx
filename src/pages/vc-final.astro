@@ -1,0 +1,122 @@
+---
+import LayoutMessage from '@/layouts/LayoutMessage.astro'
+import Icon from '@/components/base/Icon.astro'
+import Button from '@/components/base/Button.astro'
+import ButtonLink from '@/components/base/ButtonLink.astro'
+---
+
+<LayoutMessage feedback>
+  <div class="m-auto flex h-full max-w-sm flex-col items-center justify-center">
+    <div class="flex flex-col gap-4 md:gap-9">
+      <div class="flex flex-col items-center gap-4">
+        <Icon
+          icon="check-circle"
+          class="h-11 w-11 text-green-500"
+        />
+
+        <div class="text-center text-lg font-semibold">Successfully Submitted!</div>
+      </div>
+      <!--  -->
+
+      <div class="rounded-md border border-gray-200 bg-gray-50">
+        <div class="flex flex-col items-start gap-5 p-4">
+          <div class="flex flex-col gap-1">
+            <div class="text-sm font-semibold text-gray-600">Amount</div>
+            <div class="text-3xl font-bold">$3,526.00</div>
+          </div>
+          <div class="flex items-center rounded-md bg-gray-100">
+            <!-- card small -->
+            <div
+              class="z-10 flex flex-col items-end gap-0.5 rounded-md bg-card p-2 text-xxs text-gray-200"
+            >
+              <img
+                src={`${Astro.site.href}images/on-card-mastercard.svg`}
+                alt="Mastercard"
+                class="h-3.5"
+              />
+              <span>•••• 5612</span>
+            </div>
+            <!--  -->
+            <div>
+              <Button
+                variant="gray100"
+                icon="eye"
+                size="md"
+              >
+                Reveal Card Details
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-b-1 w-full border-gray-200" />
+
+        <div class="grid w-full max-w-95 gap-2 rounded-md bg-gray-50 p-4 text-xs">
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Client Reference ID</div>
+            <div class="font-medium">233DFERDRGRG5</div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Transaction ID</div>
+            <div class="break-all font-medium">233DFERDRGRG54EV45GT</div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Payment date</div>
+            <div class="font-medium">June 10, 2024</div>
+          </div>
+        </div>
+
+        <hr class="border-b-1 w-full border-gray-200" />
+
+        <div class="p-4">
+          <ButtonLink
+            size="md"
+            class="inline-flex items-center gap-1"
+          >
+            Download Details
+            <Icon
+              icon="arrow-down-tray"
+              variant="mini"
+              class="h-4.5 w-4.5 text-blue-500"
+            />
+          </ButtonLink>
+        </div>
+      </div>
+
+      <!--  -->
+
+      <div class="rounded-md border border-gray-200 bg-gray-50">
+        <div class="flex flex-col items-start gap-5 p-4">
+          <div class="flex flex-col gap-1.5">
+            <div class="font-semibold">Supplier Portal Created</div>
+            <div class="text-sm">Access the portal to view payment details.</div>
+          </div>
+        </div>
+
+        <hr class="border-b-1 w-full border-gray-200" />
+
+        <div class="grid w-full max-w-95 gap-2 rounded-md bg-gray-50 p-4 text-xs">
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Username</div>
+            <div class="break-all font-medium">j.anderson@mail.com</div>
+          </div>
+        </div>
+
+        <hr class="border-b-1 w-full border-gray-200" />
+
+        <div class="p-4">
+          <ButtonLink
+            size="md"
+            class="inline-flex items-center gap-1"
+          >
+            Go to Supplier Portal
+            <Icon
+              icon="chevron-right"
+              class="h-4.5 w-4.5 text-blue-500"
+            />
+          </ButtonLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</LayoutMessage>

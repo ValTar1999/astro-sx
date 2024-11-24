@@ -1,0 +1,87 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import CheckboxField from '@/components/base/CheckboxField.astro'
+import TooltipDark from '@/components/modules/TooltipDark.astro'
+import BankCard from '@/components/modules/BankCard.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col items-start gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Quick Pay with Your Customer's Card</div>
+      <div class="text-sm text-gray-500">
+        Rad Roofing Ltd will use their card to pay you <span class="font-medium text-gray-700"
+          >$3,526.00</span
+        >.
+      </div>
+    </div>
+
+    <div class="relative">
+      <BankCard
+        cvc="999"
+        amount="$3,526.00"
+        number="5444-1234-0000-5612"
+        date="12/26"
+        name="RAD ROOFING LTD"
+        type="mastercard"
+        hidden
+      />
+    </div>
+
+    <div class="flex items-start gap-3 rounded-md bg-blue-50 p-3">
+      <Icon
+        icon="information-circle"
+        class="text-blue-500"
+      />
+      <div class="text-sm font-medium text-blue-700">
+        Full card details will be displayed on the last step.
+      </div>
+    </div>
+
+    <CheckboxField>
+      <span class="align-middle text-sm font-medium text-gray-700"
+        >Save and set card as default</span
+      >
+      <TooltipDark
+        class="ml-1 inline-flex align-middle"
+        data-dropdown-placement="top"
+      >
+        <span
+          slot="trigger"
+          class="flex items-center text-gray-500 hover:text-gray-600"
+        >
+          <Icon
+            icon="information-circle"
+            class="m-auto h-3.5 w-3.5"
+          />
+        </span>
+        <div class="w-90 whitespace-normal p-4 text-left text-sm text-gray-100">
+          Payment details will be saved and used as default to automatically process your next
+          payment.
+        </div>
+      </TooltipDark>
+    </CheckboxField>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      size="xl"
+    >
+      Back
+    </Button>
+    <Button
+      variant="blueGredient"
+      disabled
+      size="xl"
+    >
+      Next
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

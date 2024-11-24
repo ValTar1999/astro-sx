@@ -1,116 +1,198 @@
 ---
 import Layout from '@/layouts/Layout.astro'
 
-const links = [
+const data = [
   {
-    title: 'Wide Screen',
-    href: '../page/Wide-Screen.html',
+    title: 'Common',
+    links: [
+      {
+        title: 'Welcome',
+        href: './welcome.html',
+      },
+      {
+        title: 'Confirm Identity',
+        href: './confirm-identity.html',
+      },
+      {
+        title: 'Confirm Business Details',
+        href: './confirm-business-details.html',
+      },
+      {
+        title: 'Confirm Business Details - Thank You',
+        href: './confirm-business-details-tnx.html',
+      },
+      {
+        title: 'Document Review',
+        href: './doc-review.html',
+      },
+      {
+        title: 'Document Review - Contact',
+        href: './doc-review-contact.html',
+      },
+      {
+        title: 'Document Review - Thank You',
+        href: './doc-review-tnx.html',
+      },
+      {
+        title: 'Signature',
+        href: './signature.html',
+      },
+      {
+        title: 'Choose Payment Method',
+        href: './choose-payment-method.html',
+      },
+      {
+        title: 'Quick Pay',
+        href: './quick-pay.html',
+      },
+      {
+        title: 'Create a Supplier Portal',
+        href: './create-sp.html',
+      },
+      {
+        title: 'VC - Summary',
+        href: './vc-summary.html',
+      },
+      {
+        title: 'VC - Final Screen',
+        href: './vc-final.html',
+      },
+      {
+        title: 'ACH - Summary',
+        href: './ach-summary.html',
+      },
+      {
+        title: 'ACH - Final Screen',
+        href: './ach-final.html',
+      },
+      {
+        title: 'Check',
+        href: './check.html',
+      },
+      {
+        title: 'Check - Summary',
+        href: './check-summary.html',
+      },
+      {
+        title: 'Check - Final Screen',
+        href: './check-final.html',
+      },
+      {
+        title: 'ACH',
+        href: './ach.html',
+      },
+    ],
   },
   {
-    title: '1. Confirm Identity - Empty state',
-    href: './page/1.Confirm Identity-Empty state.html',
-  },
-  {
-    title: '2. Confirm Identity - Filled',
-    href: './page/2.Confirm Identity-Filled.html',
-  },
-  {
-    title: '1. Happy Path____________________NOT DONE',
-    href: './page/1.Happy Path.html',
-  },
-  {
-    title: '1. Unhappy Path____________________NOT DONE',
-    href: './page/1.Unhappy Path.html',
-  },
-  {
-    title: '1.1 Unhappy Path____________________NOT DONE',
-    href: './page/1.1Unhappy Path.html',
-  },
-  {
-    title: '1. Document-Review',
-    href: './page/1.Document-Review.html',
-  },
-  {
-    title: '2. Document-Review',
-    href: './page/2.Document-Review.html',
-  },
-  {
-    title: 'Signature',
-    href: './page/Signature.html',
-  },
-  {
-    title: 'Choose Payment Method',
-    href: './page/Choose Payment Method.html',
-  },
-  {
-    title: '1. VC',
-    href: './page/1.VC.html',
-  },
-  {
-    title: '2. VC',
-    href: './page/2.VC.html',
-  },
-  {
-    title: '1. ACH-Empty',
-    href: './page/1.ACH-Empty.html',
-  },
-  {
-    title: '2. ACH-Filled',
-    href: './page/2.ACH-Filled.html',
-  },
-  {
-    title: '1. Check',
-    href: './page/1.Check.html',
-  },
-  {
-    title: '1. Create SP',
-    href: './page/1.CreateSP.html',
-  },
-  {
-    title: '2. Create SP',
-    href: './page/2.CreateSP.html',
-  },
-  {
-    title: 'Summary. VC',
-    href: './page/Summary.VC.html',
-  },
-  {
-    title: 'Summary. ACH',
-    href: './page/Summary.ACH.html',
-  },
-  {
-    title: 'Summary. Check',
-    href: './page/Summary.Check.html',
-  },
-  {
-    title: 'Final-Screen. VC',
-    href: './page/Final-Screen.VC.html',
-  },
-  {
-    title: 'Final-Screen.VC-Modal',
-    href: './page/Final-Screen.VC-Modal.html',
-  },
-  {
-    title: 'Final-Screen. ACH',
-    href: './page/Final-Screen.ACH.html',
-  },
-  {
-    title: 'Final-Screen. Check',
-    href: './page/Final-Screen.Check.html',
+    title: 'OLD',
+    links: [
+      {
+        title: '1. Happy Path____________________NOT DONE',
+        href: './page/1.Happy Path.html',
+      },
+      {
+        title: '1. Unhappy Path____________________NOT DONE',
+        href: './page/1.Unhappy Path.html',
+      },
+      {
+        title: '1.1 Unhappy Path____________________NOT DONE',
+        href: './page/1.1Unhappy Path.html',
+      },
+      {
+        title: '1. Document-Review',
+        href: './page/1.Document-Review.html',
+      },
+      {
+        title: '2. Document-Review',
+        href: './page/2.Document-Review.html',
+      },
+      {
+        title: 'Signature',
+        href: './page/Signature.html',
+      },
+      {
+        title: 'Choose Payment Method',
+        href: './page/Choose Payment Method.html',
+      },
+      {
+        title: '1. VC',
+        href: './page/1.VC.html',
+      },
+      {
+        title: '2. VC',
+        href: './page/2.VC.html',
+      },
+      {
+        title: '1. ACH-Empty',
+        href: './page/1.ACH-Empty.html',
+      },
+      {
+        title: '2. ACH-Filled',
+        href: './page/2.ACH-Filled.html',
+      },
+      {
+        title: '1. Check',
+        href: './page/1.Check.html',
+      },
+      {
+        title: '1. Create SP',
+        href: './page/1.CreateSP.html',
+      },
+      {
+        title: '2. Create SP',
+        href: './page/2.CreateSP.html',
+      },
+      {
+        title: 'Summary. VC',
+        href: './page/Summary.VC.html',
+      },
+      {
+        title: 'Summary. ACH',
+        href: './page/Summary.ACH.html',
+      },
+      {
+        title: 'Summary. Check',
+        href: './page/Summary.Check.html',
+      },
+      {
+        title: 'Final-Screen. VC',
+        href: './page/Final-Screen.VC.html',
+      },
+      {
+        title: 'Final-Screen.VC-Modal',
+        href: './page/Final-Screen.VC-Modal.html',
+      },
+      {
+        title: 'Final-Screen. ACH',
+        href: './page/Final-Screen.ACH.html',
+      },
+      {
+        title: 'Final-Screen. Check',
+        href: './page/Final-Screen.Check.html',
+      },
+    ],
   },
 ]
 ---
 
 <Layout title="SX">
-  <div class="grid gap-4 rounded-xl bg-white px-4">
+  <div class="grid gap-6 rounded-xl bg-white px-4">
     {
-      links.map(({ title, href }) => (
-        <a
-          class="p-2 text-lg font-medium text-blue-600"
-          href={href}
-        >
-          {title}
-        </a>
+      data.map((group) => (
+        <div class="flex flex-col gap-4">
+          <div class="text-lg font-medium">{group.title}</div>
+          {group.links.map(({ title, href }) => (
+            <div class="flex flex-col rounded-lg border border-gray-200 p-4">
+              <a
+                class="font-medium text-blue-600 hover:text-blue-700"
+                href={href}
+              >
+                {title}
+              </a>
+              <span class="text-sm text-gray-500">{href}</span>
+            </div>
+          ))}
+        </div>
       ))
     }
   </div>

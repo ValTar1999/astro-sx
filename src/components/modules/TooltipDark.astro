@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import Dropdown from '@/components/base/Dropdown.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    '',
+    classes,
+  ],
+}
+---
+
+<Dropdown
+  class:list={classConstructor.root}
+  {...props}
+>
+  <!--  -->
+  <slot
+    slot="trigger"
+    name="trigger"
+  />
+  <!--  -->
+  <!--  -->
+  <div
+    slot="menu"
+    class="shadow-dropdown rounded-md bg-gray-900 text-sm font-normal text-gray-50"
+  >
+    <slot />
+  </div>
+  <!--  -->
+</Dropdown>

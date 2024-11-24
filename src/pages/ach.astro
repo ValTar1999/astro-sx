@@ -1,0 +1,174 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import Input from '@/components/base/Input.astro'
+import CheckboxField from '@/components/base/CheckboxField.astro'
+import TooltipDark from '@/components/modules/TooltipDark.astro'
+import Checkbox from '@/components/base/Checkbox.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col items-start gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Enter Your Bank Account Details</div>
+      <div class="text-sm text-gray-500">
+        <span class="font-medium text-gray-700">$3,526.00</span> will be deposited to your bank account.
+      </div>
+    </div>
+
+    <div class="flex items-start gap-3 rounded-md bg-blue-50 p-3">
+      <Icon
+        icon="information-circle"
+        class="text-blue-500"
+      />
+      <div class="text-sm text-blue-700">
+        Please make sure the details are accurate to ensure the payment is received.
+      </div>
+    </div>
+
+    <form
+      action=""
+      class="flex flex-col gap-6"
+    >
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Business Name
+        </label>
+        <Input
+          value="Big Kahuna Burger Ltd"
+          readonly
+        />
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Account Type
+        </label>
+        <div class="flex flex-wrap gap-6">
+          <label class="flex items-start gap-2 text-sm font-medium text-gray-700">
+            <Checkbox
+              type="radio"
+              name="example"
+              checked
+              id="1"
+            />
+            <span>Checking</span>
+          </label>
+          <label class="flex items-start gap-2 text-sm font-medium text-gray-700">
+            <Checkbox
+              type="radio"
+              name="example"
+              id="2"
+            />
+            <span>Savings</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Routing Number
+        </label>
+        <Input value="123455667" />
+        <div class="-mt-2 rounded-b-md bg-gray-50 px-3 pb-3 pt-3 text-sm text-gray-700">
+          This routing number is linked to <span class="font-semibold">JP Morgan Chase & Co</span>.
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Account Number
+        </label>
+        <Input value="09886785764625615" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Verify Account Number
+        </label>
+        <Input value="09886785764625615" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <CheckboxField>
+          <span class="align-middle text-sm font-medium text-gray-700">Save payment details</span>
+          <TooltipDark
+            class="ml-1 inline-flex align-middle"
+            data-dropdown-placement="top"
+          >
+            <span
+              slot="trigger"
+              class="flex items-center text-gray-500 hover:text-gray-600"
+            >
+              <Icon
+                icon="information-circle"
+                class="m-auto h-3.5 w-3.5"
+              />
+            </span>
+            <div class="w-90 whitespace-normal p-4 text-left text-sm text-gray-100">
+              Payment details will be saved and can be used for future payments.
+            </div>
+          </TooltipDark>
+        </CheckboxField>
+        <CheckboxField>
+          <span class="align-middle text-sm font-medium text-gray-700"
+            >Save and set card as default</span
+          >
+          <TooltipDark
+            class="ml-1 inline-flex align-middle"
+            data-dropdown-placement="top"
+          >
+            <span
+              slot="trigger"
+              class="flex items-center text-gray-500 hover:text-gray-600"
+            >
+              <Icon
+                icon="information-circle"
+                class="m-auto h-3.5 w-3.5"
+              />
+            </span>
+            <div class="w-90 whitespace-normal p-4 text-left text-sm text-gray-100">
+              Payment details will be saved and used as default to automatically process your next
+              payment.
+            </div>
+          </TooltipDark>
+        </CheckboxField>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      size="xl"
+    >
+      Back
+    </Button>
+    <Button
+      variant="blueGredient"
+      size="xl"
+    >
+      Next
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

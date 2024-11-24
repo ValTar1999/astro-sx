@@ -1,0 +1,56 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Input from '@/components/base/Input.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Let’s make sure it’s you!</div>
+      <div class="text-sm text-gray-500">
+        To collect your <span class="font-medium text-gray-700">payment,</span> please confirm the following.
+      </div>
+    </div>
+    <div class="grid gap-4 rounded-xl border border-gray-300 px-4 py-6">
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Invoice Number
+        </label>
+        <Input />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Your Vendor ID
+        </label>
+        <Input />
+      </div>
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      size="xl"
+    >
+      Back
+    </Button>
+    <Button
+      variant="blueGredient"
+      disabled
+      size="xl"
+    >
+      Next
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

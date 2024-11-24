@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { focusButton } from '@/config/commonStyles'
+import Icon from '@/components/base/Icon.astro'
+
+type Props = HTMLAttributes<'div'>
+
+const { class: classes, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    'flex flex-wrap items-center justify-center gap-2',
+    classes,
+  ],
+  button: [
+    'bg-gray-50 text-gray-700 hover:bg-gray-100 rounded-full inline-flex items-center justify-center gap-1 font-medium text-center whitespace-nowrap py-2.5 px-2 flex-grow lg:flex-grow-0 lg:px-7',
+    focusButton('focus:ring-blue-600'),
+  ],
+}
+
+const data = [
+  {
+    title: 'Message',
+    icon: 'mail',
+  },
+  {
+    title: 'Expiration',
+    icon: 'calendar',
+  },
+  {
+    title: 'Full details',
+    icon: 'menu',
+  },
+]
+---
+
+<div
+  class:list={classConstructor.root}
+  {...props}
+>
+  {
+    data.map((item) => (
+      <button class:list={classConstructor.button}>
+        <Icon
+          icon={item.icon}
+          class="h-4.5 w-4.5 text-blue-600"
+        />
+        <span>{item.title}</span>
+      </button>
+    ))
+  }
+</div>

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config'
 import tailwind from '@astrojs/tailwind'
 
-const PORT = 4321
+const PORT = 4322
 // const stageDir = 'astro-sx/'
 // const PROD = 'https://transcardwebhtml.agilepartners.eu/astro-sx/'
 const PROD = `http://localhost:${PORT}/`

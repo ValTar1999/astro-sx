@@ -1,0 +1,65 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'> & {
+  menuClass?: string
+  hideArrow?: boolean
+}
+
+const { hideArrow = false, class: classes, menuClass, ...props } = Astro.props
+
+const classConstructor = {
+  root: [
+    classes,
+    'relative',
+  ],
+  button: [
+    'flex w-full items-center',
+  ],
+  menu: [
+    'fixed inline-flex z-10',
+    menuClass,
+  ],
+}
+---
+
+<div
+  class:list={[classConstructor.root]}
+  {...props}
+  data-dropdown
+>
+  <div
+    class:list={classConstructor.button}
+    data-dropdown-button
+  >
+    <slot name="trigger" />
+  </div>
+
+  <div
+    class:list={classConstructor.menu}
+    data-dropdown-tooltip
+  >
+    <slot name="menu" />
+    {
+      !hideArrow && (
+        <div
+          data-popper-custom-arrow
+          class="text-gray-900"
+        >
+          <svg
+            width="21"
+            height="9"
+            viewBox="0 0 21 9"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M11.7911 7.79586C11.0304 8.48041 9.87581 8.48041 9.1152 7.79586L0.453125 0L20.4531 0L11.7911 7.79586Z"
+              fill="currentColor"
+            />
+          </svg>
+        </div>
+      )
+    }
+  </div>
+</div>

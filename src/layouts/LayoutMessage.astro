@@ -10,7 +10,13 @@ type Props = HTMLAttributes<'div'> & {
   feedback?: boolean
 }
 
-const { title = 'Default Title', nomobsidebar, feedback = false, class: classes, ...props } = Astro.props
+const {
+  title = 'Default Title',
+  nomobsidebar,
+  feedback = false,
+  class: classes,
+  ...props
+} = Astro.props
 
 const classConstructor = {
   root: [
@@ -47,6 +53,14 @@ const classConstructor = {
       rel="stylesheet"
     />
     <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Meow+Script&display=swap"
+      rel="stylesheet"
+    />
+    <link
       rel="icon"
       type="image/svg+xml"
       href="/favicon.svg"
@@ -54,11 +68,11 @@ const classConstructor = {
     <!-- TODO: Set favicon -->
     <link
       rel="stylesheet"
-      href={`${Astro.site.href}../../public/styles/popper.css`}
+      href={`${Astro.site.href}styles/popper.css`}
     />
     <link
       rel="stylesheet"
-      href={`${Astro.site.href}../../public/styles/collapse.css`}
+      href={`${Astro.site.href}styles/collapse.css`}
     />
 
     <slot name="head" />
@@ -71,8 +85,15 @@ const classConstructor = {
       class="flex min-h-screen w-full bg-gray-100 text-gray-900 md:block"
       data-layout
     >
-      <div class="mx-auto flex w-full max-w-5xl flex-col bg-white md:min-h-full md:flex-row md:items-start">
-        <div class:list={['relative flex min-w-0 flex-grow flex-col rounded-3xl bg-white px-4 md:-mt-0 md:min-h-screen md:rounded-none lg:px-14', nomobsidebar ? 'mt-0 pt-11' : '-mt-6 pt-9']}>
+      <div
+        class="mx-auto flex w-full max-w-5xl flex-col bg-white md:min-h-full md:flex-row md:items-start"
+      >
+        <div
+          class:list={[
+            'relative flex min-w-0 flex-grow flex-col rounded-3xl bg-white px-4 md:-mt-0 md:min-h-screen md:rounded-none lg:px-14',
+            nomobsidebar ? 'mt-0 pt-11' : '-mt-6 pt-9',
+          ]}
+        >
           <div class="flex flex-grow flex-col items-center justify-center">
             <slot />
           </div>

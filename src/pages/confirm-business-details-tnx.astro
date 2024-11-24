@@ -1,0 +1,22 @@
+---
+import LayoutMessage from '@/layouts/LayoutMessage.astro'
+---
+
+<LayoutMessage>
+  <div class="m-auto flex h-full max-w-sm flex-col items-center justify-center text-center">
+    <div class="flex flex-col items-center justify-center gap-6">
+      <img
+        src={`${Astro.site.href}images/envelope-check.svg`}
+        alt="Success!"
+      />
+      <div class="flex flex-col gap-2">
+        <div class="text-lg font-semibold">Thank you for the update!</div>
+        <div class="text-gray-600">
+          We have notified your customer. If you have any questions please contact <span
+            class="text-gray-800">[Client(buyer)email]</span
+          >.
+        </div>
+      </div>
+    </div>
+  </div>
+</LayoutMessage>

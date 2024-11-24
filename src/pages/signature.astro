@@ -1,0 +1,53 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Input from '@/components/base/Input.astro'
+import Button from '@/components/base/Button.astro'
+import Tabs from '@/components/modules/Tabs.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Sign For Payment</div>
+    </div>
+
+    <div>
+      <Tabs data={[{ title: 'Draw', current: true }, { title: 'Type' }]} />
+    </div>
+
+    <div class="h-66 relative flex items-center rounded-2xl border border-gray-200 bg-gray-50">
+      <Button
+        variant="secondary"
+        size="md"
+        class="absolute right-4 top-4"
+      >
+        Clear
+      </Button>
+      <div class="m-auto">Sign</div>
+    </div>
+
+    <div>
+      <Tabs data={[{ title: 'Draw' }, { title: 'Type', current: true }]} />
+    </div>
+
+    <div>
+      <div class="mb-1 text-sm font-medium text-gray-700">Your Full Name</div>
+      <div>
+        <Input value="John Do" />
+      </div>
+    </div>
+
+    <div class="h-66 relative flex items-center rounded-2xl border border-gray-200 bg-gray-50">
+      <div class="text-5.5xl font-sign m-auto">John Do</div>
+    </div>
+  </div>
+  <div>
+    <Button
+      variant="blueGredient"
+      size="xl"
+      class="w-full"
+    >
+      Sign
+    </Button>
+  </div>
+</Layout>

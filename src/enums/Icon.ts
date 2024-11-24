@@ -7,6 +7,7 @@ export const IconVariant = [
   'solid',
   'outline',
   'bicolor',
+  'mini',
 ] as const
 export type TIconVariant = (typeof IconVariant)[number]
 

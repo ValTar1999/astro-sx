@@ -2,7 +2,7 @@
 import Layout from '@/layouts/Layout.astro'
 import Button from '@/components/base/Button.astro'
 import Icon from '@/components/base/Icon.astro'
-import PaymentAmountBanner from '@/components/base/PaymentAmountBanner.astro'
+import PaymentAmountBanner from '@/components/modules/PaymentAmountBanner.astro'
 import BankAccount from '@/components/base/BankAccount.astro'
 import CheckboxField from '@/components/base/CheckboxField.astro'
 ---
@@ -26,7 +26,9 @@ import CheckboxField from '@/components/base/CheckboxField.astro'
           icon="information-circle"
           class="text-blue-500"
         />
-        <div class="text-sm text-blue-700">The full card details will be revealed on the next screen.</div>
+        <div class="text-sm text-blue-700">
+          The full card details will be revealed on the next screen.
+        </div>
       </div>
     </div>
     <div class="grid gap-2">

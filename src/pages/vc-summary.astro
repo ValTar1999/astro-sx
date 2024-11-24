@@ -1,0 +1,84 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import PaymentAmountBanner from '@/components/modules/PaymentAmountBanner.astro'
+import CheckboxField from '@/components/base/CheckboxField.astro'
+---
+
+<Layout activeItemIndex={4}>
+  <div class="flex flex-col gap-9 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Almost Done</div>
+      <div class="text-sm text-gray-500">Make sure all the details are accurate.</div>
+    </div>
+
+    <PaymentAmountBanner smallTitle="Estimated Processing Time:" />
+
+    <div class="grid gap-5 rounded-md bg-gray-50 p-4 md:gap-4">
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Name on Card</div>
+        <div>Rad Roofing Ltd</div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Customer Address</div>
+        <div>
+          3476 Orphan Road <br />Hayward, Wisconsin, 54843 <br />United States
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Type</div>
+        <img
+          class="h-5"
+          src={`${Astro.site.href}images/mastercard.svg`}
+          alt="Mastercard"
+        />
+      </div>
+      <div class="flex items-start gap-3 rounded-md bg-blue-50 p-3">
+        <Icon
+          icon="information-circle"
+          class="text-blue-500"
+        />
+        <div class="text-sm text-blue-700">
+          The full card details will be revealed on the next screen. <br />You are authorized to
+          charge this card for the amount of <span class="font-semibold">$3,526.00</span>.
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <CheckboxField
+        checked
+        size="xs"
+        title={`By checking this you agree to the Virtual Card
+          <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">Terms & Conditions</a>.`}
+      />
+      <CheckboxField
+        checked
+        size="xs"
+        title={`I've read, understood and consent to the
+          <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">Terms of Use</a>,
+          <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">Privacy Policy</a> and
+          <a class="text-blue-600 hover:text-blue-700 transition-colors duration-300" href="">E-Sign Consent</a>.`}
+      />
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      size="xl"
+    >
+      Back
+    </Button>
+    <Button
+      variant="blueGredient"
+      size="xl"
+    >
+      Next
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

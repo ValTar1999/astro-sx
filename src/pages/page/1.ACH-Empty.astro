@@ -5,7 +5,7 @@ import Icon from '@/components/base/Icon.astro'
 import Checkbox from '@/components/base/Checkbox.astro'
 import Input from '@/components/base/Input.astro'
 import CheckboxField from '@/components/base/CheckboxField.astro'
-import Dropdown from '@/components/Dropdown/Dropdown.astro'
+import Dropdown from '@/components/base/Dropdown.astro'
 ---
 
 <Layout activeItemIndex={4}>
@@ -22,7 +22,9 @@ import Dropdown from '@/components/Dropdown/Dropdown.astro'
         icon="information-circle"
         class="text-blue-500"
       />
-      <div class="text-sm text-blue-700">Please verify the details are accurate to ensure the payment is received.</div>
+      <div class="text-sm text-blue-700">
+        Please verify the details are accurate to ensure the payment is received.
+      </div>
     </div>
     <form
       action=""
@@ -119,7 +121,9 @@ import Dropdown from '@/components/Dropdown/Dropdown.astro'
         </Dropdown>
       </div>
       <div class="flex items-center gap-1">
-        <CheckboxField title={`Save and set as default for <span class="font-semibold">Rad Roofing Ltd</span>`} />
+        <CheckboxField
+          title={`Save and set as default for <span class="font-semibold">Rad Roofing Ltd</span>`}
+        />
         <Dropdown
           data-dropdown-placement="top"
           class="ml-1"

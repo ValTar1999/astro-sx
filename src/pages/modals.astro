@@ -1,0 +1,176 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import Modal from '@/components/modals/Modal.astro'
+import WrapModal from '@/components/modals/WrapModal.astro'
+import BankCard from '@/components/modules/BankCard.astro'
+import Loader from '@/components/modules/Loader.astro'
+---
+
+<Layout activeItemIndex={4}>
+  <div class="flex flex-col gap-9 pb-9">
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Dispute Documents"
+      description="Are you sure you want to dispute the documents?<br /><br />The payment request will be cancelled and you'll need to contact [ClientName] to receive the payment."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-red-500"
+      />
+      <div class="flex w-full flex-col gap-4">
+        <Button
+          variant="primaryDistructive"
+          size="xl"
+        >
+          Dispute
+        </Button>
+        <Button
+          variant="secondary"
+          size="xl"
+        >
+          Cancel
+        </Button>
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="[buyerName] is enhancing the way they will be paying you."
+      description="We have partnered with Transcard to adopt digital interactions and remove the legacy paper-based process. With their solution, we will speed up the process of sending payments and documentation, tracking, reporting and reconciliation. <br />Transcard will provide each supplier with their own Supplier Portal where you can view and download payment history, transaction details and documentation."
+    >
+      <Icon
+        slot="icon"
+        icon="cash"
+        class="h-11 w-11 text-blue-600"
+      />
+      <div class="text-sm text-gray-500">
+        For more details on this payment and future payments, please create your free Supplier
+        Portal account or contact <span class="font-medium text-gray-700">[buyerName]</span> by calling
+        <span class="font-medium text-gray-700">[BuyerPhoneNumber]</span>.
+      </div>
+    </Modal>
+    <!--  -->
+    <!--  -->
+    <WrapModal class="w-full max-w-128">
+      <div class="flex flex-col items-center gap-6 px-8 py-6">
+        <BankCard
+          cvc="999"
+          amount="$6,663.00"
+          number="5444-1234-0000-5612"
+          date="12/26"
+          name="RAD ROOFING LTD"
+          type="mastercard"
+        />
+
+        <div
+          class="flex w-full flex-col gap-2 rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm"
+        >
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Name on Card</div>
+            <div>Rad Roofing Ltd</div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Address</div>
+            <div>
+              3476 Orphan Road<br />
+              Hayward, WI 54843<br />
+              US
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Type</div>
+            <div>
+              <img
+                class="h-5"
+                src={`${Astro.site.href}images/mastercard.svg`}
+                alt="Mastercard"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Card Number</div>
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div>5444 1234 0000 5612</div>
+                <Button
+                  variant="linkSecondary"
+                  size="xs"
+                  icon="duplicate"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">Expires</div>
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div>12/2026</div>
+                <Button
+                  variant="linkSecondary"
+                  size="xs"
+                  icon="duplicate"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6">
+            <div class="font-medium text-gray-500">CVC2</div>
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <div>999</div>
+                <Button
+                  variant="linkSecondary"
+                  size="xs"
+                  icon="duplicate"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <WrapModal
+      class="w-full max-w-128"
+      noHeader
+    >
+      <div class="flex flex-col items-center gap-6 px-6 py-9">
+        <Loader active />
+
+        <div class="flex flex-col items-center gap-2 text-center">
+          <div class="text-lg font-semibold">Please Wait</div>
+          <div class="text-sm text-gray-500">
+            Establishing connection to the account. This may take a few moments.
+          </div>
+        </div>
+      </div>
+    </WrapModal>
+    <!--  -->
+    <!--  -->
+    <Modal
+      class="w-128"
+      title="Unable to Verify"
+      description="There is a problem with the account and/or routing number you provided. Please check to make sure you have the correct information and try again."
+    >
+      <Icon
+        slot="icon"
+        icon="exclamation"
+        class="h-11 w-11 text-yellow-500"
+      />
+      <div slot="footer">
+        <Button
+          size="xl"
+          class="w-full"
+          >Update</Button
+        >
+      </div>
+    </Modal>
+    <!--  -->
+  </div>
+</Layout>

@@ -1,0 +1,158 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+import Input from '@/components/base/Input.astro'
+import TooltipDark from '@/components/modules/TooltipDark.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Create a Supplier Portal</div>
+      <div class="text-sm text-gray-500">
+        Future payments will be provided through the Supplier Portal.
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 rounded-lg bg-gray-50 p-4 text-sm">
+      <div class="font-semibold">Benefits include:</div>
+      <div class="flex items-start gap-2 text-gray-700">
+        <Icon
+          icon="check-circle"
+          class="flex-shrink-0 text-blue-600"
+        />
+        <div>
+          Access to past and pending payments from <span class="font-semibold">Rad Roofing Ltd</span
+          >.
+        </div>
+      </div>
+      <div class="flex items-start gap-2 text-gray-700">
+        <Icon
+          icon="check-circle"
+          class="flex-shrink-0 text-blue-600"
+        />
+        <div>View and update your payment preferences and business details.</div>
+      </div>
+    </div>
+
+    <div class="grid gap-4 rounded-lg border border-gray-300 p-4">
+      <div class="flex flex-col gap-1">
+        <label
+          class="text-sm font-medium text-gray-700"
+          for=""
+        >
+          Your Email
+        </label>
+        <Input
+          type="email"
+          readonly
+          value="j.anderson@mail.com"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for=""
+          >
+            Create Password
+          </label>
+          <TooltipDark data-dropdown-placement="top">
+            <div
+              slot="trigger"
+              class="flex h-5 w-5 items-center"
+            >
+              <Icon
+                icon="information-circle"
+                class="m-auto h-3.5 w-3.5 text-gray-400 hover:text-gray-500"
+              />
+            </div>
+            <div class="max-w-86 whitespace-normal p-3 text-sm text-gray-100">
+              <div class="mb-6 font-semibold">Create a strong password:</div>
+
+              <ul class="ml-4 list-disc">
+                <li>Don't reuse a previous password;</li>
+                <li>Don't use your name or email in the password;</li>
+                <li>
+                  Use 15 or more characters with at least one upper and lower case letter, one
+                  number, and one special character.
+                </li>
+              </ul>
+            </div>
+          </TooltipDark>
+        </div>
+        <Input
+          type="password"
+          value="$uptM>2$p44I"
+          buttonIcon="eye"
+          buttonVariant="linkGray"
+          buttonIconVariant="outline"
+        />
+        <div class="text-sm text-green-500">Strong password.</div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <div class="flex items-center gap-1">
+          <label
+            class="text-sm font-medium text-gray-700"
+            for=""
+          >
+            Confirm Password
+          </label>
+          <TooltipDark data-dropdown-placement="top">
+            <div
+              slot="trigger"
+              class="flex h-5 w-5 items-center"
+            >
+              <Icon
+                icon="information-circle"
+                class="m-auto h-3.5 w-3.5 text-gray-400 hover:text-gray-500"
+              />
+            </div>
+            <div class="max-w-86 whitespace-normal p-3 text-sm text-gray-100">
+              <div class="mb-6 font-semibold">Create a strong password:</div>
+
+              <ul class="ml-4 list-disc">
+                <li>Don't reuse a previous password;</li>
+                <li>Don't use your name or email in the password;</li>
+                <li>
+                  Use 15 or more characters with at least one upper and lower case letter, one
+                  number, and one special character.
+                </li>
+              </ul>
+            </div>
+          </TooltipDark>
+        </div>
+        <Input
+          type="text"
+          value="$uptM>2$p44I"
+          buttonIcon="eye-off"
+          buttonVariant="linkGray"
+          buttonIconVariant="outline"
+        />
+        <div class="text-sm text-green-500">Strong password.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <Button
+      variant="secondary"
+      size="xl"
+    >
+      Back
+    </Button>
+    <Button
+      variant="blueGredient"
+      size="xl"
+    >
+      Continue with My Payment
+      <Icon
+        icon="arrow-narrow-right"
+        class="ml-3 h-5 w-5"
+      />
+    </Button>
+  </div>
+</Layout>

@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 import WrapSelected from '../base/WrapSelected.astro'
-import Dropdown from '../Dropdown/Dropdown.astro'
+import Dropdown from '../base/Dropdown.astro'
 import Icon from '../base/Icon.astro'
 import { classes as enumClasses, sizes as enumSizes } from '../../enums/Button'
 
@@ -93,7 +93,7 @@ const checkedItem = defaultData.find((item) => item.checked) || defaultData[0]
 
   <div
     slot="menu"
-    class="w-full divide-y divide-gray-200 rounded bg-white shadow-dropdown"
+    class="shadow-dropdown w-full divide-y divide-gray-200 rounded bg-white"
   >
     {
       defaultData.map((item) => {

@@ -21,19 +21,21 @@ const classConstructor = {
   class:list={classConstructor.root}
   {...props}
 >
-  <div class="flex flex-col items-center gap-8 px-6 pb-6 text-center">
-    <slot name="icon" />
+  <div class="flex flex-col items-center gap-6 px-6 pb-6 text-center">
+    <div class="flex flex-col items-center gap-4">
+      <slot name="icon" />
 
-    <div class="flex flex-col gap-2">
-      {title && <div class="text-lg font-semibold text-gray-900">{title}</div>}
-      {
-        description && (
-          <div
-            class="text-sm text-gray-500"
-            set:html={description}
-          />
-        )
-      }
+      <div class="flex flex-col gap-2">
+        {title && <div class="text-lg font-semibold text-gray-900">{title}</div>}
+        {
+          description && (
+            <div
+              class="text-sm text-gray-500"
+              set:html={description}
+            />
+          )
+        }
+      </div>
     </div>
 
     <slot />

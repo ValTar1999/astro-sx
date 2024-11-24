@@ -3,8 +3,8 @@ import LayoutMessage from '@/layouts/LayoutMessage.astro'
 import WrapModal from '@/components/modals/WrapModal.astro'
 import Button from '@/components/base/Button.astro'
 import Input from '@/components/base/Input.astro'
-import DropdownCountry from '@/components/Dropdown/DropdownCountry.astro'
-import Dropdown from '@/components/Dropdown/Dropdown.astro'
+import DropdownCountry from '@/components/modules/DropdownCountry.astro'
+import Dropdown from '@/components/base/Dropdown.astro'
 ---
 
 <LayoutMessage>
@@ -129,7 +129,7 @@ import Dropdown from '@/components/Dropdown/Dropdown.astro'
               <!--  -->
               <ul
                 slot="menu"
-                class="w-90 list-disc rounded-lg bg-gray-900 p-4 text-sm font-normal text-gray-100 shadow-dropdown"
+                class="shadow-dropdown w-90 list-disc rounded-lg bg-gray-900 p-4 text-sm font-normal text-gray-100"
               >
                 <li class="ml-4">
                   Please enter your Taxpayer Identification Number (TIN) or Employer Identification

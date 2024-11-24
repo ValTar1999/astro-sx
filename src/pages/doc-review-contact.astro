@@ -1,0 +1,88 @@
+---
+import LayoutMessage from '@/layouts/LayoutMessage.astro'
+import Input from '@/components/base/Input.astro'
+import Textarea from '@/components/base/Textarea.astro'
+import Button from '@/components/base/Button.astro'
+---
+
+<LayoutMessage>
+  <div class="flex h-full w-full flex-grow flex-col pb-6 md:pb-12">
+    <!--  -->
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Contact [ClientName]</div>
+      <div class="text-sm text-gray-500">Please enter your information</div>
+    </div>
+
+    <form class="mt-6 flex flex-col gap-6">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-1">
+          <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+            <label for="">First Name</label>
+          </div>
+          <Input />
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+            <label for="">Last Name</label>
+          </div>
+          <Input />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-1">
+          <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+            <label for="">Company</label>
+            <div class="ml-auto text-gray-400">Optional</div>
+          </div>
+          <Input />
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+            <label for="">Email</label>
+          </div>
+          <Input type="email" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="flex flex-col gap-1">
+          <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+            <label for="">Phone Number</label>
+          </div>
+          <Input />
+        </div>
+        <div class="flex flex-col gap-1">
+          <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+            <label for="">Your mailing zip code</label>
+          </div>
+          <Input type="email" />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <div class="flex w-full items-center gap-1 text-sm font-medium text-gray-700">
+          <label for="">Message</label>
+        </div>
+        <Textarea rows="4" />
+        <div class="text-sm text-gray-500">Maximum 255 characters</div>
+      </div>
+    </form>
+    <!--  -->
+
+    <div class="mt-auto grid gap-4 pt-6 md:pt-9 lg:grid-cols-2 lg:gap-8">
+      <Button
+        variant="secondary"
+        size="xl"
+      >
+        Cancel
+      </Button>
+      <Button
+        variant="blueGredient"
+        size="xl"
+      >
+        Let’s talk
+      </Button>
+    </div>
+  </div>
+</LayoutMessage>

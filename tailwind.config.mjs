@@ -23,7 +23,11 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Inter"'],
-        // mono: ['"Roboto Mono"'],
+        sign: ['"Meow Script"'],
+        mono: ['"Roboto Mono"'],
+      },
+      backgroundColor: {
+        card: '#142435',
       },
       backgroundImage: {
         aside: 'linear-gradient(180deg, #1E326F 0%, #090C38 100%)',
@@ -36,19 +40,20 @@ export default {
       colors: {
         'smart-main': '#2563EB',
         'smart-main-darken': '#1D4ED8',
-
         'smart-secondary': '#2563EB',
         'smart-secondary-lighten': '#EFF6FF',
         'smart-secondary-darken': '#1D4ED8',
-
         green: twColors.emerald,
         yellow: twColors.amber,
         purple: twColors.violet,
         blue: twColors.blue,
       },
       width: {
+        card: '21.4375rem',
         '1px': '1px',
-        4.5: '18px',
+        3.5: '0.875rem',
+        4.5: '1.125rem',
+        13: '3.25rem',
         35: '8.75rem',
         50: '12.5rem',
         90: '22.5rem',
@@ -70,7 +75,28 @@ export default {
         150: '36.75rem',
       },
       height: {
+        card: '13.6875rem',
+        3.5: '0.875rem',
         'screen-minus-110': 'calc(100dvh - 110px)',
+        66: '16.5rem',
+      },
+      fontSize: {
+        xxs: [
+          '0.625rem',
+          {
+            lineHeight: '0.75rem',
+          },
+        ],
+        '5.5xl': [
+          '3.5rem',
+          {
+            lineHeight: '4rem',
+          },
+        ],
+      },
+      borderRadius: {
+        '1px': '1px',
+        '2lg': '10px',
       },
       // padding: {
       //   '3px': '3px',
@@ -88,9 +114,6 @@ export default {
       // },
       // opacity: {
       //   m: '0.918',
-      // },
-      // backgroundColor: {
-      //   modal: 'rgba(17, 24, 39, 0.75)',
       // },
       // backgroundImage: {
       //   'purple-linear': 'linear-gradient(180deg, #8363ED 0%, #6336D1 100%)',

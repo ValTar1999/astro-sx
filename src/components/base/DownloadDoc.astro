@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
-import { focusButton } from '../../config/commonStyles'
+import { focusButton } from '@/config/commonStyles'
 
 type Props = HTMLAttributes<'a'> & {
   href?: string
@@ -8,12 +8,17 @@ type Props = HTMLAttributes<'a'> & {
   weight?: string
 }
 
-const { title = 'document_invoice 867-5309', href = '#', weight = '146.5 KB', ...props } = Astro.props
+const {
+  title = 'document_invoice 867-5309',
+  href = '#',
+  weight = '146.5 KB',
+  ...props
+} = Astro.props
 
 const classConstructor = {
   root: [
     'rounded-lg	border border-gray-300 bg-white shadow-sm p-4 flex gap-3 overflow-hidden',
-    focusButton()
+    focusButton(),
   ],
 }
 ---
@@ -25,11 +30,11 @@ const classConstructor = {
 >
   <img
     class="block w-8"
-    src='../../../public/images/sprites/Doc.svg'
+    src={`${Astro.site.href}images/doc-example.svg`}
     alt=""
   />
   <div class="">
-    <div class="max-w-64 overflow-hidden text-ellipsis text-nowrap text-base text-gray-900 lg:w-full">
+    <div class="max-w-64 overflow-hidden text-ellipsis text-nowrap lg:w-full">
       {title}
     </div>
     <div class="text-xs text-gray-500">

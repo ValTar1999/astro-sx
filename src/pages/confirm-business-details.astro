@@ -1,0 +1,103 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Button from '@/components/base/Button.astro'
+import Icon from '@/components/base/Icon.astro'
+---
+
+<Layout activeItemIndex={0}>
+  <div class="flex flex-col gap-6 pb-9">
+    <div class="flex flex-col gap-4">
+      <div class="text-3xl font-semibold">Business Information on File</div>
+      <div class="text-sm text-gray-500">
+        You will have an opportunity to update this information later if necessary.
+      </div>
+    </div>
+
+    <div class="grid gap-5 rounded-md bg-gray-50 p-4 md:gap-4">
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Business Legal Name</div>
+        <div>Big Kahuna Burger Ltd</div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Business Address</div>
+        <div>
+          2972 Westheimer Rd<br />
+          Chicago, Illinois, 85486<br />
+          United States
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Taxpayer Identification Number (TIN)</div>
+        <div class="flex items-center gap-1">
+          <span>•••-•••-•••-001</span>
+          <Button
+            icon="eye"
+            size="xs"
+            variant="gray"
+            iconDirection="left"
+            >Reveal</Button
+          >
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Taxpayer Identification Number (TIN)</div>
+        <div class="flex items-center gap-1">
+          <span>000-123-456-001</span>
+          <Button
+            icon="eye-off"
+            size="xs"
+            variant="gray"
+            iconDirection="left"
+            >Hide</Button
+          >
+        </div>
+      </div>
+      <hr class="border-b border-gray-200" />
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Contact Name</div>
+        <div>Johnny Anderson</div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Contact Email Address</div>
+        <div>j.anderson@mail.com</div>
+      </div>
+      <div class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm md:grid-cols-2">
+        <div class="font-medium text-gray-500">Contact Phone Number</div>
+        <div>+1 (555) 987-6543</div>
+      </div>
+    </div>
+
+    <div>
+      <Button
+        size="sm"
+        variant="secondary"
+        >This isn't my business</Button
+      >
+    </div>
+  </div>
+  <div class="flex flex-col gap-5">
+    <div class="text-sm text-gray-500">
+      By clicking "Next" you confirm you are authorized to accept payments for <span
+        class="text-gray-700">Big Kahuna Burger Ltd</span
+      >.
+    </div>
+    <div class="grid gap-4 md:grid-cols-2 lg:gap-8">
+      <Button
+        variant="secondary"
+        size="xl"
+      >
+        Back
+      </Button>
+      <Button
+        variant="blueGredient"
+        size="xl"
+      >
+        Next
+        <Icon
+          icon="arrow-narrow-right"
+          class="ml-3 h-5 w-5"
+        />
+      </Button>
+    </div>
+  </div>
+</Layout>
