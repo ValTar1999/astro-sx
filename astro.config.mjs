@@ -3,8 +3,8 @@ import tailwind from '@astrojs/tailwind'
 
 const PORT = 4322
 // const stageDir = 'astro-sx/'
-// const PROD = 'https://transcardwebhtml.agilepartners.eu/astro-sx/'
-const PROD = `http://localhost:${PORT}/`
+const PROD = 'https://transcardwebhtml.agilepartners.eu/astro-sx/'
+// const PROD = `http://localhost:${PORT}/`
 
 // https://astro.build/config
 export default defineConfig({

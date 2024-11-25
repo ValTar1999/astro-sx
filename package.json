@@ -1,5 +1,5 @@
 {
-  "name": "astro-smart-hub",
+  "name": "astro-sx",
   "type": "module",
   "version": "0.0.1",
   "scripts": {
@@ -9,10 +9,10 @@
     "dev": "astro dev",
     "start": "astro dev",
     "beauty": "prettier ./**/*.{css,html} --ignore-path '.prettierignore' --write && npx stylelint '**/*.css' --fix",
-    "buildBase": "astro build --base='/astro-smart-hub'",
+    "buildBase": "astro build --base='/astro-sx'",
     "build": "astro build",
-    "build:prod": "astro build --base astro-smart-hub && npm run lint:css",
-    "build:fix": "astro build --base astro-smart-hub; npm run lint:css; npm run lint:prettier",
+    "build:prod": "astro build --base astro-sx && npm run lint:css",
+    "build:fix": "astro build --base astro-sx; npm run lint:css; npm run lint:prettier",
     "lint": "eslint . && npx stylelint '**/*.{astro,scss,css}'",
     "lint:js": "eslint .",
     "lint:css": "npx stylelint '**/*.{html,astro,scss,css}' --fix",

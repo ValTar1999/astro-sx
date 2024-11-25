@@ -1,6 +1,6 @@
-## Welcome to astro-smart-hub!
+## Welcome to astro-sx!
 
-Our stage: [https://transcardwebhtml.agilepartners.eu/astro-smart-hub/](https://transcardwebhtml.agilepartners.eu/astro-smart-hub/)
+Our stage: [https://transcardwebhtml.agilepartners.eu/astro-sx/](https://transcardwebhtml.agilepartners.eu/astro-sx/)
 
 ## Bugs and problems
 
@@ -11,16 +11,16 @@ Our stage: [https://transcardwebhtml.agilepartners.eu/astro-smart-hub/](https://
 
 All commands are run from the root of the project, from a terminal:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run build:prod`      | Build your production site to `./dist/` with correct url for stage  |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run beauty`          | Starts beauty html code in `./dist/`             |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Command                   | Action                                                             |
+| :------------------------ | :----------------------------------------------------------------- |
+| `npm install`             | Installs dependencies                                              |
+| `npm run dev`             | Starts local dev server at `localhost:4321`                        |
+| `npm run build`           | Build your production site to `./dist/`                            |
+| `npm run build:prod`      | Build your production site to `./dist/` with correct url for stage |
+| `npm run preview`         | Preview your build locally, before deploying                       |
+| `npm run beauty`          | Starts beauty html code in `./dist/`                               |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check`                   |
+| `npm run astro -- --help` | Get help using the Astro CLI                                       |
 
 ## 👀 Some info
 

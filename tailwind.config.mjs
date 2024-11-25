@@ -1,12 +1,15 @@
 /** @type {import('tailwindcss').Config} */
 import formsPlugin from '@tailwindcss/forms'
 import plugin from 'tailwindcss/plugin'
-// import { Colors as BadgeColors } from './src/enums/Badge'
+import { Colors as BadgeColors } from './src/enums/Badge'
 // import { Colors as InfoBoxColors } from './src/enums/UNVERIFIED/InfoBox'
 // import { Colors as CardColors } from './src/enums/UNVERIFIED/-Card'
 import twColors from 'tailwindcss/colors'
 
-// const classBadgeColors = BadgeColors.map((color) => `text-${color}-800 text-${color}-400 bg-${color}-100 border-${color}-200 ring-${color}-200`)
+const classBadgeColors = BadgeColors.map(
+  (color) =>
+    `text-${color}-800 text-${color}-400 bg-${color}-100 border-${color}-200 ring-${color}-200`,
+)
 // const classInfoBoxColors = InfoBoxColors.map((color) => `text-${color}-800 text-${color}-700 text-${color}-500 text-${color}-400 bg-${color}-50 border-${color}-400`)
 // const classCardColors = CardColors.map(color => `text-${color}-900 text-balck`)
 
@@ -15,7 +18,7 @@ export default {
   safelist: [
     '',
     // 'flex-grow shadow-sm h-4 w-4 w-5 w-6 w-7 w-8 w-9 w-96 w-60 w-3 h-3 w-3.5 h-3.5 ring-smart-secondary ring-smart-main bg-yellow-100',
-    // ...classBadgeColors,
+    ...classBadgeColors,
     // ...classInfoBoxColors,
     // ...classCardColors,
   ],

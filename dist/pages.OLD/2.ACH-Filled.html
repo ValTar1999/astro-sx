@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Site Description">
+    <meta name="viewport" content="width=device-width">
+    <title>Default Title</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Meow+Script&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <!-- TODO: Set favicon -->
+    <link rel="stylesheet" href="https://transcardwebhtml.agilepartners.eu/astro-sx/styles/popper.css">
+    <link rel="stylesheet" href="https://transcardwebhtml.agilepartners.eu/astro-sx/styles/collapse.css">
+
+    
+  <link rel="stylesheet" href="/astro-sx/assets/style.css"><script type="module" src="/astro-sx/assets/scripts/bundle.js"></script></head>
+  <body>
+    <div class="flex min-h-screen w-full bg-gray-100 text-gray-900 md:block" data-layout>
+      <div class="mx-auto flex w-full max-w-5xl flex-col bg-white md:min-h-full md:flex-row md:items-start">
+        <aside class="flex flex-col md:max-w-xs w-full flex-shrink-0 bg-blue-900 md:bg-aside md:px-9 md:pt-14 md:pb-16 md:overflow-auto pb-6 md:sticky md:top-0 md:h-screen z-9 js-sidebar">
+  <!-- Sidebar Toggler -->
+  <button class="js-sidebar-switcher mb-9 ml-auto hidden rounded-lg p-0.5 md:flex">
+    <div class="rounded-md bg-black bg-opacity-10 p-2.5 text-white hover:text-blue-500">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18.6709 15.8289L15.1834 13.8033L8.12004 17.9137L18.5088 23.9562C18.666 24.0449 18.8625 23.9956 18.9558 23.8379C18.9853 23.7886 19 23.7295 19 23.6703L19 16.4007C19 16.1641 18.8772 15.9472 18.6709 15.8289Z" fill="currentColor"></path>
+        <path d="M18.6709 10.171C18.8772 10.0528 19 9.83589 19 9.59932L19 2.32964C19 2.2705 18.9853 2.21136 18.9558 2.16207C18.8674 2.00435 18.666 1.95507 18.5088 2.04378L6.92153 8.78117C6.81838 8.84032 6.75453 8.94875 6.74961 9.06703L6.74961 17.1006L18.6709 10.171Z" fill="currentColor"></path>
+      </svg>
+    </div>
+  </button>
+  <!-- END Sidebar Toggler -->
+  <!-- BEGIN mobile menu & navigation -->
+  <div class="m-4 flex h-14 items-center rounded-lg md:m-0 md:h-auto md:flex-col md:items-start">
+    <button class="mr-2 rounded-xl p-4 md:hidden">
+          <!-- Icon --><svg class="flex-shrink-0 h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#arrow-left"></use>
+</svg>
+<!-- END Icon -->
+        </button>
+    <nav class="js-sidebar-navigation ml-auto flex md:ml-0">
+      <ul class="list-style-none m-0 flex p-0 md:flex-col">
+        <li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full">
+                    <!-- Icon --><svg class="flex-shrink-0 m-auto h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#check-circle"></use>
+</svg>
+<!-- END Icon -->
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white md:flex">
+                    Confirm Identity
+                  </div>
+                
+              
+              
+            </li><li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full">
+                    <!-- Icon --><svg class="flex-shrink-0 m-auto h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#check-circle"></use>
+</svg>
+<!-- END Icon -->
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white md:flex">
+                    Add Business Details
+                  </div>
+                
+              
+              
+            </li><li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full">
+                    <!-- Icon --><svg class="flex-shrink-0 m-auto h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#check-circle"></use>
+</svg>
+<!-- END Icon -->
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white md:flex">
+                    Review Documents
+                  </div>
+                
+              
+              
+            </li><li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full">
+                    <!-- Icon --><svg class="flex-shrink-0 m-auto h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#check-circle"></use>
+</svg>
+<!-- END Icon -->
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white md:flex">
+                    Provide Signature
+                  </div>
+                
+              
+              
+            </li><li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full bg-white/15">
+                    <div class="m-auto h-2.5 w-2.5 rounded-full bg-white"></div>
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white md:flex">
+                    Receive Payment
+                  </div>
+                
+              
+            </li><li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+              
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full">
+                    <div class="m-auto h-2 w-2 rounded-full bg-white bg-opacity-15"></div>
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white opacity-30 md:flex">
+                    Create Supplier Portal
+                  </div>
+                
+            </li><li class="ml-2 flex items-center md:mb-6 md:ml-0">
+              
+              
+              
+                  <div class="flex h-5 w-5 flex-shrink-0 rounded-full">
+                    <div class="m-auto h-2 w-2 rounded-full bg-white bg-opacity-15"></div>
+                  </div>
+                  <div class="js-sidebar-item-text ml-3 hidden text-sm font-medium leading-4 text-white opacity-30 md:flex">
+                    Complete Payment
+                  </div>
+                
+            </li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+        <div class="relative flex min-w-0 flex-grow flex-col rounded-3xl bg-white px-4 md:-mt-0 md:min-h-screen md:rounded-none lg:px-14 -mt-6 pt-9 md:pt-14">
+          <div class="flex flex-grow flex-col justify-between">
+            
+  <div class="grid gap-6 pb-6">
+    <div class="">
+      <div class="pb-4 text-3xl font-semibold text-gray-900">Enter Your Bank Account Details</div>
+      <div class="text-sm text-gray-500">
+        <span class="font-medium text-gray-700">$3,526.00</span>
+        will be deposited to your bank account.
+      </div>
+    </div>
+    <div class="flex items-start gap-2 rounded-md bg-blue-50 p-3">
+      <!-- Icon --><svg class="flex-shrink-0 w-5 h-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#information-circle"></use>
+</svg>
+<!-- END Icon -->
+      <div class="text-sm text-blue-700">
+        Please verify the details are accurate to ensure the payment is received.
+      </div>
+    </div>
+    <form action="" class="grid gap-6">
+      <div class="">
+        <div class="text-sm font-medium text-gray-700">Account Type</div>
+        <div class="mt-3 flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <input class="h-4 w-4 text-smart-main-600 bg-white cursor-pointer hover:text-smart-main-darken focus:border-gray-300 disabled:bg-gray-100 disabled:text-blue-300 disabled:border-gray-200 disabled:checked:bg-current disabled:checked:border-current border-gray-300 hover:border-gray-400 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-secondary" type="radio" checked="true">
+            <div class="text-sm text-gray-700">Checking</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input class="h-4 w-4 text-smart-main-600 bg-white cursor-pointer hover:text-smart-main-darken focus:border-gray-300 disabled:bg-gray-100 disabled:text-blue-300 disabled:border-gray-200 disabled:checked:bg-current disabled:checked:border-current border-gray-300 hover:border-gray-400 rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-secondary" type="radio">
+            <div class="text-sm text-gray-700">Savings</div>
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-1">
+        <label class="text-sm font-medium text-gray-700" for="nameAccount">Name on Account</label>
+        <!-- Input --><div class="relative shadow-sm flex rounded-md">
+  
+  
+  <input type="text" value="Big Kahuna Burger Ltd" class="block w-full h-10 border-gray-300 text-base font-normal text-gray-800 placeholder-gray-400 overflow-hidden rounded-md text-gray-800" id="nameAccount" name="nameAccount">
+</div>
+<!-- END Input -->
+      </div>
+      <div class="grid gap-1">
+        <label class="text-sm font-medium text-gray-700" for="routingNumber">Routing Number</label>
+        <div class="rounded-md bg-gray-50">
+          <!-- Input --><div class="relative shadow-sm flex rounded-md">
+  
+  
+  <input type="number" value="123455667" class="block w-full h-10 border-gray-300 text-base font-normal text-gray-800 placeholder-gray-400 overflow-hidden rounded-md text-gray-800" id="routingNumber" name="routingNumber">
+</div>
+<!-- END Input -->
+          <div class="p-3 text-sm text-gray-700">
+            This routing number is linked to
+            <span class="font-semibold">JP Morgan Chase & Co.</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-1">
+        <label class="text-sm font-medium text-gray-700" for="accountNumber">Account Number</label>
+        <!-- Input --><div class="relative shadow-sm flex rounded-md">
+  
+  
+  <input type="number" value="09886785764625615" class="block w-full h-10 border-gray-300 text-base font-normal text-gray-800 placeholder-gray-400 overflow-hidden rounded-md text-gray-800" id="accountNumber" name="accountNumber">
+</div>
+<!-- END Input -->
+      </div>
+      <div class="grid gap-1">
+        <label class="text-sm font-medium text-gray-700" for="verifyAccountNumber">Verify Account Number</label>
+        <!-- Input --><div class="relative shadow-sm flex rounded-md">
+  
+  
+  <input type="number" value="09886785764625615" class="block w-full h-10 border-gray-300 text-base font-normal text-gray-800 placeholder-gray-400 overflow-hidden rounded-md text-gray-800" id="verifyAccountNumber" name="verifyAccountNumber">
+</div>
+<!-- END Input -->
+      </div>
+    </form>
+    <div class="grid gap-3">
+      <div class="flex items-center gap-1">
+        <label class="flex items-start cursor-pointer">
+  <input class="h-4 w-4 text-smart-main-600 bg-white cursor-pointer hover:text-smart-main-darken focus:border-gray-300 disabled:bg-gray-100 disabled:text-blue-300 disabled:border-gray-200 disabled:checked:bg-current disabled:checked:border-current border-gray-300 hover:border-gray-400 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-secondary mt-0.5" type="checkbox" checked="true">
+  <div class="ml-3 align-middle text-sm">
+    <div class="font-medium text-gray-700">Save payment details</div>
+  </div>
+</label>
+        <div class="ml-1 relative" data-dropdown-placement="top" data-dropdown>
+  <div class="flex w-full items-center" data-dropdown-button>
+    <!-- Button --><button slot="trigger" class="inline-flex items-center justify-center font-semibold text-center whitespace-nowrap bg-transparent text-gray-500 group enabled:hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-main p-0.5 rounded disabled:opacity-40 disabled:pointer-events-none"><!-- Icon --><svg class="flex-shrink-0 text-gray-400 group-hover:text-gray-500 w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#information-circle"></use>
+</svg>
+<!-- END Icon --></button>
+<!-- END Button -->
+  </div>
+
+  <div class="fixed inline-flex z-10" data-dropdown-tooltip>
+    <div class="w-90 list-disc rounded-lg bg-gray-900 p-4 text-sm font-normal text-gray-50">
+            Payment details will be saved and can be used for future payments.
+          </div>
+    <div data-popper-custom-arrow class="text-gray-900">
+          <svg width="21" height="9" viewBox="0 0 21 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.7911 7.79586C11.0304 8.48041 9.87581 8.48041 9.1152 7.79586L0.453125 0L20.4531 0L11.7911 7.79586Z" fill="currentColor"></path>
+          </svg>
+        </div>
+  </div>
+</div>
+      </div>
+      <div class="flex items-center gap-1">
+        <label class="flex items-start cursor-pointer">
+  <input class="h-4 w-4 text-smart-main-600 bg-white cursor-pointer hover:text-smart-main-darken focus:border-gray-300 disabled:bg-gray-100 disabled:text-blue-300 disabled:border-gray-200 disabled:checked:bg-current disabled:checked:border-current border-gray-300 hover:border-gray-400 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-secondary mt-0.5" type="checkbox" checked="true">
+  <div class="ml-3 align-middle text-sm">
+    <div class="font-medium text-gray-700">Save and set as default for <span class="font-semibold">Rad Roofing Ltd</span></div>
+  </div>
+</label>
+        <div class="ml-1 relative" data-dropdown-placement="top" data-dropdown>
+  <div class="flex w-full items-center" data-dropdown-button>
+    <!-- Button --><button slot="trigger" class="inline-flex items-center justify-center font-semibold text-center whitespace-nowrap bg-transparent text-gray-500 group enabled:hover:text-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-main p-0.5 rounded disabled:opacity-40 disabled:pointer-events-none"><!-- Icon --><svg class="flex-shrink-0 text-gray-400 group-hover:text-gray-500 w-4 h-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#information-circle"></use>
+</svg>
+<!-- END Icon --></button>
+<!-- END Button -->
+  </div>
+
+  <div class="fixed inline-flex z-10" data-dropdown-tooltip>
+    <div class="w-90 list-disc rounded-lg bg-gray-900 p-4 text-sm font-normal text-gray-50">
+            Payment details will be saved and can be used for future payments.
+          </div>
+    <div data-popper-custom-arrow class="text-gray-900">
+          <svg width="21" height="9" viewBox="0 0 21 9" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.7911 7.79586C11.0304 8.48041 9.87581 8.48041 9.1152 7.79586L0.453125 0L20.4531 0L11.7911 7.79586Z" fill="currentColor"></path>
+          </svg>
+        </div>
+  </div>
+</div>
+      </div>
+      <label class="flex items-start cursor-pointer ml-7">
+  <input class="h-4 w-4 text-smart-main-600 bg-white cursor-pointer hover:text-smart-main-darken focus:border-gray-300 disabled:bg-gray-100 disabled:text-blue-300 disabled:border-gray-200 disabled:checked:bg-current disabled:checked:border-current border-gray-300 hover:border-gray-400 rounded focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-smart-secondary mt-0.5" type="checkbox" checked="true">
+  <div class="ml-3 align-middle text-sm">
+    <div class="font-medium text-gray-700">Save and set as default for all my customers</div>
+  </div>
+</label>
+    </div>
+  </div>
+  <div class="grid gap-4 lg:grid-cols-2 lg:gap-8">
+    <!-- Button --><button class="inline-flex items-center justify-center font-semibold text-center whitespace-nowrap text-gray-700 shadow-button-secondary enabled:bg-white enabled:hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-blue-600 text-base px-3 py-2 rounded-md disabled:opacity-40 disabled:pointer-events-none hidden md:block">Back</button>
+<!-- END Button -->
+    <!-- Button --><button class="inline-flex items-center justify-center font-semibold text-center whitespace-nowrap bg-button-blue text-white shadow-button-blue enabled:hover:bg-button-blue-hover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-blue-600 text-base px-3 py-2 rounded-md disabled:opacity-40 disabled:pointer-events-none">
+      Next
+      <!-- Icon --><svg class="flex-shrink-0 ml-3 h-5 w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" aria-hidden="true">
+  <use href="https://transcardwebhtml.agilepartners.eu/astro-sx/images/sprites/heroicons-solid.sprite.svg#arrow-narrow-right"></use>
+</svg>
+<!-- END Icon -->
+    </button>
+<!-- END Button -->
+  </div>
+
+          </div>
+          <footer class="flex flex-col items-center justify-center py-6 lg:py-4 gap-4 w-full lg:flex-row m-auto mt-6 md:mt-14">
+  <a class="flex items-center" href="#">
+    <img src="https://transcardwebhtml.agilepartners.eu/astro-sx/images/powered-by-transcard.svg" alt="Powered by Transcard">
+  </a>
+
+  <hr class="hidden h-5 w-px border-none bg-gray-300 lg:block">
+
+  <nav class="flex flex-wrap items-center gap-2.5 text-xs text-gray-500">
+    <a href="#" class="hover:text-gray-600">
+      Terms of Use
+    </a>
+    <hr class="h-1 w-1 rounded-full border-none bg-current">
+    <a href="#" class="hover:text-gray-600">
+      Privacy Policy
+    </a>
+    <hr class="h-1 w-1 rounded-full border-none bg-current">
+    <a href="#" class="hover:text-gray-600">
+      E-Sign Consent
+    </a>
+  </nav>
+</footer>
+        </div>
+      </div>
+    </div>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
+    <!-- <script src="https://unpkg.com/@popperjs/core@2"></script> -->
+    <!-- <script src="../assets/scripts/popper.js"></script>
+    <script src="../assets/scripts/table-collapse.js"></script> -->
+    
+  </body>
+</html>

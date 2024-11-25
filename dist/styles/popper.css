@@ -1,0 +1,62 @@
+[data-dropdown-tooltip] {
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+[data-dropdown-tooltip]:hover,
+[data-dropdown-tooltip][data-show] {
+  position: relative;
+  opacity: 1;
+  pointer-events: all;
+}
+
+[data-dropdown-tooltip]:hover::before,
+[data-dropdown-tooltip][data-show]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  display: block;
+  inset: -8px;
+}
+
+[data-dropdown-tooltip]:hover {
+  opacity: 1;
+  pointer-events: all;
+}
+
+[data-popper-reference-hidden] {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: opacity 0s;
+  pointer-events: none;
+}
+
+[data-popper-arrow] {
+  visibility: hidden;
+}
+
+[data-popper-custom-arrow] {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+[data-popper-placement^='top'] > [data-popper-custom-arrow] {
+  bottom: -5px;
+  left: 50%;
+}
+
+[data-popper-placement^='bottom'] > [data-popper-custom-arrow] {
+  top: -0.25rem;
+  left: 50%;
+}
+
+[data-popper-placement^='left'] > [data-popper-custom-arrow] {
+  top: 50%;
+  right: -0.25rem;
+}
+
+[data-popper-placement^='right'] > [data-popper-custom-arrow] {
+  top: 50%;
+  left: -0.25rem;
+}
